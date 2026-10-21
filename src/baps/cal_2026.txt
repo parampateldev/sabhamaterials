@@ -1,0 +1,377 @@
+#1
+1|Posh Sud Teras||
+2|Sud Chaudas||
+3|Posh Sud Punam|Aksharbrahma Gunatitanand Swami Diksha Day|02-gunatitdikshadin.jpg
+4|Posh Vad Padvo||
+5|Vad Bij||
+6|Vad Trij/Choth||
+7|Vad Pancham||
+8|Vad Chhath||
+9|Vad Satam|Vruddhi Tithi|
+10|Vad Satam||
+11|Vad Atham||
+12|Vad Nom||
+13|Vad Dasham|Dhanurmas Samapt|
+14|Posh Vad Ekadashi|Makar Sankranti (Uttarayan)|01-makarsankranti.jpg
+15|Vad Baras||
+16|Vad Teras||
+17|Vad Chaudas||
+18|Vad Amas|Darsh Amas|
+19|Maha Sud Padvo||
+20|Sud Bij||
+21|Sud Trij||
+22|Sud Choth||
+23|Maha Sud Pancham|Vasant Panchmi|04-vasantpanchami-01.jpg
+24|Sud Chhath||
+25|Sud Satam||
+26|Maha Sud Atham|Republic Day|03-republicday.jpg
+27|Sud Nom|Shri Hari Navmi|
+28|Sud Dasham||
+29|Sud Ekadashi|Jaya Ekadashi;(Fast)|
+30|Sud Baras||
+31|Sud Teras/Chaudas|Sud Terash;Vishvakarma Jayanti|
+#2
+1|Maha Sud Punam|Akshar Purnima;Maghi Purnima|
+2|Maha Vad Padvo|Mahant Swami Maharaj Janma Jayanti Celebration|30-mahantswamimaharajjanmajayanti.jpg
+3|Vad Bij|Maha Vad Bij|
+4|Vad Trij||
+5|Vad Choth||
+6|Vad Pancham||
+7|Vad Chhath||
+8|Vad Satam||
+9|Vad Atham|Vruddhi Tithi|
+10|Vad Atham||
+11|Vad Nom||
+12|Vad Dasham||
+13|Vad Ekadashi|Vijaya Ekadashi;(Fast)|
+14|Vad Baras||
+15|Maha Vad Teras|Shivratri|05-mahashivratri.jpg
+16|Vad Chaudas||
+17|Vad Amas|Surya Grahan|
+18|Fagan Sud Padvo||
+19|Sud Bij||
+20|Sud Trij||
+21|Sud Choth||
+22|Sud Pancham||
+23|Sud Chhath/Satam||
+24|Sud Atham|Holashtak Prarambh|
+25|Sud Nom|Shri Hari Navmi|
+26|Sud Dasham||
+27|Sud Ekadashi|Amalaki Ekadashi;(Fast)|
+28|Sud Baras||
+#3
+1|Fagan Sud Teras||
+2|Fagan Sud Chaudas/Punam|Holi|06-pragjibhaktajayanti-01.jpg
+3|Fagan Sud Punam|Pushpadolotsav|26-dhuleti.jpg
+4|Fagan Vad Padvo||
+5|Vad Bij||
+6|Vad Trij||
+7|Vad Choth||
+8|Fagan Vad Pancham|Rang Panchami|25-rangpanchami.jpg
+9|Vad Chhath||
+10|Vad Satam||
+11|Vad Atham||
+12|Vad Nom||
+13|Vad Dasham|Vruddhi Tithi|
+14|Vad Dasham||
+15|Vad Ekadashi|Papmochani Ekadashi;(Fast)|
+16|Vad Baras||
+17|Vad Teras||
+18|Vad Chaudas||
+19|Vad Amas|Chaitra Sud Padvo;Gudi Padvo|
+20|Sud Bij|Chaitra Sud Bij;Cheti Chand|
+21|Sud Trij||
+22|Sud Choth||
+23|Sud Pancham||
+24|Sud Chhath||
+25|Sud Satam||
+26|Chaitra Sud Atham/Nom|Hari-Nom - Bhagwan Swaminarayan's Birthday|08-swaminarayanjayanti.jpg
+27|Sud Nom|Vruddhi Tithi|
+28|Sud Dasham||
+29|Sud Ekadashi|Kamada Ekadashi;(Fast)|
+30|Sud Baras||
+31|Sud Teras|Mahavir Jayanti|
+#4
+1|Chaitra Sud Chaudas||
+2|Sud Punam|Akshar Purnima;Hanuman Jayanti|
+3|Chaitra Vad Padvo||
+4|Vad Bij||
+5|Vad Trij||
+6|Vad Choth||
+7|Vad Pancham||
+8|Vad Chhath||
+9|Vad Satam||
+10|Vad Atham||
+11|Vad Nom||
+12|Vad Dasham||
+13|Vad Ekadashi|Varuthini Ekadashi;(Fast)|
+14|Vad Baras||
+15|Vad Teras||
+16|Vad Chaudas||
+17|Vad Amas|Darsh Amas|
+18|Vaishakh Sud Padvo||
+19|Sud Bij|Akhatrij;Parshuram Jayanti|
+20|Sud Trij/Choth||
+21|Sud Pancham||
+22|Sud Chhath||
+23|Sud Satam||
+24|Sud Atham||
+25|Sud Nom|Shri Hari Navmi|
+26|Sud Dasham||
+27|Sud Ekadashi|Mohini Ekadashi;(Fast)|
+28|Sud Baras||
+29|Sud Teras||
+30|Sud Chaudas|Nrusinh Jayanti|
+#5
+1|Vaishakh Sud Punam|Akshar Purnima - Buddha Purnima;Gujarat Sthapana Din|
+2|Vaishakh Vad Padvo||
+3|Vad Bij||
+4|Vad Trij||
+5|Vad Choth|Vruddhi Tithi|
+6|Vad Choth||
+7|Vad Pancham||
+8|Vad Chhath||
+9|Vad Satam||
+10|Vad Atham||
+11|Vad Nom||
+12|Vad Dasham||
+13|Vad Ekadashi|Apara Ekadashi;(Fast)|
+14|Vaishakh Vad Baras|Yogi Jayanti|09-yogijimaharajjayanti.jpg
+15|Vad Teras/Chaudas||
+16|Vad Amas|Darsh Amas|
+17|Adhik Jeth Sud Padvo||
+18|Sud Bij||
+19|Sud Trij||
+20|Sud Choth||
+21|Sud Pancham||
+22|Sud Chhath/Satam||
+23|Sud Atham||
+24|Sud Nom|Shri Hari Navmi|
+25|Sud Dasham||
+26|Sud Ekadashi|Ekadashi (Smart)|
+27|Sud Ekadashi|Kamla Ekadashi;(Fast)|
+28|Sud Baras||
+29|Sud Teras||
+30|Sud Chaudas||
+31|Sud Punam|Akshar Purnima|
+#6
+1|Adhik Jeth Vad Padvo||
+2|Vad Bij||
+3|Vad Trij||
+4|Vad Choth||
+5|Vad Pancham||
+6|Vad Chhath||
+7|Vad Satam||
+8|Vad Atham||
+9|Vad Nom||
+10|Vad Dasham||
+11|Vad Ekadashi|Kamla Ekadashi;(Fast)|
+12|Vad Baras||
+13|Vad Teras||
+14|Vad Chaudas||
+15|Vad Amas|Nij Jeth Sud Padvo|
+16|Sud Bij||
+17|Sud Trij||
+18|Jeth Sud Choth|Pramukh Varni Din|10-pramukhvarnidin.jpg
+19|Sud Pancham||
+20|Sud Chhath||
+21|Sud Satam||
+22|Sud Atham||
+23|Sud Nom|Shri Hari Navmi|
+24|Sud Dasham|Bhagwan Swaminarayan;Dhamgaman Tithi|
+25|Sud Ekadashi|Bhim Ekadashi;(Fast)|
+26|Sud Baras||
+27|Sud Teras|Vatsavitri Vratarambh|
+28|Sud Chaudas||
+29|Sud Punam|Akshar Purnima;Vatsavitri Vrat Purn|
+30|Jeth Vad Padvo|Vruddhi Tithi|
+#7
+1|Jeth Vad Padvo||
+2|Vad Bij||
+3|Vad Trij||
+4|Vad Choth||
+5|Vad Pancham||
+6|Vad Chhath||
+7|Vad Satam||
+8|Vad Atham||
+9|Vad Nom||
+10|Vad Dasham/Ekadashi|Ekadashi (Smart)|
+11|Vad Ekadashi/Baras|Yogini Ekadashi;(Fast)|
+12|Vad Teras||
+13|Vad Chaudas||
+14|Vad Amas||
+15|Ashadh Sud Padvo||
+16|Ashadh Sud Bij|Rathyatra|11-rathyatra.jpg
+17|Sud Trij/Choth||
+18|Sud Pancham||
+19|Sud Chhath||
+20|Sud Satam||
+21|Sud Atham||
+22|Sud Nom|Shri Hari Navmi|
+23|Sud Nom||
+24|Sud Dasham||
+25|Sud Ekadashi|Devshayani Ekadashi - Nirjala Upvas;Gaurivrat Prarambh|
+26|Sud Baras||
+27|Sud Teras|Jayaparvati Vratarambh|
+28|Sud Chaudas||
+29|Ashadh Sud Punam|Guru Purnima|12-gurupurnima.jpg
+30|Ashadh Vad Padvo||
+31|Vad Bij|Hindola Prarambh|
+#8
+1|Ashadh Vad Trij|Jayaparvati Vrat Jagaran|
+2|Vad Choth||
+3|Vad Pancham||
+4|Vad Chhath||
+5|Vad Satam||
+6|Vad Atham||
+7|Vad Nom||
+8|Vad Dasham||
+9|Vad Ekadashi|Kamika Ekadashi;(Fast)|
+10|Vad Baras/Teras||
+11|Vad Chaudas||
+12|Vad Amas|Hariyali Amas - Divaso;Surya Grahan|
+13|Shravan Sud Padvo|Shravan Mas;Prarambh|
+14|Sud Bij||
+15|Shravan Sud Trij|Independence Day|15-independenceday.jpg
+16|Sud Choth||
+17|Sud Pancham|Naag Pancham (Da. Gu.)|
+18|Sud Chhath|Randhan Chhath (Da. Gu.)|
+19|Sud Satam|Shitala Satam (Da. Gu.)|
+20|Sud Atham||
+21|Sud Nom|Shri Hari Navmi|
+22|Sud Dasham||
+23|Sud Ekadashi|Pavitran-Putrada Ekadashi;(Fast)|
+24|Sud Baras|Pavitran Baras|
+25|Sud Teras|Vruddhi Tithi|
+26|Sud Teras||
+27|Sud Chaudas||
+28|Shravan Sud Punam|Raksha Bandhan|13-rakshabandhan.jpg
+29|Shravan Vad Padvo|Hindola Samapt|
+30|Vad Bij||
+31|Vad Trij|Fulkajali Vrat;Bol Choth|
+#9
+1|Shravan Vad Choth/Pancham|Naag Pancham|
+2|Vad Chhath|Randhan Chhath|
+3|Vad Satam|Shitala Satam|
+4|Shravan Vad Atham|Janmashtami|14-janmashtami.jpg
+5|Vad Nom|Nand Mahotsav|
+6|Vad Dasham||
+7|Vad Ekadashi|Aja Ekadashi;(Fast)|
+8|Vad Baras||
+9|Vad Teras||
+10|Vad Chaudas|Pithori Amas;Darsh Amas|
+11|Vad Amas||
+12|Bhadarvo Sud Padvo|Sam Shravani|
+13|Sud Bij||
+14|Bhadarvo Sud Trij|Ganesh Chaturthi|16-ganeshchaturthu.jpg
+15|Sud Choth|Rushi Pancham;Samvatsari|
+16|Sud Pancham||
+17|Sud Chhath||
+18|Sud Satam||
+19|Sud Atham||
+20|Sud Nom|Shri Hari Navmi|
+21|Sud Dasham||
+22|Bhadarvo Sud Ekadashi|Jal Jhilani Ekadashi|27-jaljhilaniekadashi.jpg
+23|Sud Baras|Vaman Jayanti|
+24|Sud Teras||
+25|Sud Chaudas|Anant Chaturdashi|
+26|Sud Punam|Akshar Purnima|
+27|Bhadarvo Vad Padvo|Pratiprada Shraddh|
+28|Vad Bij|Dvitiya Shraddh|
+29|Vad Trij|Trutiya Shraddh|
+30|Vad Choth|Chaturthi-Panchami Shraddh;Shastriji Maharajnu Smrutiparva, Dharmadevnu Shraddh|
+#10
+1|Bhadarvo Vad Pancham|Shashthi Shraddh|
+2|Vad Chhath|Saptami Shraddh;Gandhi Jayanti|
+3|Vad Satam/Atham|Ashtami Shraddh|
+4|Bhadarvo Vad Nom|Mahant Swami Maharaj Janma Jayanti|18-mahantswamimaharajjanmajayanti.jpg
+5|Vad Dasham|Dashami Shradh;Shrihari and Pramukh Swami Maharajna Smrutiparvo|
+6|Vad Ekadashi|Indira Ekadashi (Fast), Ekadashi Shraddh;Yogiji Maharaj Smrutiparva|
+7|Vad Baras|Dvadashi Shraddh;Gunatitanand Swami Smrutiparva|
+8|Vad Teras|Trayodashi Shraddh;Pragji Bhakta Smrutiparva|
+9|Vad Chaudas|Chaturdashi Shraddh|
+10|Vad Amas|Sarvapitri Shraddh;Amas-Punamnu Shraddh|
+11|Aso Sud Padvo|Navratri Prarambh;Matamah Shraddh|
+12|Sud Bij||
+13|Sud Trij||
+14|Sud Choth||
+15|Sud Pancham||
+16|Sud Chhath||
+17|Sud Satam|Vruddhi Tithi|
+18|Sud Satam||
+19|Sud Atham/Nom|Shri Hari Navmi|
+20|Aso Sud Dasham|Vijaya Dashmi|19-dushera.jpg
+21|Sud Dasham||
+22|Sud Ekadashi|Pashankusha Ekadashi;(Fast)|
+23|Sud Baras||
+24|Sud Teras||
+25|Aso Sud Chaudas/Punam|Aksharbrahma Gunatitanand Swami's Birthday|20-sharadpurnima.jpg
+26|Sud Punam|Purnima|
+27|Vad Padvo/Bij|Jagaswami Jayanti|
+28|Vad Trij||
+29|Vad Choth|Kadva Choth|
+30|Vad Pancham||
+31|Vad Chhath|Saradar Patel Jayanti|
+#11
+1|Aso Vad Satam||
+2|Vad Atham||
+3|Vad Nom||
+4|Vad Dasham||
+5|Vad Ekadashi|Rama Ekadashi (Fast)|
+6|Vad Baras/Teras|Dhan Trayodashi|
+7|Vad Teras/Chaudas|Kali Chaudash|
+8||Diwali|21-diwali.jpg
+9|Vad Amas||
+10|Kartak Sud Padvo|Annakut Utsav|22-annakutosav.jpg
+11|Sud Bij|Bhai Beej|
+12|Sud Trij||
+13|Sud Choth||
+14|Sud Pancham|Laabh Pancham|
+15|Sud Chhath||
+16|Sud Satam||
+17|Sud Atham||
+18|Sud Nom|Vruddhi Tithi|
+19|Sud Nom||
+20|Sud Dasham/Ekadashi|Ekadashi (Smart)|
+21|Sud Ekadashi/Baras|Prabodhini Ekadashi - Nirjal Upvas|
+22|Sud Teras||
+23|Sud Chaudas||
+24|Sud Punam|Purnima, Dev Diwali|
+25|Kartak Vad Padvo||
+26|Vad Bij||
+27|Vad Trij/Choth||
+28|Vad Pancham||
+29|Vad Chhath||
+30|Vad Satam||
+#12
+1|Kartak Vad Atham||
+2|Vad Nom||
+3|Vad Dasham||
+4|Vad Ekadashi|Uttpatti Ekadashi|
+5|Vad Baras||
+6|Vad Teras||
+7|Vad Chaudas||
+8|Vad Amas||
+9|Magshar Sud Padvo|Vruddhi Tithi|
+10|Magshar Sud Padvo||
+11|Sud Bij||
+12|Sud Trij||
+13|Sud Choth||
+14|Sud Pancham||
+15|Sud Chhath||
+16|Sud Satam|Dhanurmas Prarambh|
+17|Magshar Sud Atham|Pramukh Swami Maharaj's Jayanti|23-pramukhswamimaharajpragatyotsav.jpg
+18|Sud Nom|Shri Hari Navmi|
+19|Sud Dasham||
+20|Sud Ekadashi|Mokshada Ekadashi|
+21|Sud Baras||
+22|Sud Teras||
+23|Sud Chaudas/Punam|Akshar Purnima|
+24|Magshar Vad Padvo||
+25|Vad Bij|Natal|
+26|Vad Trij||
+27|Vad Choth||
+28|Vad Pancham||
+29|Vad Chhath||
+30|Vad Satam||
+31|Vad Atham||

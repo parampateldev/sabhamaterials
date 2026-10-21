@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bal-Balika Sabha Materials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=Noto+Sans+Gujarati:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf5ea; --panel:#fffaf1; --ink:#2b1a12; --muted:#6d5a4c; --line:#e6d8c3;
+  --accent:#c85a00; --accent-ink:#ffffff; --deep:#7a1f1f; --teal:#1f7f7a; --chip:#f3e6d0;
+  --shadow:0 1px 2px rgba(60,30,10,.08),0 8px 24px rgba(60,30,10,.08);
+  --fs:1; --fit:1;
+  --head:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --gu:'Noto Sans Gujarati','Gujarati Sangam MN','Nirmala UI',sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#17110d; --panel:#221913; --ink:#f4e9d9; --muted:#bba892; --line:#3a2c21;
+  --accent:#f29a3c; --accent-ink:#1b1209; --deep:#f0a090; --teal:#59c2bb; --chip:#2e231a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.5;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* header */
+header{display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--panel);flex:none}
+.brand{display:flex;flex-direction:column;line-height:1.1;background:none;border:0;text-align:left;padding:4px 0}
+.brand b{font-family:var(--head);font-size:1.1rem;color:var(--deep)}
+.brand span{font-size:.7rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none;padding:2px}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;border:1px solid transparent;background:none;padding:6px 12px;border-radius:999px;font-size:.88rem;font-weight:500;color:var(--muted)}
+.tab:hover{background:var(--chip);color:var(--ink)}
+.tab[aria-current="true"]{background:var(--accent);color:var(--accent-ink)}
+.tools{display:flex;gap:6px;flex:none}
+.ibtn{border:1px solid var(--line);background:var(--panel);border-radius:10px;min-width:40px;height:40px;padding:0 10px;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ibtn:hover{border-color:var(--accent)}
+.ibtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ibtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* stage */
+main{flex:1;min-height:0;position:relative;display:flex}
+.stage{flex:1;min-width:0;overflow-y:auto;padding:22px clamp(16px,3vw,48px) 28px;scroll-behavior:smooth}
+.slide{max-width:1560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;animation:in .28s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide{animation:none}.stage{scroll-behavior:auto}}
+.kicker{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:600}
+.dots{display:inline-flex;gap:4px;align-items:center;text-transform:none;letter-spacing:0;color:var(--muted);font-weight:500}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--ink);opacity:.85;display:inline-block}
+.dots i.on{background:var(--teal);opacity:1}
+.dots span{margin-right:4px}
+h1.title{font-family:var(--head);font-weight:700;font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.1;margin:.3em 0 .1em;color:var(--deep)}
+.sub{color:var(--muted);margin:0 0 .6em;font-size:1rem}
+.body{flex:1;display:grid;gap:28px;align-content:start;margin-top:12px}
+.body.withimg{grid-template-columns:minmax(0,1fr) clamp(280px,33vw,600px);align-items:start;gap:36px}
+.aside{align-self:center;position:sticky;top:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto}
+.aside img{width:100%;max-height:72vh;object-fit:cover;object-position:center 25%;border-radius:16px;box-shadow:var(--shadow);display:block;margin:0 auto;background:var(--chip)}
+.aside.cut img{box-shadow:none;background:none;object-fit:contain;max-height:72vh;width:auto;max-width:100%}
+.aside figcaption{font-size:.75rem;color:var(--muted);margin-top:6px}
+.fit{font-size:calc(1.5rem * var(--fs) * var(--fit))}
+.fitv{}
+.blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(21em,1fr));gap:1.1em 1.6em;align-items:start}
+.blocks.one{grid-template-columns:1fr}
+.block{position:relative;margin:0;padding:.7em 1em .75em;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px}
+.num{position:absolute;top:.6em;left:.7em;width:2em;height:2em;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.8em;font-weight:700;display:grid;place-items:center;box-shadow:var(--shadow);font-family:var(--body)}
+.block.numbered{padding-left:3.4em}
+.block .ln{margin:0 0 .35em}
+.block .ln:last-child{margin-bottom:0}
+.t{font-weight:600;line-height:1.4;margin:0}
+.t small{font-weight:400;color:var(--muted);font-size:.78em}
+.e{color:var(--muted);font-size:.74em;font-style:italic;line-height:1.45;margin:.12em 0 0}
+.after{margin-top:.5em;padding-top:.45em;border-top:1px dashed var(--line)}
+.sp{height:.5em}
+body:not(.show-e) .e{display:none}
+.l p{margin:0;font-weight:600;line-height:1.45}
+.gu{font-family:var(--gu);font-weight:400}
+.gu p{font-weight:400;margin:0 0 .35em}
+.sub.gu{font-size:1.4rem}
+.note{margin-top:1em;padding:.8em 1em;background:var(--chip);border-radius:10px;font-size:.8em;color:var(--muted);font-style:italic}
+.pairs{display:grid;gap:.5em}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr);gap:1em;align-items:center;padding:.55em 0;border-bottom:1px solid var(--line)}
+.pair:last-child{border:0}
+.pair .a{font-weight:600;color:var(--deep);text-align:right}
+.pair .arr{color:var(--accent);font-weight:700}
+.calls{display:grid;gap:.3em;justify-items:start}
+.calls p{margin:0;font-family:var(--head);font-weight:500;font-size:1.15em;padding:.18em .9em;border-left:4px solid var(--accent);background:var(--panel);border-radius:0 10px 10px 0;box-shadow:var(--shadow);width:100%;max-width:30em}
+.calls p:nth-child(odd){border-left-color:var(--teal)}
+
+/* title / section cover */
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;flex:1}
+.cover .big{font-family:var(--head);font-size:clamp(2.4rem,7vw,5rem);font-weight:700;line-height:1;margin:.1em 0;color:var(--deep)}
+.cover p.lede{font-size:1.2rem;color:var(--muted);max-width:28em}
+.cover img{width:100%;border-radius:18px;box-shadow:var(--shadow);display:block}
+.cover .cta{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;background:var(--accent);color:var(--accent-ink);padding:12px 22px;border-radius:12px;font-weight:600;font-size:1rem}
+.btn.alt{background:var(--chip);color:var(--ink)}
+.btn:hover{filter:brightness(1.07)}
+
+/* home */
+.home h1{font-family:var(--head);font-size:clamp(2rem,5vw,3.6rem);margin:.1em 0;color:var(--deep);line-height:1.05}
+.hero{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);margin:14px 0 26px;min-height:240px;color:#fff;display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,8,0,.05) 25%,rgba(20,8,0,.78))}
+.hero div{position:relative;z-index:1;padding:24px clamp(16px,3vw,36px)}
+.hero h1{color:#fff;margin:0}
+.hero p{margin:.3em 0 0;font-size:1.05rem;max-width:36em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:0;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.card .t{padding:12px 14px 14px}
+.card .n{font-size:.72rem;color:var(--accent);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.card h3{margin:.1em 0;font-family:var(--head);font-size:1.25rem;color:var(--deep)}
+.card p{margin:0;font-size:.85rem;color:var(--muted)}
+.howto{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.howto div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.92rem}
+.howto b{display:block;font-family:var(--head);color:var(--deep);margin-bottom:2px}
+kbd{font-family:var(--body);background:var(--chip);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:.8em}
+.src{margin-top:26px;font-size:.8rem;color:var(--muted)}
+.closing{margin-top:26px;border-radius:16px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+.closing img{width:100%;max-height:300px;object-fit:cover;display:block}
+.closing span{position:absolute;left:0;right:0;bottom:0;padding:14px 20px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7));font-family:var(--head);font-size:1.3rem}
+
+/* guru */
+.guru{display:grid;grid-template-columns:minmax(180px,300px) minmax(0,1fr);gap:32px;align-items:start}
+.guru img{width:100%;border-radius:14px;box-shadow:var(--shadow);display:block}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.fact dt{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.fact dd{margin:2px 0 0;font-weight:500;font-size:1rem}
+.fact.wide{grid-column:1/-1}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);max-height:calc(100vh - 290px);min-height:260px}
+table{border-collapse:separate;border-spacing:0;font-size:.85rem;min-width:1100px;width:100%}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);min-width:150px}
+thead th{position:sticky;top:0;background:var(--chip);z-index:2;font-family:var(--head)}
+tbody th{position:sticky;left:0;background:var(--panel);z-index:1;font-weight:600;color:var(--muted);min-width:150px;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+thead th:first-child{left:0;z-index:3}
+td.dash{color:var(--muted)}
+
+/* gallery */
+.gal{columns:260px;column-gap:14px}
+.gal figure{margin:0 0 14px;break-inside:avoid;position:relative;cursor:zoom-in}
+.gal img{width:100%;display:block;border-radius:12px;box-shadow:var(--shadow);background:var(--chip)}
+.gal figcaption{font-size:.8rem;color:var(--muted);margin-top:4px}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:40;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:100%;border-radius:10px}
+/* footer */
+footer{flex:none;border-top:1px solid var(--line);background:var(--panel);padding:8px 16px;display:flex;align-items:center;gap:12px}
+.nbtn{width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.nbtn:disabled{opacity:.3;cursor:default}
+.nbtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.prog{flex:1;min-width:0}
+.prog .meta{display:flex;justify-content:space-between;gap:12px;font-size:.78rem;color:var(--muted);margin-bottom:4px}
+.prog .meta b{color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.segs{display:flex;gap:3px;height:10px}
+.seg{flex:1;border:0;padding:0;background:var(--line);border-radius:3px;min-width:3px}
+.seg.done{background:var(--accent);opacity:.5}
+.seg.cur{background:var(--accent);opacity:1;transform:scaleY(1.5)}
+.seg:hover{background:var(--deep)}
+
+/* drawers */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none}
+.scrim.open{display:block}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(420px,100%);background:var(--panel);z-index:21;box-shadow:var(--shadow);transform:translateX(105%);transition:transform .22s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer h2{font-family:var(--head);margin:0;font-size:1.2rem}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dsearch{padding:10px 16px;border-bottom:1px solid var(--line)}
+.dsearch input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.dlist{overflow-y:auto;flex:1;padding:8px 8px 24px}
+.dlist h4{margin:14px 10px 4px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.dlist button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:8px;font-size:.93rem}
+.dlist button:hover{background:var(--chip)}
+.dlist button[aria-current="true"]{background:var(--accent);color:var(--accent-ink)}
+.dlist .snip{display:block;font-size:.75rem;color:var(--muted);margin-top:1px}
+.dlist button[aria-current="true"] .snip{color:inherit;opacity:.85}
+.settings{left:auto}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.srow label{font-weight:600}
+.seg2{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg2 button{border:0;background:var(--bg);padding:8px 12px;font-size:.85rem;border-right:1px solid var(--line)}
+.seg2 button:last-child{border:0}
+.seg2 button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.shint{padding:12px 16px;font-size:.82rem;color:var(--muted)}
+
+body.present header,body.present footer{display:none}
+body.present .stage{padding-top:32px}
+
+@media (max-width:820px){
+  header{flex-wrap:wrap;gap:6px}
+  nav.tabs{order:3;flex-basis:100%}
+  .cover,.guru{grid-template-columns:1fr}
+  .body.withimg{grid-template-columns:1fr}
+  .aside{order:-1;max-width:420px;position:static}
+  .aside.cut img{max-height:340px}
+  .pair{grid-template-columns:1fr;gap:.1em;text-align:left}
+  .pair .a{text-align:left}.pair .arr{display:none}
+  .tools .hide-sm{display:none}
+}
+
+/* full screen controls */
+.pctl{display:none;position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(30,20,12,.82);color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+body.present .pctl{display:flex}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:46px;height:46px;border:0;border-radius:999px;background:transparent;color:#fff;font-weight:600;font-size:.95rem;padding:0 12px}
+.pbtn:hover,.pbtn:active{background:rgba(255,255,255,.16)}
+.pbtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pbtn:disabled{opacity:.35}
+.pcount{font-size:.85rem;min-width:4.5em;text-align:center;opacity:.9;font-variant-numeric:tabular-nums}
+.psep{width:1px;height:26px;background:rgba(255,255,255,.3);margin:0 4px}
+.pexit{background:rgba(255,255,255,.14);padding:0 16px 0 12px}
+body.present .stage{padding-bottom:96px}
+/* songs (dhun, prarthana) */
+.star{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:600;text-transform:none;letter-spacing:0}
+.star svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.star[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.star[aria-pressed="true"] svg{fill:currentColor}
+.cover.withtoc{flex:none;gap:28px}
+.cover.withtoc img{max-height:30vh;object-fit:cover;object-position:center 22%}
+.cover.withtoc .big{font-size:clamp(2.2rem,5vw,3.6rem)}
+.covertoc{margin-top:22px}
+.covertoc h2{font-family:var(--head);font-size:1.3rem;color:var(--deep);margin:0 0 10px}
+.ctgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.ctitem{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:10px 14px}
+.ctitem:hover{border-color:var(--accent);background:var(--chip)}
+.ctitem b{font-family:var(--head);color:var(--deep);font-size:1.05rem}
+.ctitem span{font-size:.9rem;color:var(--ink)}
+.ctitem .ctgu{font-family:var(--gu);color:var(--muted);font-size:.95rem}
+.songbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:.5em 0 1em}
+.songbar .lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-right:-8px}
+.songbar .seg2 button{padding:9px 16px;font-size:.92rem}
+.gjl{font-family:var(--gu)}
+.songname{margin:0 0 .2em;font-size:1.15rem;color:var(--muted)}
+.songname.gu{font-size:1.3rem}
+.song{width:100%;max-width:1180px;margin:0 auto;font-size:calc(clamp(1.2rem,2.5vw,1.85rem) * var(--fs))}
+.verse{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:.2em 1em;align-items:start;padding:.85em 1.1em .9em .9em;margin:0 0 .8em;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.verse.repeat{background:var(--chip);border-left:6px solid var(--teal)}
+.vnum{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.9em;font-family:var(--body);margin:.1em auto 0}
+.vnum.rf{width:auto;height:auto;border-radius:999px;padding:.3em .8em;background:var(--teal);color:#fff;font-size:.5em;letter-spacing:.08em;text-transform:uppercase;margin-top:.55em}
+:root[data-theme="dark"] .vnum.rf{color:#06201e}
+.vbody{min-width:0}
+.vbody p{margin:0 0 .3em}
+.gj p{font-family:var(--gu);font-weight:500;font-size:1.1em;line-height:1.6}
+.rm p{font-weight:600;line-height:1.45}
+.rm .ln{margin:0 0 .45em}
+.rm .ln:last-child{margin:0}
+.rm .e{margin:.15em 0 0}
+.song.both .rm p{font-weight:500;font-size:.84em}
+.song.both .rm .e{font-size:.62em}
+.gj + .rm{border-top:1px dashed var(--line);margin-top:.5em;padding-top:.6em}
+.mean{margin-top:.5em;padding-top:.45em;border-top:1px dashed var(--line)}
+.mean p{margin:0 0 .3em}
+.srcnote{font-size:.8rem;color:var(--muted);margin:.6em 0 0}
+/* verse by verse */
+.vv{width:100%;max-width:1100px;margin:0 auto;font-size:calc(clamp(1.4rem,3vw,2.6rem) * var(--fs) * var(--fit));text-align:center}
+.vv .vtop{display:flex;justify-content:center;margin-bottom:.25em}
+.vv .gj p,.vv .rm p{margin-bottom:.15em}
+.vv .mean{margin-top:.3em;padding-top:.2em}
+.vv .vnum{width:1.8em;height:1.8em;margin:0}
+.vv .vnum.rf{width:auto;height:auto;font-size:.42em;padding:.35em 1em;border-radius:999px}
+.vv .gj p{font-size:1.1em;line-height:1.45}
+.vv .rm p{font-weight:600}
+.vv.both .rm p{font-size:.82em;font-weight:500}
+.vv .mean{border:0;font-size:.62em}
+.refstrip{margin:.7em auto 0;max-width:40em;padding:.55em 1em;border-radius:14px;background:var(--chip);border-left:5px solid var(--teal);text-align:left;font-size:.68em;display:grid;grid-template-columns:auto 1fr;gap:.8em;align-items:center}
+.refstrip .vnum.rf{font-size:.8em;margin:0}
+.refstrip p{margin:0;font-weight:500}
+.refstrip .gj p{font-size:1.05em}
+.vnav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:.8em;padding:.5rem 0;font-size:1rem;position:sticky;bottom:0;background:var(--bg)}
+.vnav .btn{padding:10px 22px}
+.vnav .btn:disabled{opacity:.35;cursor:default}
+.vdots{display:inline-flex;gap:6px}
+.vdots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}
+.vdots i.on{background:var(--accent);transform:scale(1.3)}
+.dtabs{display:flex;gap:6px;padding:8px 16px 0}
+.dtabs button{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px;font-size:.85rem;font-weight:600}
+.dtabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.dplay{display:flex;gap:8px;padding:8px 16px 10px;border-bottom:1px solid var(--line)}
+.dplay[hidden]{display:none}
+.dplay .btn{padding:8px 14px;font-size:.88rem}
+@media (max-width:820px){.verse{grid-template-columns:1fr}.vnum{margin:0}.vnum.rf{margin:0}}
+@media print{
+  header,footer,.scrim,.drawer,.songbar,.star,.vnav,.lightbox{display:none!important}
+  html,body{height:auto;overflow:visible;background:#fff;color:#000;display:block}
+  main,.stage{display:block;overflow:visible;padding:0}
+  .slide{animation:none;min-height:0}
+  .verse,.block{break-inside:avoid;background:#fff;border-color:#bbb}
+  .aside img,.cover img{max-height:300px}
+}
+/*NEWCSS*/
+</style>
+</head>
+<body class="show-e">
+<header>
+  <button class="brand" id="homeBtn" aria-label="Go to home"><b>Sabha Materials</b><span>Bal-Balika Mandal</span></button>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <div class="tools">
+    <button class="ibtn" id="searchBtn" aria-label="Contents and search" title="Contents and search (M)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="hide-sm">Contents</span></button>
+    <button class="ibtn" id="setBtn" aria-label="Display settings" title="Display settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="hide-sm">Display</span></button>
+    <button class="ibtn" id="presentBtn" aria-label="Present full screen" title="Present (F)"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+  </div>
+</header>
+<main>
+  <div class="stage" id="stage" tabindex="-1" aria-live="polite"></div>
+</main>
+<footer>
+  <button class="nbtn" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="prog">
+    <div class="meta"><b id="where"></b><span id="count"></span></div>
+    <div class="segs" id="segs"></div>
+  </div>
+  <button class="nbtn" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</footer>
+
+<div class="pctl" id="pctl" aria-label="Full screen controls">
+  <button class="pbtn" id="pPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="pcount" id="pCount"></span>
+  <button class="pbtn" id="pNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <span class="psep"></span>
+  <button class="pbtn pexit" id="pExit" aria-label="Exit full screen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Exit</span></button>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="toc" aria-label="Contents">
+  <div class="dh"><h2>Contents</h2><button class="ibtn" data-close aria-label="Close">Close</button></div>
+  <div class="dtabs"><button data-tm="all" aria-pressed="true">All slides</button><button data-tm="set" aria-pressed="false">My set list <span id="slc">0</span></button></div>
+  <div class="dplay" id="dplay" hidden><button class="btn" id="playBtn">Play set list</button><button class="btn alt" id="clearSet">Clear</button></div>
+  <div class="dsearch"><input id="q" type="search" placeholder="Search lyrics in Roman or Gujarati, shloks, facts" aria-label="Search"></div>
+  <div class="dlist" id="dlist"></div>
+</aside>
+<aside class="drawer" id="settings" aria-label="Display settings">
+  <div class="dh"><h2>Display</h2><button class="ibtn" data-close aria-label="Close">Close</button></div>
+  <div class="srow"><label>English meaning</label><div class="seg2" data-set="trans"><button data-v="on">Show</button><button data-v="off">Hide</button></div></div>
+  <div class="srow"><label>Text size</label><div class="seg2" data-set="size"><button data-v="-">A-</button><button data-v="0" aria-label="Reset size">Reset</button><button data-v="+">A+</button></div></div>
+  <div class="srow"><label>Theme</label><div class="seg2" data-set="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div>
+  <div class="srow"><label>Script for dhun, prarthana and kirtan</label><div class="seg2" data-set="lang"><button data-v="rm">Roman</button><button data-v="gu" class="gjl">ગુજરાતી</button><button data-v="both">Both</button></div></div>
+  <div class="srow"><label>View for dhun, prarthana and kirtan</label><div class="seg2" data-set="view"><button data-v="full">Full text</button><button data-v="verse">Verse by verse</button></div></div>
+  <div class="srow"><label>Print this slide</label><button class="ibtn" id="printBtn">Print</button></div>
+  <p class="shint">Settings are remembered on this device. Star any slide to add it to your set list, then play only those slides from the Contents panel.</p>
+  <p class="shint"><b>Keys:</b> <kbd>←</kbd> <kbd>→</kbd> move, <kbd>Home</kbd> <kbd>End</kbd> jump, <kbd>M</kbd> contents, <kbd>T</kbd> meaning, <kbd>G</kbd> Gujarati or Roman, <kbd>V</kbd> verse by verse, <kbd>S</kbd> star, <kbd>F</kbd> present, <kbd>+</kbd> <kbd>-</kbd> size, <kbd>D</kbd> theme, <kbd>Esc</kbd> close.</p>
+</aside>
+
+<script>
+const IMG = /*IMGS*/;
+const GU = /*GU*/;
+const EXTRA = /*EXTRA*/;
+
+/* ---------- content helpers ---------- */
+const L = s => s.split("\n");
+const B = (l, e) => ({ l: L(l), e: e ? L(e) : null });
+const SECTIONS = [
+  { id:"jaynad", name:"Jaynad", tag:"Hailing the names of Bhagwan and our Gurus", img:"jaynad" },
+  { id:"dhyan", name:"Dhyan", tag:"Meditating on Bhagwan's murti", img:"dhyan" },
+  { id:"stuti", name:"Stuti", tag:"Key Sanskrit shloks (verses)", img:"stuti" },
+  { id:"dhun", name:"Dhun", tag:"Singing the name of Bhagwan", img:"dhun" },
+  { id:"prarthana", name:"Prarthana", tag:"Praying to Bhagwan and our Gurus", img:"prarthana" },
+  { id:"ghoshna", name:"Ghoshna", tag:"Proclamation of our Hindu values", img:"ghoshna" },
+  { id:"pratigna", name:"Pratigna Vanchan", tag:"Our promise to Bhagwan and our Gurus", img:"pratigna" },
+  { id:"thal", name:"Thal", tag:"Verses when offering food to Bhagwan and our Gurus", img:"thal" },
+  { id:"arti", name:"Arti", tag:"Remembering the Akshar-Purushottam Darshan daily", img:"arti" },
+  { id:"kirtan", name:"Kirtan", tag:"Kirtans from Anirdesh Kirtan Muktavali, in Roman and Gujarati", img:"dhun", meta:"Browse and search" },
+  { id:"diksha", name:"Satsang Diksha", tag:"Every shlok with its meaning", img:"stuti", meta:"315 shloks" },
+  { id:"facts", name:"Fact Sheet", tag:"Basic facts about our Gurus", img:"g7" },
+  { id:"schedule", name:"Schedule", tag:"Festivals and tithis for 2026, from the BAPS calendar", img:"golden", meta:"Calendar 2026" },
+  { id:"darshan", name:"Darshan", tag:"Daily photos of Mahant Swami Maharaj and the murtis, from BAPS Vicharan", img:"jaynad", meta:"Daily photos" }
+];
+
+const slides = [];
+const add = s => { s.sec = s.sec || null; slides.push(s); return s; };
+const SIDE = { jaynad:"jaynad", stuti:"stuti", dhun:"dhun2", prarthana:"prarthana", ghoshna:"ghoshna", pratigna:"pratigna", thal:"thal", arti:"arti" };
+function addText(sec, id, title, blocks, o = {}){
+  add({ sec, id, title, part: o.part || "", sub: o.sub, diff: o.diff, kind: o.kind || "text", layout: o.layout || "stack",
+    blocks, note: o.note, img: o.img || SIDE[sec], imgCut: o.imgCut });
+}
+
+const trailNum = x => { const m = x.match(/(\d+)\s*$/); return m ? +m[1] : 0; };
+const stripNum = x => x.replace(/\s+\d+$/, "").trim();
+function addSong(sec, id, title, blocks, o = {}){
+  const nums = blocks.map(b => trailNum(b.l[b.l.length - 1]));
+  const hasNums = nums.some(Boolean);
+  const gu = GU[id];
+  if (!gu || gu.length !== blocks.length) console.warn("Gujarati mismatch", id);
+  let seq = 0;
+  const verses = blocks.map((b, i) => {
+    const tek = (o.tek && i === 0) || (hasNums && i === 0 && !nums[0]);
+    const tag = tek ? "Repeat" : (seq++, hasNums && nums[i] ? nums[i] : seq);
+    const rm = b.l.map((x, j) => j === b.l.length - 1 ? stripNum(x) : x);
+    return { tag, rm, gu: gu ? gu[i] : null, e: b.e };
+  });
+  const first = stripNum(blocks[0].l[0]).replace(/[;,.\u2026\s]+$/, "");
+  add({ sec, id, kind:"bhajan", title, part: o.part || "", sub: o.sub, diff: o.diff, note: o.note, first, verses, guNote: o.guNote });
+}
+function addExtra(e){
+  let seq = 0;
+  const verses = e.verses.map((v, i) => ({ tag: e.tek && i === 0 ? "Repeat" : ++seq, rm: v.rm, gu: v.gu, e: null }));
+  const n = slides.filter(x => x.sec === e.sec && x.kind === "bhajan").length + 1;
+  add({ sec:e.sec, id:e.id, kind:"bhajan", title:`${e.sec === "dhun" ? "Dhun" : "Prarthana"} ${n}`, first:e.title, titleGu:e.titleGu, verses, extra:true });
+}
+
+/* ---------- section title slides ---------- */
+function titleSlide(secId){
+  const s = SECTIONS.find(x => x.id === secId);
+  add({ sec:secId, id:secId, kind:"cover", title:s.name, sub:s.tag, img:s.img });
+}
+
+/* ---------- JAYNAD ---------- */
+titleSlide("jaynad");
+add({ sec:"jaynad", id:"jaynad-1", kind:"calls", title:"Jaynad 1", diff:1,
+  lines: L("Shri Swaminarayan Bhagwan ni Jay!\nAkshar Purushottam Maharaj ni Jay!\nGunatitanand Swami Maharaj ni Jay!\nBhagatji Maharaj ni Jay!\nShastriji Maharaj ni Jay!\nYogiji Maharaj ni Jay!\nPramukh Swami Maharaj ni Jay!\nMahant Swami Maharaj ni Jay!") });
+add({ sec:"jaynad", id:"jaynad-2", kind:"calls", title:"Jaynad 2", sub:"Extended", diff:1,
+  lines: L("Shri Swaminarayan Bhagwan ni Jay!\nAkshar Purushottam Maharaj ni Jay!\nGunatitanand Swami Maharaj ni Jay!\nRadha-Krishna Bhagwan ni Jay!\nSiyavar-Ramchandra Bhagwan ni Jay!\nUmapati-Shankar Bhagwan ni Jay!\nBhagatji Maharaj ni Jay!\nShastriji Maharaj ni Jay!\nYogiji Maharaj ni Jay!\nPramukh Swami Maharaj ni Jay!\nMahant Swami Maharaj ni Jay!") });
+add({ sec:"jaynad", id:"jaynad-3", kind:"pairs", title:"Jaynad 3", sub:"Birthplaces", diff:2,
+  pairs: [["Chhapaiya Gãm ni Jay!","Swaminarayan Bhagwan ni Jay!"],["Bhadra Gãm ni Jay!","Gunatitanand Swami Maharaj ni Jay!"],["Mahuva Gãm ni Jay!","Bhagatji Maharaj ni Jay!"],["Mahelav Gãm ni Jay!","Shastriji Maharaj ni Jay!"],["Dhari Gãm ni Jay!","Yogiji Maharaj ni Jay!"],["Chansad Gãm ni Jay!","Pramukh Swami Maharaj ni Jay!"],["Jabalpur Gam ni Jay!","Mahant Swami Maharaj ni Jay!"]] });
+add({ sec:"jaynad", id:"jaynad-4", kind:"pairs", title:"Jaynad 4", sub:"Childhood names", diff:2,
+  pairs: [["Ghanshyam Maharaj ni Jay!","Swaminarayan Bhagwan ni Jay!"],["Mulji Sharma ni Jay!","Gunatitanand Swami Maharaj ni Jay!"],["Pragji Bhagat ni Jay!","Bhagatji Maharaj ni Jay!"],["Dungar Bhagat ni Jay!","Shastriji Maharaj ni Jay!"],["Jina Bhagat ni Jay!","Yogiji Maharaj ni Jay!"],["Shantilal ni Jay!","Pramukh Swami Maharaj ni Jay!"],["Vinubhai ni Jay!","Mahant Swami Maharaj ni Jay!"]] });
+
+/* ---------- DHYAN ---------- */
+titleSlide("dhyan");
+const GURUS6 = "Gunatitanand Swami, Bhagatji Maharãj, Shastriji Maharãj, Yogiji Maharãj, Pramukh Swami Maharãj tatha Mahant Swami Maharãj";
+addText("dhyan","dhyan-1","Dhyan 1",[
+  B("He Shriji Maharãj! Ãp ãpnu Akshardham, tatha ãpna mukto sahit, amãri (bal/balika) sabha mã padhãro.\nHe Maharãj, ãpe sundar jariyani vastro paheryã chhe.\nMastak par [sonano mughat/pagh/safo/topi] paheryo chhe.\nKãn mã sundar kundal paheryã chhe.\nGalã mã gulãb no hãr paheryo chhe.\nÃpnã jamanã hãth mã, sundar reshmi rumal, ane sonani chhadi chhe.\nHe Bhagwan! Mashru nã gãdi-takiye yukt sinhãsano taiyãr rãkhya chhe.\nÃp, tatha Gunatitanand Swami, Bhagatji Maharãj, Shastriji Maharãj, Yogiji Maharãj, Pramukh Swami Maharãj tatha Mahant Swami Maharãj sathe padhari amane pãvan karo.",
+    "O’ Shriji Maharaj, please come with your Akshardham (Gunatitanand Swami) and aksharmukto (liberated souls) to our assembly today.\nO’ Bhagwan, you are wearing elegant clothes.\nYou have ordained a [gold crown/pagh/safo/hat] on your head.\nYou are wearing beautiful earings.\nYou are wearing a rose garland around your neck.\nIn your right hand, you are holding a silk-woven handkerchief and a golden cane.\nO' Bhagwan! A golden throne with a soft padding and silk-woven pillows is prepared for you to sit.\nWith Gunatitanand Swami, Bhagatji Maharaj, Shastriji Maharaj, Yogiji Maharaj, Pramukh Swami Maharaj, and Mahant Swami Maharaj, please bless our gathering today.")
+],{diff:1,kind:"dhyan",img:"murti1",imgCut:true,part:"Everyday"});
+addText("dhyan","dhyan-2","Dhyan 2",[
+  B("He Shriji Maharãj! Ãp ãpnu Akshardham, tatha ãpna mukto sahit, amãri (bal/balika) sabha mã padhãro.\nÃpe sundar lãl survãl-jãmo ane bhareli sundar majãni koti paheri chhe.\nÃpnã mastak upar sundar safed sãfo shobhi rahyo chhe.\nKãppad mã tilak-chãndlo sundar lãge chhe.\nGalã ma sundar rang-berangi gulãb na hãr ati sundar lãge chhe.\nÃpnã hãth ma sundar fulona gajarã paherya chhe.\nPãv mã sonana sundar jhanjar ane mojadi paheri chhe.\nÃp tathã Gunatitanand Swami, Bhagatji Maharãj, Shastriji Maharãj, Yogiji Maharãj, Pramukh Swami Maharãj tatha Mahant Swami Maharãj sathe pãdhãri amane pãvan karo.",
+    "O’ Shriji Maharaj, please come with your Akshardham (Gunatitanand Swami) and aksharmukto (liberated souls) to our assembly today.\nO’ Shriji Maharaj, you are wearing a red outfit with an embroidered vest on top.\nYou have ordained a beautiful safo on your head.\nYour forehead has a bright tilak-chandlo.\nThe colorful garland around your neck is beautiful.\nYou have flower bracelets around your wrist.\nYou are wearing golden anklets and traditional shoes.\nWith Gunatitanand Swami, Bhagatji Maharaj, Shastriji Maharaj, Yogiji Maharaj, Pramukh Swami Maharaj, and Mahant Swami Maharaj, please bless our gathering today.")
+],{diff:2,kind:"dhyan",img:"murti2",imgCut:true,part:"Summer"});
+addText("dhyan","dhyan-3","Dhyan 3",[
+  B("He Shriji Maharãj! Ãp, ãpnu Akshardham, tatha ãpna mukto sahit, amãri (bal/balika) sabha mã padhãro.\nBahãr thandu vatavaran chhe.\nÃpe sundar reshmi jabho ane dhoti paherya chhe.\nÃpnã mastak upar safed rang ni topi shobhi rahi chhe.\nÃpnã kapãd ma tilak-chandlo khubaj sobhi rahi chhe.\nÃpnã galã ma sundar sonani necklace ane scarf sobhi rahyu chhe.\nÃpe pavma saras mojadiyo paherya chhe.\nÃp tatha Gunatitanand Swami, Bhagatji Maharãj, Shastriji Maharãj, Yogiji Maharãj, Pramukh Swami Maharãj tatha Mahant Swami Maharãj sathe padhari amane pãvan karo.",
+    "O’ Shriji Maharaj, please come with your Akshardham (Gunatitanand Swami) and aksharmukto (liberated souls) to our assembly today.\nThe weather today is very cold.\nYou are wearing an elegant jhabho and dhoti.\nYou have ordained a white hat.\nYour forehead has a bright tilak-chandlo.\nYou have accepted a gold necklace and scarf around your neck.\nYou are wearing wool shoes.\nWith Gunatitanand Swami, Bhagatji Maharaj, Shastriji Maharaj, Yogiji Maharaj, Pramukh Swami Maharaj, and Mahant Swami Maharaj, please bless our gathering today.")
+],{diff:2,kind:"dhyan",img:"murti3",part:"Winter"});
+
+/* ---------- STUTI ---------- */
+titleSlide("stuti");
+const stutiSet = (id, title, sub, diff, items) => addText("stuti", id, title, items, { sub, diff });
+stutiSet("stuti-1","Stuti 1","",1,[
+  B("Guṇātītokṣharam Brahma Bhagwān Puruṣhottamah |\nJano jānan-nidam satyam muchyate bhava-bandhanāt ||","Gunatitanand Swami is Aksharbrahman. Shriji Maharaj is Bhagwan Purushottam. Whoever understands this principle will be freed from the cycles of births and deaths."),
+  B("Gurur-brahmā gurur-viṣhṇur gurur-devo maheshvarah ।\nGuruhu sākṣhāt param brahma, tasmai shrīgurave namah ॥","The Guru who shows the path to eradicating the world’s miseries is Brahmā, is Vishnu, and is Mahādev. The one who gives true knowledge is the manifest form of Parabrahma (Shri Guru Gita)."),
+  B("Tvameva mātā cha pitā tvameva\nTvameva bandhushcha sakhā tvameva |\nTvameva vidyā draviṇam tvameva\nTvameva sarvam mama deva deva ||","You only are (my) mother, you are my father, you are my kin, you are my friend, you are my knowledge, and you are my wealth. You are the God of all deities and you are everything to me (Shri Pandava Gita)."),
+  B("Aum sahanāvavatu saha nau bhunaktu saha vīryam karavāvahai |\nTejasvīnā-vadhītamastu mā vid-viṣhāvahai |\nAum shāntihi shāntihi shāntihi |","O Parmatma! Protect us. Nurture us both. Bless us that we may stay together and engage in noble and godly works. Bless us that what we learn is virtuous and that we do not develop animosity with each other (Taittiriya Upanishad).")
+]);
+stutiSet("stuti-2","Stuti 2","",2,[
+  B("Shrīmat-‍sad‍guṇa shālinam chidachidi vyāptam cha divyākṛutim\nJīveshākṣhara mukta-koṭi sukhadam naikāvatārādhipam ।\nGneyam Shrī Puruṣhottamam munivarair-vedādikīrtyam vibhūm\nTammūlākṣhara-yuktameva Sahajānandam cha vande sadā ॥","One who is adorned with eternal virtues; who is all-pervasive; whose form is divine; who endows jivas, ishwars, and infinite muktas with bliss; who is the cause of all avatars; whose glory is sung in the Vedas; and who is worthy of knowing by even the great Munis; to that Sahajanand, along with Akshar, I bow eternally."),
+  B("Vande Shrī Puruṣhottamam cha paramam dhāmākṣharam gnānadam\nVande Prāgajī Bhakta-meva-managham brahmaswarūpam mudā |\nVande Yagnapuruṣhdāsa charaṇam Shrī Yogīrājam tathā\nVande Shrī Pramukham Mahanta-guṇinam mokṣhāya bhaktyā sadā ||","I bow to the magnificent Purna Purushottam Narayan Sahajanand Swami. I bow to the form of Akshardham, Aksharbrahma Gunatitanand Swami, who is the endower of ultimate knowledge. I bow with love to Pragji Bhakta who is devoid of sin and is brahmaswarup. I continuously bow with devotion to Shastriji Maharaj, Yogiji Maharaj, Pramukh Swami Maharaj, and manifest Guruhari Mahant Swami Maharaj, who is the source of all virtues, for my liberation."),
+  B("Sarvetra sukhinaha santu, sarve santu nirāmayāh |\nSarve bhadrāni pashyantu, mā kashchid dukhamāpnuyāt ||","May all be happy on this earth. May all be healthy. May all see good in everything. May no one be unhappy.")
+]);
+stutiSet("stuti-3","Stuti 3","Satsang Diksha",3,[
+  B("Swāminārāyaṇah sākshād Akshara-Purushottamaha;\nSarvebhyah paramām shāntim ānandam sukham arpayet.","May Swaminarayan Bhagwan, who is Akshar-Purushottam Maharaj himself, bestow ultimate peace, bliss and happiness on all. (1)"),
+  B("Prītih kāryā’tma-buddhish-cha Brahmā’kshare gurau draḍhā;\nPratyaksha-Bhagavad-bhāvāt sevyo dhyeyah sa bhaktitaha.","One should foster intense love and ātmabuddhi for the Aksharbrahman guru. Believing the guru as the manifest form of Bhagwan, one should serve him and meditate upon him with devotion. (108)"),
+  B("Nijā’tmānam brahmarūpam deha-traya-vilakshaṇam;\nVibhāvyopāsanam kāryam sadaiva Parabrahmaṇaha.","Identify one’s ātmā, which is distinct from the three bodies, as brahmarup and always offer upāsanā to Parabrahman. (116)"),
+  B("Upāsya-Sahajānanda Haraye Parabrahmaṇe;\nMūlā’kshara-Guṇātītā nandāya Swāmine tathā.\nBhagatajī-Mahārāja sākshād-vignāna-mūrtaye;\nYagnapurushadāsāya satya-siddhānta-rakshiṇe.\nVātsalyā’rdrā’tmane nityam ānanda-brahma-yogine;\nVishva-vandya-vinamrāya gurave Pramukhāya cha.\nPragata-brahmaswarupāya Mahant Swāmi Maharājāya namaha.","I bow down to (1) Parabrahman Sahajanand Shri Hari, the focus of upāsanā, (2) Mul Akshar Gunatitanand Swami, (3) Bhagatji Maharaj, the embodiment of wisdom, (4) Yagnapurushdasji (Shastriji Maharaj), the protector of the true siddhānt, (5) the forever affectionate and blissful embodiment of Aksharbrahman, Yogiji Maharaj and (6) Guru Pramukh Swami Maharaj, who is humble and revered throughout the world. (311 to 314)\nI bow down to the present form of Aksharbrahma, Mahant Swami Maharaj.")
+]);
+stutiSet("shloks","Additional Shloks","",1,[
+  B("Dhanyo’smi purna-kāmo’smi nishpāpo nirbhayah sukhi\nAkshara-guru-yogena Swaminārāyan-āshrayat |","Having taken refuge in Swaminarayan Bhagwan through the association of the Aksharbrahman guru, I am blessed, I am fulfilled, I am without sins, I am fearless, and I am blissful. (Ashray Diksha Mantra)"),
+  B("Uttishtha Sahajānanda Shri-Hare Purushottama\nGunātitā’kshara brahmann-uttishtha krupayā guro |\nĀgamyatām hi pujārtham āgamyatām mad-ātmataha\nSānnidhyād darshanād divyāt saubhāgyam vardhate mama ||","O Sahajanand Shri Hari! O Purushottam! O Aksharbrahman Gunatit gurus! Please shower compassion [upon me] and awaken. Please come forth from my ātmā, to accept my puja. I become more blessed due to your divine presence and darshan. (Nitya Puja Ahvan Mantra)"),
+  B("Bhaktyaiva divya-bhāvena pujā te sam-anushthitā\nGachchhā’tha tvam mad-ātmānam Akshara-Purushottama |","O Purushottam Narayan together with Aksharbrahman! I have performed your puja with devotion and divyabhāv. Now, please reside within my ātmā. (Nitya Puja Punaragaman Mantra)"),
+  B("Gunãtitam gurum prãpya, Brahmarupam nijãtmanaha\nVibhavya dãsbhãvena, Swãminãrãyanam bhaje |","Having attained a Gunatit Guru, I believe my atma to be brahmarup and offer worship to Bhagwan Swaminarayan with humility. (Dhyey Mantra)"),
+  B("Shriharim sãksharam sarvadeveshvaram\nBhaktidharmãtmajam divyarupam param |\nShãntidam Muktidam kãmadam kãranam\nSwãminãrãyanam Nilkantham bhaje ||","I offer worship to Bhagwan Swaminarayan, also known as Nilkanth Varni. As Shri Hari, together with Aksharbrahman, He is resplendent. He is the God of all gods, the son of Bhakti and Dharma, and has the supreme divine form. He is the bestower of peace, mukti (liberation), fulfiller of all desires, and the cause of all causes. (Purnahuti Shlok)")
+]);
+
+/* ---------- DHUN ---------- */
+titleSlide("dhun");
+addSong("dhun","dhun-1","Dhun 1",[
+  B("Swāmī ane Nārāyaṇ (2),\nSwāmī te Guṇātīt Swāmī (2),\nNārāyaṇ Sahajānand Swāmī (2),\nSwāmī ane Nārāyaṇ (2),"),
+  B("Akṣhar ane Puruṣhottam (2),\nAkṣhar te Guṇātīt Swāmī (2),\nPuruṣhottam Sahajānand Swāmī (2),\nAkṣhar ane Puruṣhottam (2),"),
+  B("Ātmā ne Parmātmā (2),\nĀtmā Guṇātīt Swāmī (2),\nParmātmā Sahajānand Swāmī (2),\nĀtmā ne Parmātmā (2)."),
+  B("Brahma ane Parabrahma (2),\nBrahma te Guṇātīt Swāmī (2),\nParabrahma Sahajānand Swāmī (2),\nBrahma ane Parabrahma (2),")
+],{diff:1,layout:"grid",sub:"Opening line: Swāmī ane Nārāyaṇ (2), Akṣhar ane Puruṣhottam, (2), Ātmā ne Parmātmā (2), Brahma ane Parabrahma. (2)",
+  note:"Chant the name of Swaminarayan. Gunatitanand Swami is known as Swami, Akshar, Brahman, Atma. Sahajanand Swami is known as Narayan, Purushottam, Paramatma, Parabrahman."});
+addSong("dhun","dhun-2","Dhun 2",[
+  B("Lagnī lāgī mane Swāminārāyaṇ nāmnī,","Lovingly chant the name of Swaminarayan Bhagwan."),
+  B("Swāminārāyaṇ nāmnī ne Shrī Ghanshyāmnī...","Lovingly chant the name of Swaminarayan Bhagwan, remembering Ghanshyam Maharaj."),
+  B("Swāminārāyaṇ nāmnī ne Guṇātīt Dhāmnī...","Lovingly chant the name of Swaminarayan Bhagwan, remembering Gunatitanand Swami."),
+  B("Swāminārāyaṇ nāmnī ne Bhagatjī Mahārājnī...","Lovingly chant the name of Swaminarayan Bhagwan, remembering Bhagatji Maharaj."),
+  B("Swāminārāyaṇ nāmnī ne Shāstrījī Mahārājnī...","Lovingly chant the name of Swaminarayan Bhagwan, remembering Shastriji Maharaj."),
+  B("Swāminārāyaṇ nāmnī ne Yogījī Mahārājnī...","Lovingly chant the name of Swaminarayan Bhagwan, remembering Yogiji Maharaj."),
+  B("Swāminārāyaṇ nāmnī ne Pramukh Swāmī Mahārājnī...","Lovingly chant the name of Swaminarayan Bhagwan, remembering Pramukh Swami Maharaj."),
+  B("Swāminārāyaṇ nāmnī ne Mahant Swāmī Mahārājnī...","Lovingly chant the name of Swaminarayan Bhagwan, remembering Mahant Swami Maharaj.")
+],{diff:1,max:4});
+addSong("dhun","dhun-3","Dhun 3",[
+  B("Preme premthī bolo, Swāminārāyaṇ Bhagwān;\nSwāminārāyaṇ Bhagwān, Swāminārāyaṇ Bhagwān... Preme 1","Chant the name of Swaminarayan Bhagwan with love…"),
+  B("Jīvne mokṣhno ādhār, Swāminārāyaṇ Bhagwān... Preme 2","Chant the name of Swaminarayan Bhagwan, who grants salvation to countless souls…"),
+  B("Akṣhardhāmmā rahenār, Swāminārāyaṇ Bhagwān... Preme 3","Chant the name of Bhagwan Swaminarayan, who eternally resides in Akshardham…"),
+  B("Mahant Swāmīmā vasanār, Swāminārāyaṇ Bhagwān... Preme 4","Chant the name of Bhagwan Swaminarayan, who resides in Mahant Swami Maharaj...")
+],{diff:2});
+addSong("dhun","dhun-4","Dhun 4",[
+  B("Jay Akṣharpati Puruṣhottam, jay jay Swāmī Sahajānand;","Praise to the Lord of Aksharbrahman. Praise to Sahajanand Swami."),
+  B("Nārāyaṇ Naṭvar Ghanshyām, Swāminārāyaṇ Bhagwān... 1","Ghanshayam Maharaj, Shri Swaminarayan Bhagwan, is Narayan."),
+  B("Guṇātītānand Swāmī Mūḷ Akṣhar, Sahajānand ek Parmeshvar;\nEm samajīne leshe nām, te to jāshe Akṣhardhām... 2","Gunatitanand Swami is the manifest form of Aksharbrahman. Sahajanand [Swami] is Parameshwar [supreme Bhagwan]. If one chants the name of Bhagwan while understanding this principle, they will go to Akshardham."),
+  B("Swāmī Sahajānand Mahārāj, Mahant Swāmīmā vichare āj;\nMahant Swāmīmā vichare āj, anek jīvonā kalyāṇ kāja... 3","Sahajanand Swami Maharaj travels today through Mahant Swami Maharaj. Bhagwan Swaminarayan is present today through Mahant Swami Maharaj for the purpose of liberating countless souls.")
+],{diff:2});
+addSong("dhun","dhun-5","Dhun 5",[
+  B("Swāminārāyaṇ nām mārā vahālā, Swāminārāyaṇ Nārāyaṇ... 1","I lovingly chant the name of Swaminarayan Bhagwan."),
+  B("Dharm-Bhaktinā lāl mārā vahālā, Swāminārāyaṇ Nārāyaṇ... 2","I lovingly chant the name of Swaminarayan Bhagwan, who is the son of Dharmadev and Bhaktimata."),
+  B("Nīlkanṭh nām dharnār mārā vahālā, Swāminārāyaṇ Nārāyaṇ... 3","I lovingly chant the name of Swaminarayan Bhagwan, who bears the name Nilkanth [Varni]."),
+  B("Sahajānand samrath mārā vahālā, Swāminārāyaṇ Nārāyaṇ... 4","I lovingly chant the name of Swaminarayan Bhagwan, who is Sahajanand, the all-doer.")
+],{diff:1});
+addSong("dhun","dhun-6","Dhun 6",[
+  B("Bolo re Swāminārāyaṇ bolo,\nEkvār mukhthī Swāminārāyaṇ,\nSwāminārāyaṇ Swāminārāyaṇ... Bolo 1","Speak the name of Swaminarayan just once with your mouth."),
+  B("Ūngatā ne jāgtā Swāminārāyaṇ,\nNā’tā ne dhotā Swāminārāyaṇ,\nSwāminārāyaṇ Swāminārāyaṇ... Bolo 2","While sleeping and while awake, say Swaminarayan. While taking a shower and washing oneself, say Swaminarayan."),
+  B("Hartā ne fartā Swāminārāyaṇ,\nŪṭhtā ne bestā Swāminārāyaṇ,\nSwāminārāyaṇ Swāminārāyaṇ... Bolo 3","While moving around, say Swaminarayan. While standing and sitting, say Swaminarayan."),
+  B("Hālatā ne chālatā Swāminārāyaṇ,\nKhātā ne pītā Swāminārāyaṇ,\nSarve kriyāmā Swāminārāyaṇ,\nSwāminārāyaṇ Swāminārāyaṇ... Bolo 4","While eating and drinking say Swaminarayan. While walking anywhere, anytime, say Swaminarayan. Say Swaminarayan in every task you perform.")
+],{diff:1});
+addSong("dhun","dhun-7","Dhun 7",[
+  B("Hari bhajo Hari bhajo Hari Ghanshyām,\nSwāminārāyaṇ Nīlkanṭh nām...","Sing the name of Hari! Sing the name of Ghanshyam! Sing the name of Bhagwan Swaminarayan, Nilkanth Varni!"),
+  B("He sarvoparī divya rāje Akṣhardhām,\nKartā sākār svayam Sahajānand shyām... Hari bhajo...","O Sahajanand, you are supreme, the divine lord of Akshardham, the all-doer, and ever possessing a divine form."),
+  B("Sarvakartā sākār Shrī Ghanshyām,\nGuṇātītānand Mūḷ Akṣhardhām... Hari bhajo...","Ghanshyam Maharaj [Bhagwan Swaminarayan] is the all-doer. Gunatitanand Swami is his eternal abode."),
+  B("He pragaṭ muktidātā Guṇātīt Dhām,\nAkṣharbrahma sant sohe shāshvat virām... Hari bhajo...","The present form [of Bhagwan Swaminarayan] and the giver of liberation is the Gunatit Satpurush. You eternally remain present through the Aksharbrahman Sadhu."),
+  B("Pragaṭ Hari Guru rūpe rāje Ghanshyām,\nMahant Swāmī āje Hari keru Dhām...Hari bhajo...","The present form of Ghanshyam Maharaj is our guruhari, Mahant Swami Maharaj, who is Hari's divine abode.")
+],{diff:3,tek:true});
+EXTRA.filter(e => e.sec === "dhun").forEach(addExtra);
+
+/* ---------- PRARTHANA ---------- */
+titleSlide("prarthana");
+addSong("prarthana","prarthana-1","Prarthana 1",[
+  B("He Parameshwar mangaldātā, chhīe ame sau tārā bāḷ;\nDe darshan tuj divya manohar, vandan karīe vāramvār... 1","O Bhagwan! Giver of auspicious things, we are all Your children. Give us your beautiful and divine darshan. We bow down to you again and again."),
+  B("Savār paḍe ne pankhī jāge, kilkil gāye tāru gān;\nJhālar jhaṇaṇe mandir gunje, jay jay thāye tāru nām... 2","In the morning, birds wake up and sing Your glory. Bells ring in the mandir echoing with the victory of Your name."),
+  B("Parhītkārī tu chhe Swāmī, sakal jagatno sarvādhār;\nNānā moṭā sau mānavno, ek ja tu chhe tāraṇhār... 3","Swami! You are the benefactor of all, and the ultimate foundation of the entire universe. You are the only salvation of all humans, young and old."),
+  B("Bhaṇtar gaṇtar evu deje, deje bhakti ne tuj gnān;\nMātāpītā ne santgurunā rājīpānu karīe pān... 5","O Bhagwan! Give us proper education and development, Your devotion, and Your knowledge so that we receive the joyful blessings of our mother, father, and our guru.")
+],{diff:1,note:"Verse numbering follows the printed book, which goes from 3 to 5."});
+addSong("prarthana","prarthana-2","Prarthana 2",[
+  B("Svīkārī lyo svīkārī lyo, vandan āj amārā,\nAme bāḷak chhīe tamārā, Swāmī bāḷak chhīe tamārā...","Please accept our vandan (salutations) today. We are your children, O Swami! We are your children."),
+  B("Nathī amārī pās ho Bhagwan, bhāt bhātnā fūlo;\nPaṇ urnī bagīomā khīlyā chhe, bhaktibhāvnā fūlo;\nE fūlone mānī lejo, kumaḷā hraday amārā... ame","Lord, we do not have various different types of flowers. But in the garden of our hearts, there are flowers of devotion. Please believe those flowers to be our tender hearts."),
+  B("Bhoḷā thaīne karīe ame to, bhāt bhātnī bhulo;\nPaṇ tujne na bhulīe hardam, amo chaḍāvīe fūlo;\nE fūlomā mūkīe ame to, hardam prāṇ amārā... ame","In our innocence we make many different types of mistakes. But we will never forget you, and will always offer you flowers. In those flowers, we will always put our life.")
+],{diff:2,tek:true});
+addSong("prarthana","prarthana-3","Prarthana 3",[
+  B("Swāmī Bāpā amārī tame rakshā karo,\nMam mastak par tame hast dharo...","Swamibapa, please protect me by placing your hand on my head."),
+  B("Mārā haiyā taṇo sahu mel haro,\nVaḷī bhakti taṇo rūḍo bhāv bharo;\nMāre āshro ek tamāro raho... Swāmī Bāpā","Cleanse my heart from all the dirt, and fill it with only devotion, as you are my only support."),
+  B("Mārā hāthmā āpnu kām hajo,\nMārā mukhmā āpnu nām hajo;\nMāre kāne kathā avīrām hajo... Swāmī Bāpā","Allow my hands to be in your service; Let my mouth only be used to sing your name; Let my ears only listen to your glory."),
+  B("Mane sadāy santono sang hajo,\nMane Prabhu bhajanmā prasang hajo;\nAngeangmā bhaktino rang hajo... Swāmī Bāpā","Always let me be in the presence of sadhus. Let me participate in the song of the Lord. Let my entire body be filled with the colors of devotion.")
+],{diff:2,tek:true});
+addSong("prarthana","prarthana-4","Prarthana 4",[
+  B("He Akṣhar-Puruṣhottam pyārā, mangal karanārā;\nPāye paḍīne vandan karatā, bāḷak sau tārā...","O Akshar-Purushottam, I bow down at your feet as your child."),
+  B("Sarvoparī sākār divya chho, chho kartā-hartā;\nSant swarūpe pragaṭ raho chho, muktinā dātā... He Akṣhar","You are supreme, possess a divine form, and are the all-doer. You are present today through the Aksharbrahman Sadhu to provide liberation to all."),
+  B("Niyam pālannī shakti dejo, kaṣhṭo haranārā;\nSamp, saiyam ne bhakti dejo, karuṇā dharanārā... He Akṣhar","Have compassion on me and give me the strength to follow your niyams, overcome all obstacles, keep unity, have patience, and offer devotion."),
+  B("Bhaṇīe gaṇīe vinayī banīe, thaīe ame sārā;\nMātā-pītā ne jan sevānā, āshiṣh do nyārā... He Akṣhar","I ask for your blessings to be a good person, study hard, be polite, and serve my parents and society.")
+],{diff:2,tek:true});
+addSong("prarthana","prarthana-5","Prarthana 5",[
+  B("Ame sau Swāmīnā bāḷak, Jīvīshu Swāmīne māṭe..\nAme sau Shrījītaṇā yuvak, Laḍīshu Shrījīne māṭe...","We are the children of Swami; we will live for him. We are the youths of Shriji Maharaj; we will fight for him."),
+  B("Nathī ḍartā nathī kartā, Amārā jānnī parvā;\nAmāre ḍar nathī koīno, Ame janmyā chhīe marvā... ame","We are fearless and we will not stop sacrificing our lives. We are afraid of none, for we are born and we will die."),
+  B("Ame ā yagna ārambhyo, Balidāno ame daīshu;\nAmārā Akshar Purushottam, Guṇātīt gnānne gāīshu... ame","We have initiated this yagna and we will sacrifice for our principles. We will sing the praises and spread the knowledge of Akshar Purushottam."),
+  B("Ame sau Shrījī taṇā putro, Akshare vās amāro chhe;\nSvadharmī bhasma choḷī to, Amāre kshobh shāno chhe... ame","We are the children of Shriji; we have our home in Akshar. We will dissolve ourselves by being committed, following his commands. We have no apprehension whatsoever of what the world thinks."),
+  B("Juo sau Motīnā Swāmī, Na rākhī kaī te khāmī;\nPragaṭ Purushottam pāmī, Maḷyā Guṇātīt Swāmī... ame","Look at Motidas' guru [i.e. Shastriji Maharaj] who has no flaws. We have met the present form of Purushottam through the Gunatit sant.")
+],{diff:2,tek:true});
+addSong("prarthana","prarthana-6","Prarthana 6",[
+  B("Tamārī mūrti vinā mārā Nāth re, Bīju mane āpsho mā;\nHu to e ja māgu chhu jodī hāth re, Bīju mane āpsho mā...","O Lord, the darshan of Your murti is all that I wish for. Please do not give me anything else. With folded hands, this is all that I ask from You. Please do not give me anything else."),
+  B("Āpo tamārā janno sang re,\nMārā jīvamā e ja umang re... bīju","Give me the company of Your devotees. That is the only joy in my soul."),
+  B("Mārā urmā karo nivās re,\nMane rākho rasiyā tam pās re... bīju","Please reside within my heart. Always keep me close to You, my Lord."),
+  B("Ej arjī Dayānidhi dev re,\nĀpo charaṇkamalni sev re... bīju","O merciful Lord, give me the service of Your divine feet. That is my request."),
+  B("Karo itar vāsanā dūr re,\nRākho Premānandne hajūr re... bīju","O Lord, take away my bad desires. Keep Premãnand close and at Your service.")
+],{diff:3,tek:true});
+addSong("prarthana","prarthana-7","Prarthana 7",[
+  B("Bhūlīsh hu jagatnī māyā, Gurujī nahī bhulu tamne;\nJīvan ādhār Dīnbandhu, Gurujī nahī bhulu tamne...","O Guruji, I will forget all worldly things, but I will never forget you, for you are my lifeline and friend of the meek."),
+  B("Kadāpi mahelmā sūto, Rakhaḍto shaher ke raste;\nSukhī hau ke dukhī hau, Paṇ gurujī nahī bhulu tamne... 1","Whether I am sleeping in a palace or roaming the streets; Whether I have happiness or sorrows, I will never forget you."),
+  B("Banu hu rank ke rājā, Kadāpi sheth duniyāno;\nAmīrī ke fakīrīmā, Gurujī nahī bhulu tamne... 2","Whether I become the king of the world or a simple servant; Whether I am rich or poor, I will never forget you"),
+  B("Jīvannā dhampachhāḍāmā, Agar mrutyu bichhānāmā;\nMaraṇnā shvās letā paṇ, Gurujī nahī bhulu tamne... 3","In the ups and downs of my life, even on my deathbed while taking my last breath, I will never forget you."),
+  B("Dukhonā ḍungaro tūṭe, Kadi ākhu jagat ruṭhe;\nParantu prāṇnā bhoge, Gurujī nahī bhulu tamne... 4","Even if I face mountains of sorrows, and the whole world is against me, I will never forget you, even if this means giving up my life."),
+  B("Pūryā man mandire Swāmī, Pachhīthī kyā javānā chho?\nDīvāno dās Rasik kahe chhe, Gurujī nahī bhulu tamne... 5","O Guruji, when you are done staying in my mandir, where will you go? Even this divine servant, Rasik, says that I will never forget you.")
+],{diff:3,tek:true});
+EXTRA.filter(e => e.sec === "prarthana").forEach(addExtra);
+
+/* ---------- GHOSHNA ---------- */
+titleSlide("ghoshna");
+add({ sec:"ghoshna", id:"ghoshna-1", kind:"text", layout:"stack", img:"ghoshna", title:"Ghoshna", sub:"Based on the Taittiriya Upanishad", part:"Respect",
+  blocks:[
+    { lg:[["Mãtru Devo Bhava","Mãtane dev samãn jãno. Mãtãne vandan karo."],["Pitru Devo Bhava","Pitãne dev samãn jãno. Pitãne vandan karo."],["Atithi Devo Bhava","Atithine dev samãn jãno. Atithine vandan karo."],["Acharya Devo Bhava","Acharya dev samãn jãno. Acharyane vandan karo."],["Paraspar Devo Bhava","Ek bijãne dev samãn jãno."]],
+      e:L("I bow down to my mother, as I respect my mother as I respect Bhagwan.\nI bow down to my father, as I respect my father as I respect Bhagwan.\nI bow down to my guests, as I respect my guests as I respect Bhagwan.\nI bow down to my teachers, as I respect my teachers as I respect Bhagwan.\nI bow down to all, as I respect all as I respect Bhagwan.") }
+  ]});
+add({ sec:"ghoshna", id:"ghoshna-2", kind:"text", layout:"stack", img:"ghoshna", title:"Ghoshna", sub:"Based on the Taittiriya Upanishad", part:"Conduct",
+  blocks:[
+    { lg:[["Satyam vada","Sãchu bolo."],["Priyam vada","Priya bolo."],["Dharamam chara","Dharmanu ãcharan karo."],["Svãdhyãyãn mã pramadaha","Abhyãsmã ãlas na karo."]],
+      e:L("Speak the truth. Speak with care.\nFollow and uphold righteousness with pride.\nDo not be idle in your studies.") }
+  ]});
+add({ sec:"ghoshna", id:"ghoshna-3", kind:"text", layout:"stack", img:"ghoshna", title:"Ghoshna", sub:"Based on the Taittiriya Upanishad", part:"Jay Ho",
+  blocks:[
+    { l:L("Dharmaki jay ho!\nAdharmakã nãsha ho!\nPrãniyome sadbhãvnã ho!\nVishvakã Kalyãn ho!"),
+      e:L("Victory to dharma (righteousness)! Defeat to adharma (unrighteousness)!\nMay we be harmonious with all and the environment! May all in the world attain salvation!") }
+  ]});
+
+/* ---------- PRATIGNA ---------- */
+titleSlide("pratigna");
+add({ sec:"pratigna", id:"pratigna-1", kind:"text", layout:"stack", img:"pratigna", title:"Pratigna Vanchan", sub:"Our promise to Bhagwan and our Gurus",
+  blocks:[
+    B("Aksharam Aham Purushottamadãso'smi |\nAkshar evo hu Purushottamnu dãs chhu.\n\nHe Maharãj! He Swãmi! He Mahant Swãmi Maharãj!\n\nSaune satsang nu yathãrth sukh ãve. Sarvani sarva samasyao nu nirãkaran karjo. Antah shatru thaki tatha aham mamattva rupi mãyã thaki tathã kusang thaki rakshã karjo.\n\nÃpna ma tathã ãpnã bhakto mã akhand divyabhãv rahe. Saunã dãsãnu dãs thai rehevãy. Sarvatra sarvakãle gunnuj darshan thãy. Samp vadhãrvãno bal male.\n\nAkshar-Purushottam siddhant amarã jiva mã dradh thãy ane tenu pravartan kari shakiye.\n\nAne ãj janme ekãntik dharma siddha kari Akshardhãm pãmiye evã ãshirvãd ãpjo.",
+      "O' Maharaj! O' Swami! O' Mahant Swami Maharaj! May all of us attain the complete bliss of satsang. May all of our challenges be removed. May you protect us from our inner enemies of ignorance and ego, and from negative company. May we only see divinity in your form and in your devotees. May we be a servant of servants of all. May we always see the virtues in others. May we have the strength to develop unity. May the Akshar-Purshottam Darshan be ingrained in our soul, and may we spread [the Akshar-Purushottam Darshan] around the world. May we become ekantik (elevated spiritual state) in this very life and attain Akshardham. This is what we ask your blessings for.")
+  ]});
+
+/* ---------- THAL ---------- */
+titleSlide("thal");
+addText("thal","thal-1","Thal 1",[
+  B("Māre gher āvjo Chhogalādhārī...\nLādu jalebī ne sev suvādī, Hu to bhāve karī lāvī chhu ghari...","Oh Maharaj (who wears a turban with a choglu)! Come to my house. I will lovingly offer you ladu, jalebi, sev, suvadi, and ghari."),
+  B("Sūran pūran ne bhājī kārelā, pāpad vali vaghārī;\nVantāk vālodnā shāk karyā, me to cholāfalī chhamkārī... māre","I have lovingly prepared puran poli, karela nu shak, and papad vadi. I have cooked the shak of eggplants and peas, and fried cholafali."),
+  B("Kāju kamodnā bhāt karyā, me to dāl karī bahu sārī;\nLimbu kākdīnā lejo athānā, kadhī karī chhe Kāthiyāvādī... māre","I have prepared pulav and kathiyavadi kadhi. I have prepared a pickle made of cucumber and lime."),
+  B("Laving sopārī ne pānbīdī vādī, taj elchī jāvantrī sārī;\nNishdin āvo to bhāve karī bhedu, em māge Jerām Brahmachārī... māre","I have prepared numerous types of mouth fresheners, including a paan. Please come every day so I, Jeram Brahmachari, can embrace you.")
+],{diff:1,sub:"Māre gher āvjo"});
+addText("thal","thal-2","Thal 2",[
+  B("Jamo thāl Jivan jāu vāri; dhou kar-charan karo tyāri","O Jivan (Maharaj)! Please bless me and accept this offering; I will wash your hands and feet in preparation."),
+  B("Beso melyā bājothiyā dhāli, katorā kanchanni thāli,\njale bharyā chambu chokhāli...","Please sit on the stool which has been laid out. Before you, there is a gold plate, bowls, and a tumbler full of water."),
+  B("Kari kathā ghauni poli, meli ghrut sākarmā boli,\nkādhyo ras kerino gholi...","I have made wheat flour puranpuris, soaked in ghee and sugar, and have extracted fresh juice from mangos."),
+  B("Galyā sātā ghebar fulvadi, dudhpāk mālpuā kadhi,\npuri pochi thai chhe ghi mā chadhi...","I also offer you sweet sata, ghebar, fulvadi, dudhpak, malpua, kadhi; and soft puris fried in ghee"),
+  B("Athānā shāk sundar bhaji, lāvi chhu tarat kari tāji,\ndahi bhāt sākar chhe jhājhi...","I have brought pickles, freshly cooked spiced spinach, and rice as well as yogurt mixed with ample sugar."),
+  B("Chalu karo lāvu hu jaljhāri, elāychi laving sopāri,\npānbidi banāvi sāri...","Please wash your hands with water and accept the cloves, betel nuts, and refreshing betel leaf paans that I have made."),
+  B("Mukhvās mangamtā laine, prasādino thāl mune daine,\nBhumānand kahe rāji thaine...","Please take the mukhvas you like and be pleased, says Bhumanand, and give me the remainder of the thal as prasad.")
+],{diff:2,sub:"Jamo thāl jivan",max:4});
+
+/* ---------- ARTI ---------- */
+titleSlide("arti");
+addText("arti","arti-1","Arti",[
+  B("Jay Swāminārāyaṇ, jay Akṣharpuruṣhottam,\nAkṣharpuruṣhottam jay, darshan sarvottam... Jay Swāminārāyaṇ...","O Swaminarayan! Praise to you! O Akshar-Purushottam! Praise to you! O Akshar-Purushottam! Praise to you! Your darshan is supreme…"),
+  B("Mukta anant supūjit, sundar sākāram,\nSarvoparī karuṇākar, mānav tanudhāram... Jay Swāminārāyaṇ...","He [Bhagwan Swaminarayan] is worshiped by countless muktas (liberated souls), possesses a [divine] form, and is splendid. He, who is supreme and bestows compassion [on all], manifested [on earth] with a [divine] human form…"),
+  B("Puruṣhottam Parabrahma, Shrīhari Sahajānand,\nAkṣharbrahma anādi, Guṇātītānand... Jay Swāminārāyaṇ...","Purushottam Parabrahman is Shri Hari Sahajanand, The eternal Aksharbrahman is Swami Gunatitanand..."),
+  B("Prakaṭ sadā sarvakartā, param muktidātā,\nDharma ekāntik sthāpak, bhakti paritrātā..... Jay Swāminārāyaṇ...","[Bhagwan Swaminarayan] is always manifest, the all-doer, and the bestower of ultimate liberation. He is the establisher of ekantik dharma and the protector of bhakti (devotion)…"),
+  B("Dāsbhāv divyatā sah, brahmarūpe prīti,\nSuhṛudbhāv alaukik, sthāpit shubh rīti... Jay Swāminārāyaṇ...","Servitude with [an understanding of all to be] divine, offering [loving] devotion upon becoming brahmarup, and divine amity; [these] auspicious means he established…"),
+  B("Dhanya dhanya mam jīvan, tav sharaṇe sufalam,\nYagnapuruṣh pravartit siddhāntam sukhadam...","[O Akshar-Purushottam!] My life is blessed! It has become fruitful at your feet. This doctrine [established by Bhagwan Swaminarayan and] propagated by Yagnapurush [Shastriji Maharaj] bestows ultimate happiness.")
+],{diff:1,max:3});
+
+add({ sec:"arti", id:"arti-play", kind:"artiplay", dyn:true, title:"Arti audio and video", part:"Listen" });
+
+/* ---------- KIRTAN ---------- */
+titleSlide("kirtan");
+add({ sec:"kirtan", id:"kirtan-all", kind:"kirtans", dyn:true, title:"Kirtans", bj: () => (kt.list && kt.id) ? ktBj() : null, stepFn: d => ktStep(d) });
+
+/* ---------- SATSANG DIKSHA ---------- */
+titleSlide("diksha");
+add({ sec:"diksha", id:"diksha-read", kind:"diksha", dyn:true, title:"Satsang Diksha", bj: () => (dk.list && prefs.view === "verse") ? dkBj() : null, stepFn: d => dkStep(d) });
+
+/* ---------- FACT SHEET ---------- */
+titleSlide("facts");
+const ROWS = ["Birthplace","Date of birth (Gregorian)","Date of birth (Vikram Samvat)","Father","Mother","Childhood name","Brother(s)","Sister(s)","Diksha name","Age of diksha","Place of diksha","Diksha given by","Guruship","Key mandirs","Passed away (Gregorian)","Passed away (Vikram Samvat)","Samadhi sthan"];
+const GURU = [
+ { n:"Bhagwan Swaminarayan", img:"g1", v:["Chhapaiya (Gonda District, Uttar Pradesh)","April 3rd, 1781","Chaitra Sud Nom, VS 1837","Dharmadev Pande","Bhaktimata","Ghanshyam Pande","Rampratapbhai and Ichharambhai","-","Narayanmuni, Sahajanand Swami","18","Piplana","Ramanand Swami","1801 to 1830","Amdavad, Bhuj, Vadtal, Dholera, Junagadh, Gadhada","June 30th, 1830","Jeth Sud 10, VS 1886","Lakshmi Vadi, Gadhada"] },
+ { n:"Gunatitanand Swami", img:"g3", v:["Bhadra (Jamnagar District, Gujarat)","October 17th, 1785","Aso Sud Punam, VS 1841","Bholanath Jani","Sakarba","Mulji Sharma","Sunarjibhai","-","Nirgunanand Swami, Gunatitanand Swami","25","Dabhan","Bhagwan Swaminarayan","1830 to 1867","-","October 11th, 1867","Aso Sud 13, VS 1923","Akshar Deri, Gondal"] },
+ { n:"Bhagatji Maharaj", img:"g2", v:["Mahuva (Bhavnagar District, Gujarat)","March 20th, 1829","Fagun Sud Punam, VS 1885","Govindbhai Darji","Maaluba","Pragjibhai Darji","Narsinhbhai","-","-","-","-","-","1867 to 1897","-","November 7th, 1897","Kartik Sud Teras, VS 1954","Bhagatji Maharaj Smruti Mandir, Mahuva"] },
+ { n:"Shastriji Maharaj", img:"g4", v:["Mahelav (Kheda District, Gujarat)","January 31, 1865","Maha Sud Pancham, VS 1921","Dhoribhai Patel","Hetba","Dungarbhai Patel","Mathurbhai and Laldashbhai","Sonaben and Raliyatben","Sadhu Yagnapurushdas","18","Vadtal","Acharya Viharilalji Maharaj","1897 to 1951","Bochasan, Sarangpur, Gondal, Atladra, Gadhada","May 10th, 1951","Vaishak Sud Choth, VS 2007","Yagnapurush Smruti Mandir, Sarangpur"] },
+ { n:"Yogiji Maharaj", img:"g5", v:["Dhari (Amreli District, Gujarat)","May 23rd, 1892","Vaishak Vad Baras, VS 1948","Devchandbhai Thakkar","Puriba","Jinabhai Thakkar","Vallabhbhai, Kamalashibhai, Tribhovanbhai, Nanjibhai, Chhaganbhai","-","Sadhu Gnanjivandas","19","Vadtal","Acharya Shripatiprasadji Maharaj","1951 to 1971","Gadhada, Amdavad, Bhadra","January 23rd, 1971","Posh Vad Ekadashi, VS 2027","Yogi Smruti Mandir, Gondal"] },
+ { n:"Pramukh Swami Maharaj", img:"g6", v:["Chansad (Baroda District, Gujarat)","December 7th, 1921","Kartik Sud Antham, VS 1978","Motibhai Patel","Diwaliba","Shantilal Patel","Dahyabhai and Nandubhai","Kamalaben, Gangaben and Savitaben","Sadhu Narayanswarupdas","18","Gondal","Shastriji Maharaj","1971 to 2016","Over 1,100 mandirs","August 13th, 2016","Shravan Sud Dasam, VS 2072","Pramukh Smruti Mandir, Sarangpur"] },
+ { n:"Mahant Swami Maharaj", img:"g7", v:["Jabalpur (Jabalpur District, Madhya Pradesh)","September 13th, 1933","Bhadarva Vad Nom, VS 1989","Manibhai Patel","Dahiben","Keshavbhai (Vinubhai) Patel","-","-","Sadhu Keshavjivandas","27","Gadhada","Yogiji Maharaj","2016 to present","Pune, Navsari, Nashik...","-","-","-"] }
+];
+GURU.forEach((g, i) => add({ sec:"facts", id:`guru-${i+1}`, kind:"guru", title:g.n, part:`Guru ${i+1} of ${GURU.length}`, guru:g }));
+add({ sec:"facts", id:"facts-table", kind:"table", title:"All Gurus at a glance", sub:"Scroll sideways to compare. The first column stays in place." });
+
+/* ---------- SCHEDULE ---------- */
+titleSlide("schedule");
+add({ sec:"schedule", id:"schedule-cal", kind:"schedule", dyn:true, title:"Schedule" });
+
+/* ---------- DARSHAN ---------- */
+titleSlide("darshan");
+add({ sec:"darshan", id:"darshan-feed", kind:"darshan", dyn:true, title:"Darshan" });
+
+/* ---------- state ---------- */
+const stage = document.getElementById("stage");
+const store = { get(k, d){ try { const v = localStorage.getItem("sm_" + k); return v === null ? d : v; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem("sm_" + k, v); } catch(e){} } };
+const prefs = { trans: store.get("trans","on"), size: parseFloat(store.get("size","1")), theme: store.get("theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"), lang: store.get("lang","rm"), view: store.get("view","full") };
+let vi = 0, play = false, tocMode = "all";
+let setlist = []; try { setlist = JSON.parse(store.get("set","[]")); } catch(e){}
+const inSet = id => setlist.includes(id);
+let cur = 0;
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const img = (k, alt) => `<img src="${IMG[k]}" alt="${esc(alt || "")}" loading="lazy">`;
+const lines = a => a.map(x => `<p>${esc(x)}</p>`).join("");
+const GU_PREPARED = ["dhun-7","prarthana-1","prarthana-3","prarthana-4"];
+const secOf = id => SECTIONS.find(s => s.id === id);
+
+/* home slide is index 0 */
+slides.unshift({ sec:null, id:"home", kind:"home", title:"Sabha Materials" });
+
+function diffDots(n){
+  if (!n) return "";
+  return `<span class="dots" aria-label="Difficulty ${n} of 3"><span>Difficulty</span>${[1,2,3].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`;
+}
+
+function render(s){
+  const sec = s.sec ? secOf(s.sec) : null;
+  const kick = sec ? `<div class="kicker"><span>${esc(sec.name)}</span>${s.part ? `<span>${esc(s.part)}</span>` : ""}${diffDots(s.diff)}${s.kind !== "cover" && !s.dyn ? starBtn(s.id) : ""}</div>` : "";
+  const head = `${kick}<h1 class="title">${esc(s.title)}${s.sub && s.kind !== "cover" && s.kind !== "table" && s.kind !== "gallery" && s.kind !== "bhajan" && s.layout !== "grid" ? `<span style="font-weight:500;color:var(--muted)">: ${esc(s.sub)}</span>` : ""}</h1>`;
+  switch (s.kind){
+    case "home": return renderHome();
+    case "cover": {
+      const idx = slides.findIndex(x => x.sec === s.sec && x.kind !== "cover");
+      return `<section class="slide"><div class="cover${s.sec === "dhun" || s.sec === "prarthana" ? " withtoc" : ""}"><div><div class="kicker"><span>Section ${SECTIONS.findIndex(x => x.id === s.sec) + 1} of ${SECTIONS.length}</span></div><div class="big">${esc(s.title)}</div><p class="lede">${esc(s.sub)}</p><div class="cta"><button class="btn" data-go="${idx}">Start</button><button class="btn alt" data-go="0">All sections</button></div></div><div>${img(s.img, s.title)}</div></div>${coverToc(s.sec)}</section>`;
+    }
+    case "calls": return `<section class="slide">${head}<div class="body"><div class="calls fit">${lines(s.lines)}</div></div></section>`;
+    case "pairs": return `<section class="slide">${head}<div class="body"><div class="pairs fit">${s.pairs.map(p => `<div class="pair"><span class="a">${esc(p[0])}</span><span class="arr" aria-hidden="true">&rarr;</span><span>${esc(p[1])}</span></div>`).join("")}</div></div></section>`;
+    case "guru": return renderGuru(s, head);
+    case "table": return renderTable(s, head);
+    case "gallery": return `<section class="slide">${head}<p class="sub">${esc(s.sub)}</p><div class="gal">${s.items.map(it => `<figure data-zoom="${it[0]}"><img src="${IMG[it[0]]}" alt="${esc(it[1])}" loading="lazy">${it[1] ? `<figcaption>${esc(it[1])}</figcaption>` : ""}</figure>`).join("")}</div></section>`;
+    case "bhajan": return renderSong(s, head);
+    case "schedule": return renderSchedule(s, head);
+    case "darshan": return renderDarshan(s, head);
+    case "kirtans": return renderKirtans(s, head);
+    case "diksha": return renderDiksha(s, head);
+    case "artiplay": return renderArtiPlay(s, head);
+    default: return renderText(s, head);
+  }
+}
+
+const sentences = e => e.join(" ").split(/(?<=[.!?…;])\s+/).filter(Boolean);
+function blockHTML(b, sec, n){
+  b = Object.assign({}, b, { sec });
+  const badge = n ? `<span class="num" aria-label="Part ${n}">${n}</span>` : "";
+  const items = b.lg ? b.lg.map(p => `${esc(p[0])} | ${esc(p[1])}`) : b.l.map(x => x === "" ? null : esc(x));
+  const real = items.filter(x => x !== null);
+  let tr = null;
+  if (b.e){
+    if (b.e.length === real.length) tr = b.e;
+    else if (b.sec !== 'stuti') { const se = sentences(b.e); if (se.length === real.length && real.length > 1 && se.every(x => x.length > 14)) tr = se; }
+  }
+  if (tr){
+    let k = 0;
+    return `<div class="block ${n ? "numbered" : ""}">${badge}${items.map(x => x === null ? `<div class="sp"></div>` : `<div class="ln"><p class="t">${x}</p><p class="e">${esc(tr[k++])}</p></div>`).join("")}</div>`;
+  }
+  const body = items.map(x => x === null ? `<div class="sp"></div>` : `<p class="t">${x}</p>`).join("");
+  return `<div class="block ${n ? "numbered" : ""}">${badge}${body}${b.e ? `<div class="e after">${b.e.map(x => `<p style="margin:0 0 .3em">${esc(x)}</p>`).join("")}</div>` : ""}</div>`;
+}
+function renderText(s, head){
+  const withImg = !!s.img;
+  const subLine = s.layout === "grid" && s.sub ? `<p class="sub">${esc(s.sub)}</p>` : "";
+  const body = `<div><div class="blocks ${s.blocks.length === 1 ? "one" : ""} fit">${s.blocks.map((b, i) => blockHTML(b, s.sec, s.blocks.length > 1 ? i + 1 : 0)).join("")}</div>${s.note ? `<div class="note">${esc(s.note)}</div>` : ""}</div>`;
+  const aside = withImg ? `<figure class="aside ${s.imgCut ? "cut" : ""}" style="margin:0">${img(s.img, s.title)}</figure>` : "";
+  return `<section class="slide">${head}${subLine}<div class="body ${withImg ? "withimg" : ""}">${body}${aside}</div></section>`;
+}
+function coverToc(secId){
+  if (secId !== "dhun" && secId !== "prarthana") return "";
+  const items = slides.map((x, i) => [x, i]).filter(([x]) => x.sec === secId && x.kind === "bhajan");
+  return `<nav class="covertoc" aria-label="${esc(secOf(secId).name)} contents"><h2>In this section</h2><div class="ctgrid">${items.map(([x, i]) => {
+    const g = prefs.lang !== "rm" && x.verses[0].gu && x.verses[0].gu[0] ? `<span class="ctgu" lang="gu">${esc(x.verses[0].gu[0].replace(/[;,.\u2026\s]+$/, ""))}</span>` : "";
+    return `<button class="ctitem" data-go="${i}"><b>${esc(x.title)}</b><span>${esc(x.first || "")}</span>${g}</button>`;
+  }).join("")}</div></nav>`;
+}
+const STAR = `<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>`;
+const starBtn = id => `<button class="star" data-star="${id}" aria-pressed="${inSet(id)}" title="Add to or remove from your set list (S)">${STAR}<span>${inSet(id) ? "In set list" : "Add to set list"}</span></button>`;
+const KIND_WORD = sec => ({ dhun:"dhun", prarthana:"prarthana", kirtan:"kirtan" }[sec] || "text");
+function songBar(sec){
+  const seg = (k, opts, cls) => `<div class="seg2" data-sset="${k}">${opts.map(o => `<button data-v="${o[0]}" class="${o[2] || ""}" aria-pressed="${prefs[k] === o[0]}">${o[1]}</button>`).join("")}</div>`;
+  return `<div class="songbar"><span class="lbl">Script</span>${seg("lang", [["rm","Roman"],["gu","ગુજરાતી","gjl"],["both","Both"]])}<span class="lbl">View</span>${seg("view", [["full","Full " + KIND_WORD(sec)],["verse","Verse by verse"]])}</div>`;
+}
+function verseParts(v){
+  const showGu = prefs.lang !== "rm" && v.gu && v.gu.length, showRm = prefs.lang !== "gu" || !showGu;
+  const meanBox = () => v.e ? `<div class="mean e">${v.e.map(x => `<p>${esc(x)}</p>`).join("")}</div>` : "";
+  let gu = showGu ? `<div class="gj" lang="gu">${lines(v.gu)}</div>` : "", rm = "", mean = "";
+  if (showRm){
+    let pair = null;
+    if (v.e){
+      if (v.e.length === v.rm.length) pair = v.e;
+      else { const se = sentences(v.e); if (se.length === v.rm.length && v.rm.length > 1 && se.every(x => x.length > 14)) pair = se; }
+    }
+    if (pair) rm = `<div class="rm">${v.rm.map((x, i) => `<div class="ln"><p>${esc(x)}</p><p class="e">${esc(pair[i])}</p></div>`).join("")}</div>`;
+    else { rm = `<div class="rm">${lines(v.rm)}</div>`; mean = meanBox(); }
+  } else mean = meanBox();
+  return gu + rm + mean;
+}
+const vtag = v => v.tag === "Repeat" ? `<span class="vnum rf">Repeat</span>` : `<span class="vnum" aria-label="Verse ${v.tag}">${v.tag}</span>`;
+function songHead(s){
+  if (prefs.view === "verse") return `<p class="songname" style="margin:0">${esc(s.first || s.sub || "")}</p>`;
+  const sub = s.sub ? `<p class="sub">${esc(s.sub)}</p>` : "";
+  const nm = !s.sub && s.first ? `<p class="songname">${esc(s.first)}</p>` : "";
+  const gu = s.titleGu && prefs.lang !== "rm" ? `<p class="songname gu" lang="gu">${esc(s.titleGu)}</p>` : "";
+  return sub + nm + gu;
+}
+function renderSong(s, head){
+  const note = s.note ? `<div class="note">${esc(s.note)}</div>` : "";
+  const src = s.extra ? `<p class="srcnote">Source: Anirdesh Kirtan Muktavali (anirdesh.com/kirtan). Meanings are not given for this piece.</p>`
+    : (GU_PREPARED.includes(s.id) ? `<p class="srcnote">The Gujarati for this piece was written out from the book's Roman text. Please check it against the printed Gujarati book.</p>` : `<p class="srcnote">Roman text and meanings are from the book. Gujarati is from Anirdesh Kirtan Muktavali.</p>`);
+  if (prefs.view === "verse"){
+    vi = Math.max(0, Math.min(vi, s.verses.length - 1));
+    const v = s.verses[vi], ref = s.verses[0].tag === "Repeat" && vi !== 0 ? s.verses[0] : null;
+    const strip = ref ? `<div class="refstrip">${vtag(ref)}<div>${prefs.lang !== "rm" && ref.gu ? `<div class="gj" lang="gu">${lines(ref.gu)}</div>` : ""}${prefs.lang !== "gu" || !ref.gu ? `<div>${lines(ref.rm)}</div>` : ""}</div></div>` : "";
+    return `<section class="slide">${head}${songHead(s)}${songBar(s.sec)}<div class="body"><div class="vv fitv ${prefs.lang}">
+      <div class="vtop">${vtag(v)}</div>${verseParts(v)}${strip}
+      <div class="vnav"><button class="btn alt" data-vstep="-1" ${vi === 0 && cur === 0 ? "disabled" : ""}>Back</button><span class="vdots" aria-label="Verse ${vi + 1} of ${s.verses.length}">${s.verses.length > 24 ? `${vi + 1} of ${s.verses.length}` : s.verses.map((_, i) => `<i class="${i === vi ? "on" : ""}"></i>`).join("")}</span><button class="btn" data-vstep="1">${vi === s.verses.length - 1 ? "Next " + KIND_WORD(s.sec) : "Next verse"}</button></div>
+    </div></div></section>`;
+  }
+  return `<section class="slide">${head}${songHead(s)}${songBar(s.sec)}<div class="body"><div><div class="song ${prefs.lang}">${s.verses.map(v => `<div class="verse ${v.tag === "Repeat" ? "repeat" : ""}">${vtag(v)}<div class="vbody">${verseParts(v)}</div></div>`).join("")}</div>${note}${src}</div></div></section>`;
+}
+function renderGuru(s, head){
+  const g = s.guru;
+  const pick = (label, wide) => { const v = g.v[ROWS.indexOf(label)]; return v && v !== "-" ? `<div class="fact ${wide ? "wide" : ""}"><dt>${esc(label)}</dt><dd>${esc(v)}</dd></div>` : ""; };
+  const present = g.n.startsWith("Mahant");
+  return `<section class="slide">${head}<div class="body"><div class="guru"><figure style="margin:0">${img(g.img, g.n)}</figure>
+    <dl class="facts" style="margin:0">${["Birthplace","Date of birth (Gregorian)","Date of birth (Vikram Samvat)","Father","Mother","Childhood name","Brother(s)","Sister(s)","Diksha name","Age of diksha","Place of diksha","Diksha given by","Guruship","Key mandirs","Passed away (Gregorian)","Passed away (Vikram Samvat)","Samadhi sthan"].map(r => pick(r, r === "Key mandirs" || r === "Samadhi sthan" || r === "Birthplace")).join("")}
+    ${present ? `<div class="fact"><dt>Status</dt><dd>Present Guruhari</dd></div>` : ""}</dl></div></div></section>`;
+}
+function renderTable(s, head){
+  const th = GURU.map(g => `<th scope="col">${esc(g.n)}</th>`).join("");
+  const rows = ROWS.map((r, i) => `<tr><th scope="row">${esc(r)}</th>${GURU.map(g => { const v = g.v[i]; return v === "-" ? `<td class="dash">-</td>` : `<td>${esc(v)}</td>`; }).join("")}</tr>`).join("");
+  return `<section class="slide">${head}<p class="sub">${esc(s.sub)}</p><div class="tablewrap" tabindex="0" role="region" aria-label="Guru comparison table"><table><thead><tr><th scope="col">Parampara</th>${th}</tr></thead><tbody>${rows}</tbody></table></div></section>`;
+}
+function renderHome(){
+  const cards = SECTIONS.map((sec, i) => {
+    const first = slides.findIndex(x => x.sec === sec.id);
+    const n = slides.filter(x => x.sec === sec.id && x.kind !== "cover").length;
+    return `<button class="card" data-go="${first}">${img(sec.img, "")}<div class="t"><div class="n">${String(i+1).padStart(2,"0")} &middot; ${sec.meta || `${n} slide${n === 1 ? "" : "s"}`}</div><h3>${esc(sec.name)}</h3><p>${esc(sec.tag)}</p></div></button>`;
+  }).join("");
+  return `<section class="slide home">
+    <div class="hero">${img("hero","Mahant Swami Maharaj seated before a murti in Akshardham")}<div><div class="kicker" style="color:#ffd9a8"><span>BAPS North America</span><span>January 2024 Edition</span></div><h1>Bal-Balika Sabha Materials</h1><p>Jaynad, dhyan, stuti, dhun, prarthana, ghoshna, pratigna vanchan, thal, arti, kirtans, Satsang Diksha and a fact sheet on our Gurus, ready to click through as slides. Dhuns, prarthanas and kirtans can be read in Roman letters or Gujarati. The Schedule and Darshan sections show the BAPS festival calendar and daily photos of Mahant Swami Maharaj.</p></div></div>
+    <div class="cards">${cards}</div>
+    <div class="howto">
+      <div><b>Move through slides</b>Use the round arrows at the bottom, the <kbd>←</kbd> <kbd>→</kbd> keys, or swipe on a phone.</div>
+      <div><b>Find anything</b>Open Contents (<kbd>M</kbd>) to jump to any slide or search across every verse.</div>
+      <div><b>Present it</b>Press <kbd>F</kbd> for full screen. Hide the English meaning with <kbd>T</kbd> and resize with <kbd>+</kbd> <kbd>-</kbd>.</div>
+      <div><b>Roman or Gujarati</b>On any dhun, prarthana or kirtan, pick Roman, Gujarati or both at the top of the slide, or press <kbd>G</kbd>.</div>
+      <div><b>Verse by verse</b>Switch a dhun or prarthana to one verse at a time with large text. The arrows then step through the verses. Press <kbd>V</kbd>.</div>
+      <div><b>Build a set list</b>Star the slides you plan to use, then play just those from the Contents panel.</div>
+      <div><b>Difficulty dots</b>Each piece carries the book's 1 to 3 dot difficulty rating, shown next to its title.</div>
+    </div>
+    <div class="closing">${img("closing","Akshardham at night")}<span>Jay Swaminarayan</span></div>
+    <p class="src">Source: Bal-Balika Mandal, BAPS North America, <i>Book 1: Bal-Balika Sabha Materials</i> (January 2024). Images are from that book. Gujarati text, the extra dhuns and prarthanas, the kirtans and Satsang Diksha are from <a href="https://anirdesh.com/kirtan/" target="_blank" rel="noopener">Anirdesh Kirtan Muktavali</a>. The calendar and daily photos are from <a href="https://www.baps.org" target="_blank" rel="noopener">baps.org</a>.</p>
+  </section>`;
+}
+
+/* ---------- navigation ---------- */
+const tabsEl = document.getElementById("tabs");
+function buildTabs(){
+  tabsEl.innerHTML = `<button class="tab" data-go="0">Home</button>` + SECTIONS.map(s => `<button class="tab" data-sec="${s.id}">${esc(s.name)}</button>`).join("");
+}
+function buildSegs(){
+  const s = slides[cur];
+  const el = document.getElementById("segs");
+  const idxs = s.sec ? slides.map((x, i) => x.sec === s.sec ? i : -1).filter(i => i >= 0) : [0];
+  el.innerHTML = idxs.map(i => `<button class="seg ${i < cur ? "done" : ""} ${i === cur ? "cur" : ""}" data-go="${i}" aria-label="Slide: ${esc(slides[i].title)}" title="${esc(slides[i].title)}"></button>`).join("");
+}
+function fit(){
+  const el = stage.querySelector(".fit, .fitv");
+  document.documentElement.style.setProperty("--fit", 1);
+  if (!el) return;
+  let f = 1;
+  const over = () => stage.scrollHeight > stage.clientHeight + 4;
+  const min = el.classList.contains("fitv") ? 0.4 : 0.7;
+  while (over() && f > min){ f -= 0.04; document.documentElement.style.setProperty("--fit", f.toFixed(2)); }
+}
+const redraw = () => go(cur, false, vi);
+const bhOf = s => s.bj ? s.bj() : (s.kind === "bhajan" ? s : null);
+function go(i, push = true, v = 0){
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  const s = slides[cur];
+  const bj = bhOf(s);
+  vi = v === "last" ? Math.max(0, (bj ? bj.verses.length : 1) - 1) : (bj ? Math.min(v, bj.verses.length - 1) : 0);
+  stage.innerHTML = render(s);
+  stage.scrollTop = 0;
+  fit(); settle();
+  document.title = (s.kind === "home" ? "" : s.title + " | ") + "Bal-Balika Sabha Materials";
+  if (push) history.replaceState(null, "", "#" + s.id);
+  const sec = s.sec ? secOf(s.sec) : null;
+  document.getElementById("where").textContent = sec ? `${sec.name}: ${s.title}` : "Home";
+  const ord = setIdx();
+  document.getElementById("count").textContent = play ? `Set list ${Math.max(0, ord.indexOf(cur)) + 1} of ${ord.length}` : `${cur + 1} / ${slides.length}`;
+  document.getElementById("pCount").textContent = `${cur + 1} / ${slides.length}`;
+  document.getElementById("pPrev").disabled = cur === 0 && vi === 0;
+  document.getElementById("prev").disabled = cur === 0 && vi === 0;
+  document.getElementById("next").disabled = cur === slides.length - 1 && !(bj && prefs.view === "verse" && vi < bj.verses.length - 1);
+  tabsEl.querySelectorAll(".tab").forEach(t => {
+    const on = t.dataset.sec ? t.dataset.sec === s.sec : (!s.sec && t.dataset.go === "0");
+    t.setAttribute("aria-current", on ? "true" : "false");
+    if (on) t.scrollIntoView({ block:"nearest", inline:"center" });
+  });
+  buildSegs();
+  markToc();
+}
+
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]");
+  if (g){ go(+g.dataset.go); closeDrawers(); return; }
+  const t = e.target.closest("[data-sec]");
+  if (t){ go(slides.findIndex(x => x.sec === t.dataset.sec)); return; }
+});
+const lb = document.createElement("div"); lb.className = "lightbox"; lb.innerHTML = "<img alt=''>"; document.body.appendChild(lb);
+lb.onclick = () => lb.classList.remove("open");
+stage.addEventListener("click", e => {
+  const f = e.target.closest("[data-zoom]"); if (f){ lb.firstChild.src = IMG[f.dataset.zoom]; lb.classList.add("open"); return; }
+  const sb = e.target.closest("[data-sset] button"); if (sb){ setPref(sb.parentNode.dataset.sset, sb.dataset.v); return; }
+  const st = e.target.closest("[data-star]"); if (st){ toggleStar(st.dataset.star); return; }
+  const vb = e.target.closest("[data-vstep]"); if (vb){ step(+vb.dataset.vstep); }
+});
+document.getElementById("homeBtn").onclick = () => go(0);
+const setIdx = () => setlist.map(id => slides.findIndex(x => x.id === id)).filter(i => i >= 0).sort((a, b) => a - b);
+function step(d){
+  const s = slides[cur], bj = bhOf(s);
+  if (bj && prefs.view === "verse"){
+    const t = vi + d;
+    if (t >= 0 && t < bj.verses.length){ vi = t; go(cur, false, vi); return; }
+  }
+  if (s.stepFn && s.stepFn(d)) return;
+  if (play){
+    const ord = setIdx(), t = d > 0 ? ord.find(i => i > cur) : ord.filter(i => i < cur).pop();
+    if (t === undefined){ document.getElementById("count").textContent = d > 0 ? "End of set list" : "Start of set list"; return; }
+    go(t, true, d < 0 ? "last" : 0); return;
+  }
+  go(cur + d, true, d < 0 ? "last" : 0);
+}
+document.getElementById("prev").onclick = () => step(-1);
+document.getElementById("next").onclick = () => step(1);
+
+/* swipe */
+let tx = null, ty = null;
+stage.addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive:true });
+stage.addEventListener("touchend", e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6 && !e.target.closest(".tablewrap, .daynav, .mchips, select, input")) step(dx < 0 ? 1 : -1);
+  tx = null;
+}, { passive:true });
+
+/* ---------- drawers ---------- */
+const scrim = document.getElementById("scrim"), toc = document.getElementById("toc"), setd = document.getElementById("settings");
+function openD(d){ closeDrawers(); d.classList.add("open"); scrim.classList.add("open"); if (d === toc) setTimeout(() => document.getElementById("q").focus(), 150); }
+function closeDrawers(){ toc.classList.remove("open"); setd.classList.remove("open"); scrim.classList.remove("open"); }
+scrim.onclick = closeDrawers;
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = closeDrawers);
+document.getElementById("searchBtn").onclick = () => openD(toc);
+document.getElementById("setBtn").onclick = () => openD(setd);
+
+const plain = s => {
+  const parts = [s.title, s.sub, s.part];
+  (s.blocks || []).forEach(b => { parts.push((b.l || (b.lg || []).flat()).join(" "), (b.e || []).join(" ")); });
+  (s.lines || []).forEach(x => parts.push(x));
+  (s.pairs || []).forEach(p => parts.push(p.join(" ")));
+  if (s.guru) parts.push(s.guru.n, s.guru.v.join(" "));
+  (s.verses || []).forEach(v => parts.push(v.rm.join(" "), (v.gu || []).join(" "), (v.e || []).join(" ")));
+  if (s.titleGu) parts.push(s.titleGu);
+  if (s.first) parts.push(s.first);
+  if (s.note) parts.push(s.note);
+  return parts.filter(Boolean).join(" ");
+};
+slides.forEach(s => s._t = plain(s).toLowerCase());
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+slides.forEach(s => s._n = norm(s._t));
+
+function buildToc(q){
+  const el = document.getElementById("dlist");
+  const nq = norm(q || "").trim();
+  let html = "", lastSec = "__";
+  slides.forEach((s, i) => {
+    if (s.kind === "home") return;
+    if (nq && !s._n.includes(nq)) return;
+    if (tocMode === "set" && (s.kind === "cover" || !inSet(s.id))) return;
+    if (!nq && tocMode === "all" && s.kind === "cover"){ html += `<h4>${esc(secOf(s.sec).name)}</h4>`; lastSec = s.sec; return; }
+    if ((nq || tocMode === "set") && s.sec !== lastSec){ html += `<h4>${esc(secOf(s.sec).name)}</h4>`; lastSec = s.sec; }
+    let snip = "";
+    if (nq){ const at = s._n.indexOf(nq); const raw = s._t; snip = `<span class="snip">…${esc(raw.slice(Math.max(0, at - 24), at + 70))}…</span>`; }
+    else if (s.first) snip = `<span class="snip">${esc(s.first)}</span>`;
+    html += `<button data-go="${i}" data-i="${i}" aria-current="${i === cur}">${esc(s.title)}${s.part && s.kind !== "guru" ? ` <small style="opacity:.7">${esc(s.part)}</small>` : ""}${snip}</button>`;
+  });
+  el.innerHTML = html || `<p class="shint">${tocMode === "set" && !nq ? "Nothing here yet. Use the star at the top right of any slide to add it." : "No matches."}</p>`;
+  document.getElementById("slc").textContent = setlist.length;
+  document.getElementById("dplay").hidden = tocMode !== "set" || !setlist.length;
+  document.getElementById("playBtn").textContent = play ? "Stop set list" : "Play set list";
+  document.querySelectorAll("[data-tm]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tm === tocMode)));
+}
+function toggleStar(id){
+  setlist = inSet(id) ? setlist.filter(x => x !== id) : [...setlist, id];
+  store.set("set", JSON.stringify(setlist));
+  document.querySelectorAll(`[data-star="${id}"]`).forEach(b => { b.setAttribute("aria-pressed", String(inSet(id))); b.querySelector("span").textContent = inSet(id) ? "In set list" : "Add to set list"; });
+  if (play && !setlist.length) play = false;
+  buildToc(document.getElementById("q").value);
+}
+document.querySelectorAll("[data-tm]").forEach(b => b.onclick = () => { tocMode = b.dataset.tm; buildToc(document.getElementById("q").value); });
+document.getElementById("playBtn").onclick = () => {
+  play = !play;
+  if (play){ const ord = setIdx(); closeDrawers(); if (ord.length) go(ord.includes(cur) ? cur : ord[0]); } else redraw();
+  buildToc(document.getElementById("q").value);
+};
+document.getElementById("clearSet").onclick = () => { setlist = []; play = false; store.set("set", "[]"); buildToc(document.getElementById("q").value); redraw(); };
+document.getElementById("printBtn").onclick = () => { closeDrawers(); const pv = prefs.view; prefs.view = "full"; redraw(); setTimeout(() => { window.print(); prefs.view = pv; redraw(); }, 80); };
+function markToc(){ document.querySelectorAll("#dlist button").forEach(b => b.setAttribute("aria-current", +b.dataset.i === cur ? "true" : "false")); }
+document.getElementById("q").addEventListener("input", e => buildToc(e.target.value));
+
+/* ---------- settings ---------- */
+function applyPrefs(){
+  document.body.classList.toggle("show-e", prefs.trans === "on");
+  document.documentElement.setAttribute("data-theme", prefs.theme);
+  document.documentElement.style.setProperty("--fs", prefs.size);
+  document.querySelectorAll("[data-set]").forEach(g => {
+    const k = g.dataset.set;
+    g.querySelectorAll("button").forEach(b => {
+      const v = b.dataset.v;
+      b.setAttribute("aria-pressed", k === "size" ? "false" : String(prefs[k] === v));
+    });
+  });
+}
+function setPref(k, v){
+  if (k === "size"){ prefs.size = v === "0" ? 1 : Math.max(.7, Math.min(2, prefs.size + (v === "+" ? .1 : -.1))); store.set("size", prefs.size); }
+  else { prefs[k] = v; store.set(k, v); if (k === "view") vi = 0; }
+  applyPrefs();
+  redraw();
+}
+document.querySelectorAll("[data-set]").forEach(g => g.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setPref(g.dataset.set, b.dataset.v); }));
+
+const present = () => {
+  const on = !document.body.classList.contains("present");
+  document.body.classList.toggle("present", on);
+  if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  if (!on && document.fullscreenElement) document.exitFullscreen();
+  setTimeout(redraw, 60);
+  try { if (on && navigator.wakeLock) navigator.wakeLock.request("screen").then(l => { wl = l; }).catch(() => {}); else if (wl){ wl.release(); wl = null; } } catch(e){}
+};
+let wl = null;
+document.getElementById("presentBtn").onclick = present;
+document.getElementById("pExit").onclick = () => { if (document.body.classList.contains("present")) present(); };
+document.getElementById("pPrev").onclick = () => step(-1);
+document.getElementById("pNext").onclick = () => step(1);
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && document.body.classList.contains("present")){ document.body.classList.remove("present"); redraw(); } });
+
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input")){ if (e.key === "Escape") closeDrawers(); return; }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (k === "ArrowRight" || k === "PageDown" || (k === " " && !e.target.closest("button"))){ e.preventDefault(); step(1); }
+  else if (k === "ArrowLeft" || k === "PageUp"){ e.preventDefault(); step(-1); }
+  else if (k === "Home"){ e.preventDefault(); go(0); }
+  else if (k === "End"){ e.preventDefault(); go(slides.length - 1); }
+  else if (k === "Escape"){ lb.classList.remove("open"); closeDrawers(); if (document.body.classList.contains("present")) present(); }
+  else if (k === "m" || k === "M" || k === "/"){ e.preventDefault(); openD(toc); }
+  else if (k === "t" || k === "T") setPref("trans", prefs.trans === "on" ? "off" : "on");
+  else if (k === "f" || k === "F") present();
+  else if (k === "g" || k === "G") setPref("lang", { rm:"gu", gu:"both", both:"rm" }[prefs.lang]);
+  else if (k === "v" || k === "V") setPref("view", prefs.view === "verse" ? "full" : "verse");
+  else if ((k === "s" || k === "S") && slides[cur].sec && slides[cur].kind !== "cover") toggleStar(slides[cur].id);
+  else if (k === "d" || k === "D") setPref("theme", prefs.theme === "dark" ? "light" : "dark");
+  else if (k === "+" || k === "=") setPref("size", "+");
+  else if (k === "-" || k === "_") setPref("size", "-");
+});
+window.addEventListener("resize", () => { if (!slides[cur].dyn) redraw(); });
+window.addEventListener("hashchange", () => { const i = slides.findIndex(s => s.id === location.hash.slice(1)); if (i >= 0 && i !== cur) go(i, false); });
+
+/*NEWJS*/
+buildTabs(); applyPrefs(); buildToc("");
+const start = slides.findIndex(s => s.id === location.hash.slice(1));
+go(start >= 0 ? start : 0, false);
+</script>
+</body>
+</html>

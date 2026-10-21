@@ -1,0 +1,7 @@
+.DS_Store
+*.pdf
+src/an/
+src/out/
+src/site/
+.firebase/
+node_modules/
