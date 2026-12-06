@@ -180,6 +180,16 @@ footer{flex:none;border-top:1px solid var(--line);background:var(--panel);paddin
 .dlist button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:8px;font-size:.93rem}
 .dlist button:hover{background:var(--chip)}
 .dlist button[aria-current="true"]{background:var(--accent);color:var(--accent-ink)}
+.qs{position:relative;flex:1 1 220px;min-width:160px;max-width:340px}
+.qs-in{width:100%;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.92rem}
+.qs-res{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;background:var(--panel,var(--bg));border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);max-height:60vh;overflow:auto}
+.qs-res:empty{display:none}
+.hq{flex:0 1 200px;min-width:110px;margin:0 8px}.hq .qs-in{padding:7px 12px}.hq .qs-res{left:auto;right:0;width:min(360px,92vw)}
+.qsrow{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 12px;border-bottom:1px solid var(--line);font-size:.92rem;color:var(--ink)}
+.qsrow:hover{background:var(--chip)}.qsrow small{display:block;font-size:.72rem;color:var(--muted)}
+.cover .qs{align-self:center;flex:1 1 240px}
+.fsbtn{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:.85rem}
+.fsbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .didyou{padding:6px 10px}.sugbtn{display:inline!important;width:auto!important;padding:2px 8px!important;font-weight:700;color:var(--accent);text-decoration:underline}
 .dlist .snip{display:block;font-size:.75rem;color:var(--muted);margin-top:1px}
 .dlist button[aria-current="true"] .snip{color:inherit;opacity:.85}
@@ -433,6 +443,7 @@ body.present .stage{padding-bottom:96px}
 <header>
   <button class="brand" id="homeBtn" aria-label="Go to home"><b>Sabha Materials</b></button>
   <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <div class="qs hq"><input class="qs-in" id="hq" data-qsec="" type="search" placeholder="Search" aria-label="Search everything"><div class="qs-res" id="hres"></div></div>
   <div class="tools">
     <button class="ibtn" id="searchBtn" aria-label="Contents and search" title="Contents and search (M)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="hide-sm">Contents</span></button>
     <button class="ibtn" id="setBtn" aria-label="Display settings" title="Display settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="hide-sm">Display</span></button>
@@ -787,7 +798,7 @@ add({ sec:"darshan", id:"darshan-feed", kind:"darshan", dyn:true, title:"Darshan
 /* ---------- state ---------- */
 const stage = document.getElementById("stage");
 const store = { get(k, d){ try { const v = localStorage.getItem("sm_" + k); return v === null ? d : v; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem("sm_" + k, v); } catch(e){} } };
-const prefs = { trans: store.get("trans","on"), size: parseFloat(store.get("size","1")), theme: store.get("theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"), lang: store.get("lang","rm"), view: store.get("view","full") };
+const prefs = { trans: store.get("trans","on"), size: parseFloat(store.get("size","1")), theme: store.get("theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"), lang: store.get("lang","rm"), view: store.get("view","verse") };
 let vi = 0, play = false, tocMode = "all";
 let setlist = []; try { setlist = JSON.parse(store.get("set","[]")); } catch(e){}
 const inSet = id => setlist.includes(id);
@@ -802,10 +813,7 @@ const secOf = id => SECTIONS.find(s => s.id === id);
 /* home slide is index 0 */
 slides.unshift({ sec:null, id:"home", kind:"home", title:"Sabha Materials" });
 
-function diffDots(n){
-  if (!n) return "";
-  return `<span class="dots" aria-label="Difficulty ${n} of 3"><span>Difficulty</span>${[1,2,3].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`;
-}
+const diffDots = () => "";
 
 function render(s){
   const sec = s.sec ? secOf(s.sec) : null;
@@ -815,7 +823,7 @@ function render(s){
     case "home": return renderHome();
     case "cover": {
       const idx = slides.findIndex(x => x.sec === s.sec && x.kind !== "cover");
-      return `<section class="slide"><div class="cover${s.sec === "dhun" || s.sec === "prarthana" ? " withtoc" : ""}"><div><div class="kicker"><span>Section ${SECTIONS.findIndex(x => x.id === s.sec) + 1} of ${SECTIONS.length}</span></div><div class="big">${esc(s.title)}</div><p class="lede">${esc(s.sub)}</p><div class="cta"><button class="btn" data-go="${idx}">Start</button><button class="btn alt" data-go="0">All sections</button></div></div><div>${img(s.img, s.title)}</div></div>${coverToc(s.sec)}</section>`;
+      return `<section class="slide"><div class="cover${s.sec === "dhun" || s.sec === "prarthana" ? " withtoc" : ""}"><div><div class="kicker"><span>Section ${SECTIONS.findIndex(x => x.id === s.sec) + 1} of ${SECTIONS.length}</span></div><div class="big">${esc(s.title)}</div><p class="lede">${esc(s.sub)}</p><div class="cta"><button class="btn" data-go="${idx}">Start</button><button class="btn alt" data-go="0">All sections</button><div class="qs"><input class="qs-in" data-qsec="${s.sec}" type="search" placeholder="Search ${esc(s.title)}" aria-label="Search ${esc(s.title)}"><div class="qs-res"></div></div></div></div><div>${img(s.img, s.title)}</div></div>${coverToc(s.sec)}</section>`;
     }
     case "calls": return `<section class="slide">${head}<div class="body"><div class="calls fit">${lines(s.lines)}</div></div></section>`;
     case "pairs": return `<section class="slide">${head}<div class="body"><div class="pairs fit">${s.pairs.map(p => `<div class="pair"><span class="a">${esc(p[0])}</span><span class="arr" aria-hidden="true">&rarr;</span><span>${esc(p[1])}</span></div>`).join("")}</div></div></section>`;
@@ -865,12 +873,37 @@ function coverToc(secId){
     return `<button class="ctitem" data-go="${i}"><b>${esc(x.first || x.title)}</b>${g}</button>`;
   }).join("")}</div></nav>`;
 }
+/* ---------- quick search boxes (header and each section cover) ---------- */
+function qsHtml(q, sec){
+  q = q.trim(); if (!q) return "";
+  if (sec === "kirtan") return `<button type="button" class="qsrow" data-qk="${esc(q)}"><b>Search kirtans for "${esc(q)}"</b></button>`;
+  SS = SS || makeSearcher(slides);
+  const r = SS.search(q);
+  const ok = s => s.kind !== "cover" && s.kind !== "home";
+  let items = r.items.filter(s => ok(s) && (!sec || s.sec === sec));
+  const rows = items.slice(0, 8).map(s => `<button type="button" class="qsrow" data-go="${slides.indexOf(s)}"><b>${esc(s.first || s.title)}</b><small>${esc(secOf(s.sec).name)}${s.first ? " &middot; " + esc(s.title) : ""}</small></button>`).join("");
+  return sugBar(r, "data-qsug") + (rows || `<p class="shint">No matches${sec ? " in this section" : ""}.</p>`);
+}
+document.addEventListener("input", e => {
+  const el = e.target.closest(".qs-in"); if (!el) return;
+  el.parentElement.querySelector(".qs-res").innerHTML = qsHtml(el.value, el.dataset.qsec);
+});
+document.addEventListener("click", e => {
+  const sg = e.target.closest("[data-qsug]");
+  if (sg){ const inp = sg.closest(".qs").querySelector(".qs-in"); inp.value = sg.dataset.qsug; inp.dispatchEvent(new Event("input", { bubbles: true })); inp.focus(); return; }
+  const k = e.target.closest("[data-qk]");
+  if (k){ kt.q = k.dataset.qk; kt.id = null; kt.max = 60; const i = slides.findIndex(x => x.id === "kirtan-all"); if (i >= 0) go(i, false); return; }
+  if (e.target.closest("[data-fs]")){ present(); return; }
+  if (!e.target.closest(".qs")) document.querySelectorAll(".qs-res").forEach(r => { if (r.id === "hres") r.innerHTML = ""; });
+  else if (e.target.closest(".qsrow")) document.querySelectorAll(".qs-res#hres").forEach(r => r.innerHTML = "");
+});
+
 const STAR = `<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>`;
 const starBtn = id => `<button class="star" data-star="${id}" aria-pressed="${inSet(id)}" title="Add to or remove from your set list (S)">${STAR}<span>${inSet(id) ? "In set list" : "Add to set list"}</span></button>`;
 const KIND_WORD = sec => ({ dhun:"dhun", prarthana:"prarthana", kirtan:"kirtan" }[sec] || "text");
 function songBar(sec){
   const seg = (k, opts, cls) => `<div class="seg2" data-sset="${k}">${opts.map(o => `<button data-v="${o[0]}" class="${o[2] || ""}" aria-pressed="${prefs[k] === o[0]}">${o[1]}</button>`).join("")}</div>`;
-  return `<div class="songbar"><span class="lbl">Script</span>${seg("lang", [["rm","English"],["gu","ગુજરાતી","gjl"],["both","Both"]])}<span class="lbl">View</span>${seg("view", [["full","Full " + KIND_WORD(sec)],["verse","Verse by verse"]])}</div>`;
+  return `<div class="songbar"><span class="lbl">Script</span>${seg("lang", [["rm","English"],["gu","ગુજરાતી","gjl"],["both","Both"]])}<span class="lbl">View</span>${seg("view", [["full","Full " + KIND_WORD(sec)],["verse","Verse by verse"]])}<button class="fsbtn" data-fs title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span>Full screen</span></button></div>`;
 }
 function verseParts(v){
   const showGu = prefs.lang !== "rm" && v.gu && v.gu.length, showRm = prefs.lang !== "gu" || !showGu;
@@ -939,7 +972,6 @@ function renderHome(){
       <div><b>English or Gujarati</b>On any dhun, prarthana or kirtan, pick English, Gujarati or both at the top of the slide, or press <kbd>G</kbd>.</div>
       <div><b>Verse by verse</b>Switch a dhun or prarthana to one verse at a time with large text. The arrows then step through the verses. Press <kbd>V</kbd>.</div>
       <div><b>Build a set list</b>Star the slides you plan to use, then play just those from the Contents panel.</div>
-      <div><b>Difficulty dots</b>Each piece carries the book's 1 to 3 dot difficulty rating, shown next to its title.</div>
     </div>
     <div class="closing">${img("closing","Akshardham at night")}<span>Jay Swaminarayan</span></div>
     <p class="src">Gujarati text, the extra dhuns and prarthanas, the kirtans and Satsang Diksha are from <a href="https://anirdesh.com/kirtan/" target="_blank" rel="noopener">Anirdesh Kirtan Muktavali</a>. The calendar and daily photos are from <a href="https://www.baps.org" target="_blank" rel="noopener">baps.org</a>.</p>
@@ -1126,7 +1158,7 @@ function makeSearcher(items){
     return { items: scored.map(x => x[1]), fuzzy: true, sug };
   } };
 }
-const sugBar = (r, nq) => r.sug ? `<p class="shint didyou">${r.fuzzy ? "Showing close matches. " : ""}Did you mean <button type="button" class="sugbtn" data-sug="${esc(r.sug)}">${esc(r.sug)}</button>?</p>` : (r.fuzzy && r.items.length ? `<p class="shint didyou">Showing close matches.</p>` : "");
+const sugBar = (r, attr = "data-sug") => r.sug ? `<p class="shint didyou">${r.fuzzy ? "Showing close matches. " : ""}Did you mean <button type="button" class="sugbtn" ${attr}="${esc(r.sug)}">${esc(r.sug)}</button>?</p>` : (r.fuzzy && r.items.length ? `<p class="shint didyou">Showing close matches.</p>` : "");
 let SS = null;
 
 function buildToc(q){
@@ -1134,7 +1166,7 @@ function buildToc(q){
   const nq = norm(q || "").trim();
   let html = "", lastSec = "__";
   let res = null, hit = null;
-  if (nq){ SS = SS || makeSearcher(slides); res = SS.search(q); hit = new Set(res.items); html += sugBar(res, nq); }
+  if (nq){ SS = SS || makeSearcher(slides); res = SS.search(q); hit = new Set(res.items); html += sugBar(res); }
   slides.forEach((s, i) => {
     if (s.kind === "home") return;
     if (nq && !hit.has(s)) return;
