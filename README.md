@@ -31,6 +31,7 @@ src/
   build.py              fills the template and writes sabhamaterials.html
   prep_data.py          builds kirtans.json, diksha.json and schedule.json
   fetch_kirtans2.py     downloads kirtans from Anirdesh
+  fetch_anirdesh_all.py downloads every Anirdesh entry; all Dhoon and Prarthana ones become dhun and prarthana slides
   parse_diksha.py       parses Satsang Diksha pages
   baps/
     build_darshan.py    downloads Vicharan photos and writes darshan data
@@ -64,9 +65,10 @@ Generate the data first, then build:
 
 ```
 python3 fetch_kirtans2.py        # needs an/kirtan_index.json
+python3 fetch_anirdesh_all.py    # all dhuns and prarthanas, writes an/kirtans_full.json
 python3 parse_diksha.py          # needs an/diksha/*.html
 python3 prep_data.py             # writes site/data and site/schedule.json
-python3 baps/build_darshan.py site   # downloads Vicharan photos into site/
+python3 baps/build_darshan.py site --keep 14   # Vicharan photos, newest 14 days only
 python3 build.py                 # writes sabhamaterials.html
 ```
 

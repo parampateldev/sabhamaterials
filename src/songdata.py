@@ -5,7 +5,7 @@ D = json.load(open(os.path.join(AN, "dhoon.json"), encoding="utf8"))
 P = json.load(open(os.path.join(AN, "prarthana.json"), encoding="utf8"))
 
 def clean(s):
-    s = s.replace("꠶", "").replace("꠶", "")
+    s = s.replace("꠶", "").replace("꠶", "").replace("°", "").replace("†", "")
     s = re.sub(r"\s*ટેક\s*$", "", s)
     s = re.sub(r"\s*ṭek\.?\s*$", "", s)
     s = re.sub(r"\s+", " ", s).strip()
@@ -114,6 +114,36 @@ EXTRA += [
 EXTRA.append(build_extra("prarthana", "P", "bhavdharine", [2]*7, [3,3,3,3,2,3,3]))
 for k in ["ahonish", "jaykaruna", "padharone", "vandankarie", "shrihari", "swami"]:
     EXTRA.append(build_extra("prarthana", "P", k))
+
+# ---- every Dhoon, Prarthana and Prarthana Pado entry on Anirdesh (run fetch_anirdesh_all.py to refresh) ----
+import unicodedata
+def _n(t): return re.sub(r"[^a-z]", "", unicodedata.normalize("NFD", t).encode("ascii", "ignore").decode().lower())
+def _gn(t): return re.sub(r"[^\u0A80-\u0AFF]", "", t)
+FULL = os.path.join(AN, "kirtans_full.json")
+if os.path.exists(FULL):
+    _seen_rm, _seen_gu, _seen_t = set(), set(), set()
+    for _src, _d in (("D", D), ("P", P)):
+        for _v in _d.values():
+            _seen_rm.add(_n(clean(_v["en"]["lines"][0]))[:40]); _seen_gu.add(_gn(clean(_v["gu"]["lines"][0]))[:40]); _seen_t.add(_n(_v["en"]["title"]))
+    for e in EXTRA:
+        _seen_t.add(_n(e["title"]))
+    _full = json.load(open(FULL, encoding="utf8"))
+    for _k in _full:
+        _sec = "dhun" if _k["cat"] == "Dhoon" else ("prarthana" if _k["cat"] in ("Prarthana", "Prarthana Pado") else None)
+        if not _sec or not _k["gu"] or not _k["rm"]: continue
+        _gl = [clean(x) for x in _k["gu"] if not x.strip().startswith("†")]
+        _rl = [clean(x) for x in _k["rm"] if not x.strip().startswith("†")]
+        _gl = [x for x in _gl if x]; _rl = [x for x in _rl if x]
+        if not _gl or not _rl: continue
+        if _n(_rl[0])[:40] in _seen_rm or _gn(_gl[0])[:40] in _seen_gu or _n(_k["title"]) in _seen_t: continue
+        _seen_rm.add(_n(_rl[0])[:40]); _seen_gu.add(_gn(_gl[0])[:40]); _seen_t.add(_n(_k["title"]))
+        _gg, _rr = groups(_k["gu"]), groups(_k["rm"])
+        _gg = [[clean(x) for x in g if not x.strip().startswith("†") and clean(x)] for g in _gg]; _gg = [g for g in _gg if g]
+        _rr = [[clean(x) for x in g if not x.strip().startswith("†") and clean(x)] for g in _rr]; _rr = [g for g in _rr if g]
+        _n_v = max(len(_gg), len(_rr))
+        _verses = [{"gu": _gg[i] if i < len(_gg) else [], "rm": _rr[i] if i < len(_rr) else [], "en": None} for i in range(_n_v)]
+        EXTRA.append({"sec": _sec, "tek": bool(re.search(r"ટેક|ṭek", _k["gu"][0] + _k["rm"][0])), "id": f"{_sec}-k-{_k['part']}-{_k['no']}",
+                      "title": _k["title"], "titleGu": _k["titleGu"], "verses": _verses, "mismatch": len(_gg) != len(_rr)})
 
 if __name__ == "__main__":
     for e in EXTRA:

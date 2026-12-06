@@ -51,7 +51,8 @@
 .chip.k{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
 @media (max-width:640px){
   .cell{min-height:54px;padding:4px}
-  .cell .tt,.cell .ev{display:none}
+  .cell .tt{display:none}
+  .cell .ev{font-size:.5rem;line-height:1.15;-webkit-line-clamp:3;word-break:break-word;font-weight:700}
   .cell.key::after{content:"";position:absolute;right:5px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
   .cday img{width:76px;height:68px}
 }

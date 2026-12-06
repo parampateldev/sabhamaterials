@@ -180,6 +180,7 @@ footer{flex:none;border-top:1px solid var(--line);background:var(--panel);paddin
 .dlist button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:8px;font-size:.93rem}
 .dlist button:hover{background:var(--chip)}
 .dlist button[aria-current="true"]{background:var(--accent);color:var(--accent-ink)}
+.didyou{padding:6px 10px}.sugbtn{display:inline!important;width:auto!important;padding:2px 8px!important;font-weight:700;color:var(--accent);text-decoration:underline}
 .dlist .snip{display:block;font-size:.75rem;color:var(--muted);margin-top:1px}
 .dlist button[aria-current="true"] .snip{color:inherit;opacity:.85}
 .settings{left:auto}
@@ -399,8 +400,7 @@ function addSong(sec, id, title, blocks, o = {}){
 function addExtra(e){
   let seq = 0;
   const verses = e.verses.map((v, i) => ({ tag: e.tek && i === 0 ? "Repeat" : ++seq, rm: v.rm, gu: v.gu, e: null }));
-  const n = slides.filter(x => x.sec === e.sec && x.kind === "bhajan").length + 1;
-  add({ sec:e.sec, id:e.id, kind:"bhajan", title:`${e.sec === "dhun" ? "Dhun" : "Prarthana"} ${n}`, first:e.title, titleGu:e.titleGu, verses, extra:true });
+  add({ sec:e.sec, id:e.id, kind:"bhajan", title: e.sec === "dhun" ? "Dhun" : "Prarthana", first:e.title, titleGu:e.titleGu, verses, extra:true });
 }
 
 /* ---------- section title slides ---------- */
@@ -466,14 +466,14 @@ stutiSet("shloks","Additional Shloks","",1,[
 
 /* ---------- DHUN ---------- */
 titleSlide("dhun");
-addSong("dhun","dhun-1","Dhun 1",[
+addSong("dhun","dhun-1","Dhun",[
   B("Swāmī ane Nārāyaṇ (2),\nSwāmī te Guṇātīt Swāmī (2),\nNārāyaṇ Sahajānand Swāmī (2),\nSwāmī ane Nārāyaṇ (2),"),
   B("Akṣhar ane Puruṣhottam (2),\nAkṣhar te Guṇātīt Swāmī (2),\nPuruṣhottam Sahajānand Swāmī (2),\nAkṣhar ane Puruṣhottam (2),"),
   B("Ātmā ne Parmātmā (2),\nĀtmā Guṇātīt Swāmī (2),\nParmātmā Sahajānand Swāmī (2),\nĀtmā ne Parmātmā (2)."),
   B("Brahma ane Parabrahma (2),\nBrahma te Guṇātīt Swāmī (2),\nParabrahma Sahajānand Swāmī (2),\nBrahma ane Parabrahma (2),")
 ],{diff:1,layout:"grid",sub:"Opening line: Swāmī ane Nārāyaṇ (2), Akṣhar ane Puruṣhottam, (2), Ātmā ne Parmātmā (2), Brahma ane Parabrahma. (2)",
   note:"Chant the name of Swaminarayan. Gunatitanand Swami is known as Swami, Akshar, Brahman, Atma. Sahajanand Swami is known as Narayan, Purushottam, Paramatma, Parabrahman."});
-addSong("dhun","dhun-2","Dhun 2",[
+addSong("dhun","dhun-2","Dhun",[
   B("Lagnī lāgī mane Swāminārāyaṇ nāmnī,","Lovingly chant the name of Swaminarayan Bhagwan."),
   B("Swāminārāyaṇ nāmnī ne Shrī Ghanshyāmnī...","Lovingly chant the name of Swaminarayan Bhagwan, remembering Ghanshyam Maharaj."),
   B("Swāminārāyaṇ nāmnī ne Guṇātīt Dhāmnī...","Lovingly chant the name of Swaminarayan Bhagwan, remembering Gunatitanand Swami."),
@@ -483,31 +483,31 @@ addSong("dhun","dhun-2","Dhun 2",[
   B("Swāminārāyaṇ nāmnī ne Pramukh Swāmī Mahārājnī...","Lovingly chant the name of Swaminarayan Bhagwan, remembering Pramukh Swami Maharaj."),
   B("Swāminārāyaṇ nāmnī ne Mahant Swāmī Mahārājnī...","Lovingly chant the name of Swaminarayan Bhagwan, remembering Mahant Swami Maharaj.")
 ],{diff:1,max:4});
-addSong("dhun","dhun-3","Dhun 3",[
+addSong("dhun","dhun-3","Dhun",[
   B("Preme premthī bolo, Swāminārāyaṇ Bhagwān;\nSwāminārāyaṇ Bhagwān, Swāminārāyaṇ Bhagwān... Preme 1","Chant the name of Swaminarayan Bhagwan with love…"),
   B("Jīvne mokṣhno ādhār, Swāminārāyaṇ Bhagwān... Preme 2","Chant the name of Swaminarayan Bhagwan, who grants salvation to countless souls…"),
   B("Akṣhardhāmmā rahenār, Swāminārāyaṇ Bhagwān... Preme 3","Chant the name of Bhagwan Swaminarayan, who eternally resides in Akshardham…"),
   B("Mahant Swāmīmā vasanār, Swāminārāyaṇ Bhagwān... Preme 4","Chant the name of Bhagwan Swaminarayan, who resides in Mahant Swami Maharaj...")
 ],{diff:2});
-addSong("dhun","dhun-4","Dhun 4",[
+addSong("dhun","dhun-4","Dhun",[
   B("Jay Akṣharpati Puruṣhottam, jay jay Swāmī Sahajānand;","Praise to the Lord of Aksharbrahman. Praise to Sahajanand Swami."),
   B("Nārāyaṇ Naṭvar Ghanshyām, Swāminārāyaṇ Bhagwān... 1","Ghanshayam Maharaj, Shri Swaminarayan Bhagwan, is Narayan."),
   B("Guṇātītānand Swāmī Mūḷ Akṣhar, Sahajānand ek Parmeshvar;\nEm samajīne leshe nām, te to jāshe Akṣhardhām... 2","Gunatitanand Swami is the manifest form of Aksharbrahman. Sahajanand [Swami] is Parameshwar [supreme Bhagwan]. If one chants the name of Bhagwan while understanding this principle, they will go to Akshardham."),
   B("Swāmī Sahajānand Mahārāj, Mahant Swāmīmā vichare āj;\nMahant Swāmīmā vichare āj, anek jīvonā kalyāṇ kāja... 3","Sahajanand Swami Maharaj travels today through Mahant Swami Maharaj. Bhagwan Swaminarayan is present today through Mahant Swami Maharaj for the purpose of liberating countless souls.")
 ],{diff:2});
-addSong("dhun","dhun-5","Dhun 5",[
+addSong("dhun","dhun-5","Dhun",[
   B("Swāminārāyaṇ nām mārā vahālā, Swāminārāyaṇ Nārāyaṇ... 1","I lovingly chant the name of Swaminarayan Bhagwan."),
   B("Dharm-Bhaktinā lāl mārā vahālā, Swāminārāyaṇ Nārāyaṇ... 2","I lovingly chant the name of Swaminarayan Bhagwan, who is the son of Dharmadev and Bhaktimata."),
   B("Nīlkanṭh nām dharnār mārā vahālā, Swāminārāyaṇ Nārāyaṇ... 3","I lovingly chant the name of Swaminarayan Bhagwan, who bears the name Nilkanth [Varni]."),
   B("Sahajānand samrath mārā vahālā, Swāminārāyaṇ Nārāyaṇ... 4","I lovingly chant the name of Swaminarayan Bhagwan, who is Sahajanand, the all-doer.")
 ],{diff:1});
-addSong("dhun","dhun-6","Dhun 6",[
+addSong("dhun","dhun-6","Dhun",[
   B("Bolo re Swāminārāyaṇ bolo,\nEkvār mukhthī Swāminārāyaṇ,\nSwāminārāyaṇ Swāminārāyaṇ... Bolo 1","Speak the name of Swaminarayan just once with your mouth."),
   B("Ūngatā ne jāgtā Swāminārāyaṇ,\nNā’tā ne dhotā Swāminārāyaṇ,\nSwāminārāyaṇ Swāminārāyaṇ... Bolo 2","While sleeping and while awake, say Swaminarayan. While taking a shower and washing oneself, say Swaminarayan."),
   B("Hartā ne fartā Swāminārāyaṇ,\nŪṭhtā ne bestā Swāminārāyaṇ,\nSwāminārāyaṇ Swāminārāyaṇ... Bolo 3","While moving around, say Swaminarayan. While standing and sitting, say Swaminarayan."),
   B("Hālatā ne chālatā Swāminārāyaṇ,\nKhātā ne pītā Swāminārāyaṇ,\nSarve kriyāmā Swāminārāyaṇ,\nSwāminārāyaṇ Swāminārāyaṇ... Bolo 4","While eating and drinking say Swaminarayan. While walking anywhere, anytime, say Swaminarayan. Say Swaminarayan in every task you perform.")
 ],{diff:1});
-addSong("dhun","dhun-7","Dhun 7",[
+addSong("dhun","dhun-7","Dhun",[
   B("Hari bhajo Hari bhajo Hari Ghanshyām,\nSwāminārāyaṇ Nīlkanṭh nām...","Sing the name of Hari! Sing the name of Ghanshyam! Sing the name of Bhagwan Swaminarayan, Nilkanth Varni!"),
   B("He sarvoparī divya rāje Akṣhardhām,\nKartā sākār svayam Sahajānand shyām... Hari bhajo...","O Sahajanand, you are supreme, the divine lord of Akshardham, the all-doer, and ever possessing a divine form."),
   B("Sarvakartā sākār Shrī Ghanshyām,\nGuṇātītānand Mūḷ Akṣhardhām... Hari bhajo...","Ghanshyam Maharaj [Bhagwan Swaminarayan] is the all-doer. Gunatitanand Swami is his eternal abode."),
@@ -518,44 +518,44 @@ EXTRA.filter(e => e.sec === "dhun").forEach(addExtra);
 
 /* ---------- PRARTHANA ---------- */
 titleSlide("prarthana");
-addSong("prarthana","prarthana-1","Prarthana 1",[
+addSong("prarthana","prarthana-1","Prarthana",[
   B("He Parameshwar mangaldātā, chhīe ame sau tārā bāḷ;\nDe darshan tuj divya manohar, vandan karīe vāramvār... 1","O Bhagwan! Giver of auspicious things, we are all Your children. Give us your beautiful and divine darshan. We bow down to you again and again."),
   B("Savār paḍe ne pankhī jāge, kilkil gāye tāru gān;\nJhālar jhaṇaṇe mandir gunje, jay jay thāye tāru nām... 2","In the morning, birds wake up and sing Your glory. Bells ring in the mandir echoing with the victory of Your name."),
   B("Parhītkārī tu chhe Swāmī, sakal jagatno sarvādhār;\nNānā moṭā sau mānavno, ek ja tu chhe tāraṇhār... 3","Swami! You are the benefactor of all, and the ultimate foundation of the entire universe. You are the only salvation of all humans, young and old."),
   B("Bhaṇtar gaṇtar evu deje, deje bhakti ne tuj gnān;\nMātāpītā ne santgurunā rājīpānu karīe pān... 5","O Bhagwan! Give us proper education and development, Your devotion, and Your knowledge so that we receive the joyful blessings of our mother, father, and our guru.")
 ],{diff:1,note:"Verse numbering follows the printed book, which goes from 3 to 5."});
-addSong("prarthana","prarthana-2","Prarthana 2",[
+addSong("prarthana","prarthana-2","Prarthana",[
   B("Svīkārī lyo svīkārī lyo, vandan āj amārā,\nAme bāḷak chhīe tamārā, Swāmī bāḷak chhīe tamārā...","Please accept our vandan (salutations) today. We are your children, O Swami! We are your children."),
   B("Nathī amārī pās ho Bhagwan, bhāt bhātnā fūlo;\nPaṇ urnī bagīomā khīlyā chhe, bhaktibhāvnā fūlo;\nE fūlone mānī lejo, kumaḷā hraday amārā... ame","Lord, we do not have various different types of flowers. But in the garden of our hearts, there are flowers of devotion. Please believe those flowers to be our tender hearts."),
   B("Bhoḷā thaīne karīe ame to, bhāt bhātnī bhulo;\nPaṇ tujne na bhulīe hardam, amo chaḍāvīe fūlo;\nE fūlomā mūkīe ame to, hardam prāṇ amārā... ame","In our innocence we make many different types of mistakes. But we will never forget you, and will always offer you flowers. In those flowers, we will always put our life.")
 ],{diff:2,tek:true});
-addSong("prarthana","prarthana-3","Prarthana 3",[
+addSong("prarthana","prarthana-3","Prarthana",[
   B("Swāmī Bāpā amārī tame rakshā karo,\nMam mastak par tame hast dharo...","Swamibapa, please protect me by placing your hand on my head."),
   B("Mārā haiyā taṇo sahu mel haro,\nVaḷī bhakti taṇo rūḍo bhāv bharo;\nMāre āshro ek tamāro raho... Swāmī Bāpā","Cleanse my heart from all the dirt, and fill it with only devotion, as you are my only support."),
   B("Mārā hāthmā āpnu kām hajo,\nMārā mukhmā āpnu nām hajo;\nMāre kāne kathā avīrām hajo... Swāmī Bāpā","Allow my hands to be in your service; Let my mouth only be used to sing your name; Let my ears only listen to your glory."),
   B("Mane sadāy santono sang hajo,\nMane Prabhu bhajanmā prasang hajo;\nAngeangmā bhaktino rang hajo... Swāmī Bāpā","Always let me be in the presence of sadhus. Let me participate in the song of the Lord. Let my entire body be filled with the colors of devotion.")
 ],{diff:2,tek:true});
-addSong("prarthana","prarthana-4","Prarthana 4",[
+addSong("prarthana","prarthana-4","Prarthana",[
   B("He Akṣhar-Puruṣhottam pyārā, mangal karanārā;\nPāye paḍīne vandan karatā, bāḷak sau tārā...","O Akshar-Purushottam, I bow down at your feet as your child."),
   B("Sarvoparī sākār divya chho, chho kartā-hartā;\nSant swarūpe pragaṭ raho chho, muktinā dātā... He Akṣhar","You are supreme, possess a divine form, and are the all-doer. You are present today through the Aksharbrahman Sadhu to provide liberation to all."),
   B("Niyam pālannī shakti dejo, kaṣhṭo haranārā;\nSamp, saiyam ne bhakti dejo, karuṇā dharanārā... He Akṣhar","Have compassion on me and give me the strength to follow your niyams, overcome all obstacles, keep unity, have patience, and offer devotion."),
   B("Bhaṇīe gaṇīe vinayī banīe, thaīe ame sārā;\nMātā-pītā ne jan sevānā, āshiṣh do nyārā... He Akṣhar","I ask for your blessings to be a good person, study hard, be polite, and serve my parents and society.")
 ],{diff:2,tek:true});
-addSong("prarthana","prarthana-5","Prarthana 5",[
+addSong("prarthana","prarthana-5","Prarthana",[
   B("Ame sau Swāmīnā bāḷak, Jīvīshu Swāmīne māṭe..\nAme sau Shrījītaṇā yuvak, Laḍīshu Shrījīne māṭe...","We are the children of Swami; we will live for him. We are the youths of Shriji Maharaj; we will fight for him."),
   B("Nathī ḍartā nathī kartā, Amārā jānnī parvā;\nAmāre ḍar nathī koīno, Ame janmyā chhīe marvā... ame","We are fearless and we will not stop sacrificing our lives. We are afraid of none, for we are born and we will die."),
   B("Ame ā yagna ārambhyo, Balidāno ame daīshu;\nAmārā Akshar Purushottam, Guṇātīt gnānne gāīshu... ame","We have initiated this yagna and we will sacrifice for our principles. We will sing the praises and spread the knowledge of Akshar Purushottam."),
   B("Ame sau Shrījī taṇā putro, Akshare vās amāro chhe;\nSvadharmī bhasma choḷī to, Amāre kshobh shāno chhe... ame","We are the children of Shriji; we have our home in Akshar. We will dissolve ourselves by being committed, following his commands. We have no apprehension whatsoever of what the world thinks."),
   B("Juo sau Motīnā Swāmī, Na rākhī kaī te khāmī;\nPragaṭ Purushottam pāmī, Maḷyā Guṇātīt Swāmī... ame","Look at Motidas' guru [i.e. Shastriji Maharaj] who has no flaws. We have met the present form of Purushottam through the Gunatit sant.")
 ],{diff:2,tek:true});
-addSong("prarthana","prarthana-6","Prarthana 6",[
+addSong("prarthana","prarthana-6","Prarthana",[
   B("Tamārī mūrti vinā mārā Nāth re, Bīju mane āpsho mā;\nHu to e ja māgu chhu jodī hāth re, Bīju mane āpsho mā...","O Lord, the darshan of Your murti is all that I wish for. Please do not give me anything else. With folded hands, this is all that I ask from You. Please do not give me anything else."),
   B("Āpo tamārā janno sang re,\nMārā jīvamā e ja umang re... bīju","Give me the company of Your devotees. That is the only joy in my soul."),
   B("Mārā urmā karo nivās re,\nMane rākho rasiyā tam pās re... bīju","Please reside within my heart. Always keep me close to You, my Lord."),
   B("Ej arjī Dayānidhi dev re,\nĀpo charaṇkamalni sev re... bīju","O merciful Lord, give me the service of Your divine feet. That is my request."),
   B("Karo itar vāsanā dūr re,\nRākho Premānandne hajūr re... bīju","O Lord, take away my bad desires. Keep Premãnand close and at Your service.")
 ],{diff:3,tek:true});
-addSong("prarthana","prarthana-7","Prarthana 7",[
+addSong("prarthana","prarthana-7","Prarthana",[
   B("Bhūlīsh hu jagatnī māyā, Gurujī nahī bhulu tamne;\nJīvan ādhār Dīnbandhu, Gurujī nahī bhulu tamne...","O Guruji, I will forget all worldly things, but I will never forget you, for you are my lifeline and friend of the meek."),
   B("Kadāpi mahelmā sūto, Rakhaḍto shaher ke raste;\nSukhī hau ke dukhī hau, Paṇ gurujī nahī bhulu tamne... 1","Whether I am sleeping in a palace or roaming the streets; Whether I have happiness or sorrows, I will never forget you."),
   B("Banu hu rank ke rājā, Kadāpi sheth duniyāno;\nAmīrī ke fakīrīmā, Gurujī nahī bhulu tamne... 2","Whether I become the king of the world or a simple servant; Whether I am rich or poor, I will never forget you"),
@@ -731,7 +731,7 @@ function coverToc(secId){
   const items = slides.map((x, i) => [x, i]).filter(([x]) => x.sec === secId && x.kind === "bhajan");
   return `<nav class="covertoc" aria-label="${esc(secOf(secId).name)} contents"><h2>In this section</h2><div class="ctgrid">${items.map(([x, i]) => {
     const g = prefs.lang !== "rm" && x.verses[0].gu && x.verses[0].gu[0] ? `<span class="ctgu" lang="gu">${esc(x.verses[0].gu[0].replace(/[;,.\u2026\s]+$/, ""))}</span>` : "";
-    return `<button class="ctitem" data-go="${i}"><b>${esc(x.title)}</b><span>${esc(x.first || "")}</span>${g}</button>`;
+    return `<button class="ctitem" data-go="${i}"><b>${esc(x.first || x.title)}</b>${g}</button>`;
   }).join("")}</div></nav>`;
 }
 const STAR = `<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>`;
@@ -932,22 +932,91 @@ slides.forEach(s => s._t = plain(s).toLowerCase());
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 slides.forEach(s => s._n = norm(s._t));
 
+/* ---------- forgiving search: typos, spelling variants, did-you-mean ---------- */
+const tokOf = s => norm(s).split(/[^\p{L}\p{M}\p{N}]+/u).filter(w => w.length > 1);
+const pk = w => w.replace(/(.)\1+/g, "$1").replace(/h/g, "").replace(/w/g, "v").replace(/y/g, "i");
+const maxD = n => n <= 3 ? 0 : n <= 6 ? 1 : 2;
+function lev(a, b, max){
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++){
+    const cur = [i]; let best = i;
+    for (let j = 1; j <= b.length; j++){
+      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, (prev2 ? prev2[j - 2] : 9) + 1);
+      cur[j] = v; if (v < best) best = v;
+    }
+    if (best > max) return max + 1;
+    var prev2 = prev; prev = cur;
+  }
+  return prev[b.length];
+}
+function makeSearcher(items){
+  const vocab = new Map(), byPk = new Map(), cache = new Map();
+  items.forEach(it => { it._w = new Set(tokOf(it._n)); it._w.forEach(w => vocab.set(w, (vocab.get(w) || 0) + 1)); });
+  const words = [...vocab.keys()];
+  words.forEach(w => { const k = pk(w); if (!byPk.has(k)) byPk.set(k, []); byPk.get(k).push(w); });
+  const near = qt => {
+    if (cache.has(qt)) return cache.get(qt);
+    const out = new Map(), max = maxD(qt.length);
+    for (const w of words){
+      if (w === qt){ out.set(w, 0); continue; }
+      if (qt.length >= 3 && w.startsWith(qt)){ out.set(w, 0.4); continue; }
+      if (max){ const d = lev(qt, w, max); if (d <= max) out.set(w, d); }
+    }
+    (byPk.get(pk(qt)) || []).forEach(w => { if (!out.has(w)) out.set(w, 0.8); });
+    cache.set(qt, out); return out;
+  };
+  return { search(q){
+    const nq = norm(q || "").trim();
+    if (!nq) return { items, fuzzy: false, sug: "" };
+    const exact = items.filter(it => it._n.includes(nq));
+    const toks = tokOf(nq);
+    if (!toks.length) return { items: exact, fuzzy: false, sug: "" };
+    const nears = toks.map(near);
+    const fixed = toks.map((t, i) => {
+      if (vocab.has(t)) return t;
+      let best = null, bd = 9, bc = 0, bl = 9;
+      nears[i].forEach((d, w) => { if (d < 0.4 || d > 2) return; const c = vocab.get(w); const dl = Math.abs(w.length - t.length); if (d < bd || (d === bd && (dl < bl || (dl === bl && c > bc)))){ best = w; bd = d; bc = c; bl = dl; } });
+      return best || t;
+    });
+    const sug = fixed.join(" ") !== toks.join(" ") ? fixed.join(" ") : "";
+    if (exact.length) return { items: exact, fuzzy: false, sug: exact.length < 4 ? sug : "" };
+    const allow = toks.length >= 3 ? 1 : 0, scored = [];
+    items.forEach(it => {
+      let score = 0, miss = 0;
+      for (const m of nears){
+        let best = 9; for (const w of it._w){ const d = m.get(w); if (d !== undefined && d < best) best = d; }
+        if (best === 9){ miss++; score += 3; } else score += best;
+      }
+      if (miss <= allow && miss < toks.length) scored.push([score, it]);
+    });
+    scored.sort((a, b) => a[0] - b[0]);
+    return { items: scored.map(x => x[1]), fuzzy: true, sug };
+  } };
+}
+const sugBar = (r, nq) => r.sug ? `<p class="shint didyou">${r.fuzzy ? "Showing close matches. " : ""}Did you mean <button type="button" class="sugbtn" data-sug="${esc(r.sug)}">${esc(r.sug)}</button>?</p>` : (r.fuzzy && r.items.length ? `<p class="shint didyou">Showing close matches.</p>` : "");
+let SS = null;
+
 function buildToc(q){
   const el = document.getElementById("dlist");
   const nq = norm(q || "").trim();
   let html = "", lastSec = "__";
+  let res = null, hit = null;
+  if (nq){ SS = SS || makeSearcher(slides); res = SS.search(q); hit = new Set(res.items); html += sugBar(res, nq); }
   slides.forEach((s, i) => {
     if (s.kind === "home") return;
-    if (nq && !s._n.includes(nq)) return;
+    if (nq && !hit.has(s)) return;
     if (tocMode === "set" && (s.kind === "cover" || !inSet(s.id))) return;
     if (!nq && tocMode === "all" && s.kind === "cover"){ html += `<h4>${esc(secOf(s.sec).name)}</h4>`; lastSec = s.sec; return; }
     if ((nq || tocMode === "set") && s.sec !== lastSec){ html += `<h4>${esc(secOf(s.sec).name)}</h4>`; lastSec = s.sec; }
     let snip = "";
-    if (nq){ const at = s._n.indexOf(nq); const raw = s._t; snip = `<span class="snip">…${esc(raw.slice(Math.max(0, at - 24), at + 70))}…</span>`; }
+    if (nq && res.fuzzy) snip = `<span class="snip">${esc(s.first || s._t.slice(0, 90))}</span>`;
+    else if (nq){ const at = s._n.indexOf(nq); const raw = s._t; snip = `<span class="snip">…${esc(raw.slice(Math.max(0, at - 24), at + 70))}…</span>`; }
     else if (s.first) snip = `<span class="snip">${esc(s.first)}</span>`;
     html += `<button data-go="${i}" data-i="${i}" aria-current="${i === cur}">${esc(s.title)}${s.part && s.kind !== "guru" ? ` <small style="opacity:.7">${esc(s.part)}</small>` : ""}${snip}</button>`;
   });
-  el.innerHTML = html || `<p class="shint">${tocMode === "set" && !nq ? "Nothing here yet. Use the star at the top right of any slide to add it." : "No matches."}</p>`;
+  el.innerHTML = (html && !/<button data-go/.test(html) && nq) ? html + `<p class="shint">No matches.</p>` : html || `<p class="shint">${tocMode === "set" && !nq ? "Nothing here yet. Use the star at the top right of any slide to add it." : "No matches."}</p>`;
   document.getElementById("slc").textContent = setlist.length;
   document.getElementById("dplay").hidden = tocMode !== "set" || !setlist.length;
   document.getElementById("playBtn").textContent = play ? "Stop set list" : "Play set list";
@@ -970,6 +1039,7 @@ document.getElementById("clearSet").onclick = () => { setlist = []; play = false
 document.getElementById("printBtn").onclick = () => { closeDrawers(); const pv = prefs.view; prefs.view = "full"; redraw(); setTimeout(() => { window.print(); prefs.view = pv; redraw(); }, 80); };
 function markToc(){ document.querySelectorAll("#dlist button").forEach(b => b.setAttribute("aria-current", +b.dataset.i === cur ? "true" : "false")); }
 document.getElementById("q").addEventListener("input", e => buildToc(e.target.value));
+document.getElementById("dlist").addEventListener("click", e => { const b = e.target.closest("[data-sug]"); if (!b) return; const qi = document.getElementById("q"); qi.value = b.dataset.sug; buildToc(qi.value); qi.focus(); });
 
 /* ---------- settings ---------- */
 function applyPrefs(){

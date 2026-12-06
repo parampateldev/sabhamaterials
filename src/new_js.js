@@ -50,7 +50,7 @@ function renderSchedule(s, head){
   let cells = DOW.map(x => `<div class="dw">${x}</div>`).join("") + `<div class="cell blank"></div>`.repeat(first);
   mo.days.forEach(d => {
     const key = dayKey(d), sun = (first + d.d - 1) % 7 === 0;
-    const nm = d.e.find(isKeyEv) || "";
+    const nm = d.e.find(isKeyEv) || d.e[0] || "";
     cells += `<button class="cell ${key ? "key" : ""} ${d.e.length ? "has" : ""} ${isNow && t.d === d.d ? "today" : ""} ${sun ? "sun" : ""}" data-cd="${d.d}" aria-label="${d.d} ${MON[m - 1]}${d.e.length ? ": " + esc(d.e.join(", ")) : ""}"><span class="dn">${d.d}</span><span class="tt">${esc(tithiShort(d.t))}</span>${nm ? `<span class="ev">${esc(nm)}</span>` : ""}</button>`;
   });
   const list = mo.days.filter(d => d.e.length).map(d => {
@@ -152,10 +152,10 @@ window.addEventListener("keydown", e => {
 const kt = { list: null, err: false, cat: "All", q: "", id: null, max: 60, video: false };
 function ktLoad(){
   if (kt.list || kt.err) return;
-  lazyJSON("data/kirtans.json").then(l => { l.forEach(k => { k._n = norm([k.t, k.tg, k.w, k.c, k.vs.map(v => v[1].concat(v[2]).join(" ")).join(" ")].join(" ")); }); kt.list = l; refreshIf("kirtan-all"); }).catch(() => { kt.err = true; refreshIf("kirtan-all"); });
+  lazyJSON("data/kirtans.json").then(l => { l.forEach(k => { k._n = norm([k.t, k.tg, k.w, k.c, k.vs.map(v => v[1].concat(v[2]).join(" ")).join(" ")].join(" ")); }); kt.list = l; kt.S = makeSearcher(l); refreshIf("kirtan-all"); }).catch(() => { kt.err = true; refreshIf("kirtan-all"); });
 }
-const ktFiltered = () => { const q = norm(kt.q).trim(); return kt.list.filter(k => (kt.cat === "All" || k.c === kt.cat) && (!q || k._n.includes(q))); };
-const ktRows = () => { const f = ktFiltered(); const rows = f.slice(0, kt.max).map(k => `<button class="krow" data-k="${k.id}"><b>${esc(k.t)}</b><span class="kg" lang="gu">${esc(k.tg)}</span><small>${esc(k.w)} &middot; ${esc(k.c)}</small>${k.v ? `<span class="vtag">Video</span>` : ""}</button>`).join(""); return `<p class="dynnote" style="margin:.2em 0">${f.length} kirtan${f.length === 1 ? "" : "s"}</p><div class="klist">${rows}</div>${f.length > kt.max ? `<p><button class="btn alt" data-kmore>Show more</button></p>` : ""}`; };
+const ktFiltered = () => { kt.r = kt.S.search(kt.q); return kt.r.items.filter(k => kt.cat === "All" || k.c === kt.cat); };
+const ktRows = () => { const f = ktFiltered(); const rows = f.slice(0, kt.max).map(k => `<button class="krow" data-k="${k.id}"><b>${esc(k.t)}</b><span class="kg" lang="gu">${esc(k.tg)}</span><small>${esc(k.w)} &middot; ${esc(k.c)}</small>${k.v ? `<span class="vtag">Video</span>` : ""}</button>`).join(""); return `${kt.r ? sugBar(kt.r) : ""}<p class="dynnote" style="margin:.2em 0">${f.length} kirtan${f.length === 1 ? "" : "s"}</p><div class="klist">${rows}</div>${f.length > kt.max ? `<p><button class="btn alt" data-kmore>Show more</button></p>` : ""}`; };
 function ktPseudo(k){
   return { sec: "kirtan", kind: "bhajan", dyn: true, title: k.t, first: "", titleGu: k.tg, extra: true, kirtan: k,
     verses: k.vs.map(v => ({ tag: v[0] === "R" ? "Repeat" : v[0], rm: v[2], gu: v[1], e: null })) };
@@ -261,6 +261,7 @@ function dynClick(e){
   if ((el = q("[data-day]"))){ dz.day = el.dataset.day; go(cur, false); const n = stage.querySelector(".dchip[aria-pressed=true]"); if (n) n.scrollIntoView({ block: "nearest", inline: "center" }); return; }
   if ((el = q("[data-df]"))){ dz.filter = el.dataset.df; refresh(); return; }
   if ((el = q("[data-z]"))){ dlb.classList.add("open"); dlbShow(+el.dataset.z); return; }
+  if ((el = q("[data-sug]"))){ kt.q = el.dataset.sug; const ki = document.getElementById("kq"); if (ki) ki.value = kt.q; kt.max = 60; document.getElementById("kres").innerHTML = ktRows(); return; }
   if ((el = q("[data-kc]"))){ kt.cat = el.dataset.kc; kt.max = 60; stage.querySelectorAll("[data-kc]").forEach(b => b.setAttribute("aria-pressed", String(b === el))); document.getElementById("kres").innerHTML = ktRows(); return; }
   if ((el = q("[data-k]"))){ kt.id = el.dataset.k; kt.video = false; vi = 0; go(cur, false); return; }
   if (q("[data-kmore]")){ kt.max += 60; document.getElementById("kres").innerHTML = ktRows(); return; }

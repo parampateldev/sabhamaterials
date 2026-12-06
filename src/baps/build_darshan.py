@@ -1,5 +1,8 @@
 """Download the selected Vicharan photos from baps.org and write the site's darshan data.
 
+Sliding window: only the newest KEEP days (default 14, or --keep N) stay on the site. Older days are
+dropped from vicharan_sel.txt output, data and images each time this runs, so the page never grows.
+
 Input : vicharan_sel.txt  ("## date|location|page id|gallery id" then "file|caption" lines)
 Output: <out>/data/darshan/manifest.json, <out>/data/darshan/d-YYYY-MM-DD.json,
         <out>/img/darshan/YYYY-MM-DD/NN.webp (full) and tNN.webp (thumbnail)
@@ -58,8 +61,18 @@ def process(job):
     return {"src": f"img/darshan/{day['date']}/{full}", "thumb": f"img/darshan/{day['date']}/{thumb}",
             "w": w, "h": h, "c": "#%02x%02x%02x" % c, "cap": cap, "k": kind(cap)}
 
+KEEP = int(sys.argv[sys.argv.index("--keep") + 1]) if "--keep" in sys.argv else 14
+
+def prune(keep_dates):
+    import shutil, glob
+    for f in glob.glob(os.path.join(OUT, "data", "darshan", "d-*.json")):
+        if os.path.basename(f)[2:-5] not in keep_dates: os.remove(f)
+    for d in glob.glob(os.path.join(OUT, "img", "darshan", "*")):
+        if os.path.basename(d) not in keep_dates: shutil.rmtree(d, ignore_errors=True)
+
 def main():
-    days = parse(os.path.join(HERE, "vicharan_sel.txt"))
+    days = sorted(parse(os.path.join(HERE, "vicharan_sel.txt")), key=lambda x: x["date"], reverse=True)[:KEEP]
+    prune({d["date"] for d in days})
     os.makedirs(os.path.join(OUT, "data", "darshan"), exist_ok=True)
     manifest = {"updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "source": "https://www.baps.org/Vicharan", "days": []}
