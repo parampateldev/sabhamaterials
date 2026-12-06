@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bal-Balika Sabha Materials</title>
+<title>Sabha Materials</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=Noto+Sans+Gujarati:wght@400;600&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
   --accent:#c85a00; --accent-ink:#ffffff; --deep:#7a1f1f; --teal:#1f7f7a; --chip:#f3e6d0;
   --shadow:0 1px 2px rgba(60,30,10,.08),0 8px 24px rgba(60,30,10,.08);
   --fs:1; --fit:1;
-  --head:'Fraunces',Georgia,'Times New Roman',serif;
+  --head:'Fraunces',Georgia,'Times New English',serif;
   --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   --gu:'Noto Sans Gujarati','Gujarati Sangam MN','Nirmala UI',sans-serif;
 }
@@ -429,7 +429,7 @@ body.present .stage{padding-bottom:96px}
 </head>
 <body class="show-e">
 <header>
-  <button class="brand" id="homeBtn" aria-label="Go to home"><b>Sabha Materials</b><span>Bal-Balika Mandal</span></button>
+  <button class="brand" id="homeBtn" aria-label="Go to home"><b>Sabha Materials</b></button>
   <nav class="tabs" id="tabs" aria-label="Sections"></nav>
   <div class="tools">
     <button class="ibtn" id="searchBtn" aria-label="Contents and search" title="Contents and search (M)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="hide-sm">Contents</span></button>
@@ -461,7 +461,7 @@ body.present .stage{padding-bottom:96px}
   <div class="dh"><h2>Contents</h2><button class="ibtn" data-close aria-label="Close">Close</button></div>
   <div class="dtabs"><button data-tm="all" aria-pressed="true">All slides</button><button data-tm="set" aria-pressed="false">My set list <span id="slc">0</span></button></div>
   <div class="dplay" id="dplay" hidden><button class="btn" id="playBtn">Play set list</button><button class="btn alt" id="clearSet">Clear</button></div>
-  <div class="dsearch"><input id="q" type="search" placeholder="Search lyrics in Roman or Gujarati, shloks, facts" aria-label="Search"></div>
+  <div class="dsearch"><input id="q" type="search" placeholder="Search lyrics in English or Gujarati, shloks, facts" aria-label="Search"></div>
   <div class="dlist" id="dlist"></div>
 </aside>
 <aside class="drawer" id="settings" aria-label="Display settings">
@@ -469,11 +469,11 @@ body.present .stage{padding-bottom:96px}
   <div class="srow"><label>English meaning</label><div class="seg2" data-set="trans"><button data-v="on">Show</button><button data-v="off">Hide</button></div></div>
   <div class="srow"><label>Text size</label><div class="seg2" data-set="size"><button data-v="-">A-</button><button data-v="0" aria-label="Reset size">Reset</button><button data-v="+">A+</button></div></div>
   <div class="srow"><label>Theme</label><div class="seg2" data-set="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div>
-  <div class="srow"><label>Script for dhun, prarthana and kirtan</label><div class="seg2" data-set="lang"><button data-v="rm">Roman</button><button data-v="gu" class="gjl">ગુજરાતી</button><button data-v="both">Both</button></div></div>
+  <div class="srow"><label>Script for dhun, prarthana and kirtan</label><div class="seg2" data-set="lang"><button data-v="rm">English</button><button data-v="gu" class="gjl">ગુજરાતી</button><button data-v="both">Both</button></div></div>
   <div class="srow"><label>View for dhun, prarthana and kirtan</label><div class="seg2" data-set="view"><button data-v="full">Full text</button><button data-v="verse">Verse by verse</button></div></div>
   <div class="srow"><label>Print this slide</label><button class="ibtn" id="printBtn">Print</button></div>
   <p class="shint">Settings are remembered on this device. Star any slide to add it to your set list, then play only those slides from the Contents panel.</p>
-  <p class="shint"><b>Keys:</b> <kbd>←</kbd> <kbd>→</kbd> move, <kbd>Home</kbd> <kbd>End</kbd> jump, <kbd>M</kbd> contents, <kbd>T</kbd> meaning, <kbd>G</kbd> Gujarati or Roman, <kbd>V</kbd> verse by verse, <kbd>S</kbd> star, <kbd>F</kbd> present, <kbd>+</kbd> <kbd>-</kbd> size, <kbd>D</kbd> theme, <kbd>Esc</kbd> close.</p>
+  <p class="shint"><b>Keys:</b> <kbd>←</kbd> <kbd>→</kbd> move, <kbd>Home</kbd> <kbd>End</kbd> jump, <kbd>M</kbd> contents, <kbd>T</kbd> meaning, <kbd>G</kbd> Gujarati or English, <kbd>V</kbd> verse by verse, <kbd>S</kbd> star, <kbd>F</kbd> present, <kbd>+</kbd> <kbd>-</kbd> size, <kbd>D</kbd> theme, <kbd>Esc</kbd> close.</p>
 </aside>
 
 <script>
@@ -494,7 +494,7 @@ const SECTIONS = [
   { id:"pratigna", name:"Pratigna Vanchan", tag:"Our promise to Bhagwan and our Gurus", img:"pratigna" },
   { id:"thal", name:"Thal", tag:"Verses when offering food to Bhagwan and our Gurus", img:"thal" },
   { id:"arti", name:"Arti", tag:"Remembering the Akshar-Purushottam Darshan daily", img:"arti" },
-  { id:"kirtan", name:"Kirtan", tag:"Kirtans from Anirdesh Kirtan Muktavali, in Roman and Gujarati", img:"dhun", meta:"Browse and search" },
+  { id:"kirtan", name:"Kirtan", tag:"Kirtans from Anirdesh Kirtan Muktavali, in English and Gujarati", img:"dhun", meta:"Browse and search" },
   { id:"diksha", name:"Satsang Diksha", tag:"Every shlok with its meaning", img:"stuti", meta:"315 shloks" },
   { id:"facts", name:"Fact Sheet", tag:"Basic facts about our Gurus", img:"g7" },
   { id:"schedule", name:"Schedule", tag:"Festivals and tithis for 2026, from the BAPS calendar", img:"golden", meta:"Calendar 2026" },
@@ -869,7 +869,7 @@ const starBtn = id => `<button class="star" data-star="${id}" aria-pressed="${in
 const KIND_WORD = sec => ({ dhun:"dhun", prarthana:"prarthana", kirtan:"kirtan" }[sec] || "text");
 function songBar(sec){
   const seg = (k, opts, cls) => `<div class="seg2" data-sset="${k}">${opts.map(o => `<button data-v="${o[0]}" class="${o[2] || ""}" aria-pressed="${prefs[k] === o[0]}">${o[1]}</button>`).join("")}</div>`;
-  return `<div class="songbar"><span class="lbl">Script</span>${seg("lang", [["rm","Roman"],["gu","ગુજરાતી","gjl"],["both","Both"]])}<span class="lbl">View</span>${seg("view", [["full","Full " + KIND_WORD(sec)],["verse","Verse by verse"]])}</div>`;
+  return `<div class="songbar"><span class="lbl">Script</span>${seg("lang", [["rm","English"],["gu","ગુજરાતી","gjl"],["both","Both"]])}<span class="lbl">View</span>${seg("view", [["full","Full " + KIND_WORD(sec)],["verse","Verse by verse"]])}</div>`;
 }
 function verseParts(v){
   const showGu = prefs.lang !== "rm" && v.gu && v.gu.length, showRm = prefs.lang !== "gu" || !showGu;
@@ -897,7 +897,7 @@ function songHead(s){
 function renderSong(s, head){
   const note = s.note ? `<div class="note">${esc(s.note)}</div>` : "";
   const src = s.extra ? `<p class="srcnote">Source: Anirdesh Kirtan Muktavali (anirdesh.com/kirtan). Meanings are not given for this piece.</p>`
-    : (GU_PREPARED.includes(s.id) ? `<p class="srcnote">The Gujarati for this piece was written out from the book's Roman text. Please check it against the printed Gujarati book.</p>` : `<p class="srcnote">Roman text and meanings are from the book. Gujarati is from Anirdesh Kirtan Muktavali.</p>`);
+    : (GU_PREPARED.includes(s.id) ? `<p class="srcnote">The Gujarati for this piece was written out from the book's English text. Please check it against the printed Gujarati book.</p>` : `<p class="srcnote">English text and meanings are from the book. Gujarati is from Anirdesh Kirtan Muktavali.</p>`);
   if (prefs.view === "verse"){
     vi = Math.max(0, Math.min(vi, s.verses.length - 1));
     const v = s.verses[vi], ref = s.verses[0].tag === "Repeat" && vi !== 0 ? s.verses[0] : null;
@@ -929,19 +929,19 @@ function renderHome(){
     return `<button class="card" data-go="${first}">${img(sec.img, "")}<div class="t"><div class="n">${String(i+1).padStart(2,"0")} &middot; ${sec.meta || `${n} slide${n === 1 ? "" : "s"}`}</div><h3>${esc(sec.name)}</h3><p>${esc(sec.tag)}</p></div></button>`;
   }).join("");
   return `<section class="slide home">
-    <div class="hero">${img("hero","Mahant Swami Maharaj seated before a murti in Akshardham")}<div><div class="kicker" style="color:#ffd9a8"><span>BAPS North America</span><span>January 2024 Edition</span></div><h1>Bal-Balika Sabha Materials</h1><p>Jaynad, dhyan, stuti, dhun, prarthana, ghoshna, pratigna vanchan, thal, arti, kirtans, Satsang Diksha and a fact sheet on our Gurus, ready to click through as slides. Dhuns, prarthanas and kirtans can be read in Roman letters or Gujarati. The Schedule and Darshan sections show the BAPS festival calendar and daily photos of Mahant Swami Maharaj.</p></div></div>
+    <div class="hero">${img("hero","Mahant Swami Maharaj seated before a murti in Akshardham")}<div><h1>Sabha Materials</h1><p>Jaynad, dhyan, stuti, dhun, prarthana, ghoshna, pratigna vanchan, thal, arti, kirtans, Satsang Diksha and a fact sheet on our Gurus, ready to click through as slides. Dhuns, prarthanas and kirtans can be read in English letters or Gujarati. The Schedule and Darshan sections show the BAPS festival calendar and daily photos of Mahant Swami Maharaj.</p></div></div>
     <div class="cards">${cards}</div>
     <div class="howto">
       <div><b>Move through slides</b>Use the round arrows at the bottom, the <kbd>←</kbd> <kbd>→</kbd> keys, or swipe on a phone.</div>
       <div><b>Find anything</b>Open Contents (<kbd>M</kbd>) to jump to any slide or search across every verse.</div>
       <div><b>Present it</b>Press <kbd>F</kbd> for full screen. Hide the English meaning with <kbd>T</kbd> and resize with <kbd>+</kbd> <kbd>-</kbd>.</div>
-      <div><b>Roman or Gujarati</b>On any dhun, prarthana or kirtan, pick Roman, Gujarati or both at the top of the slide, or press <kbd>G</kbd>.</div>
+      <div><b>English or Gujarati</b>On any dhun, prarthana or kirtan, pick English, Gujarati or both at the top of the slide, or press <kbd>G</kbd>.</div>
       <div><b>Verse by verse</b>Switch a dhun or prarthana to one verse at a time with large text. The arrows then step through the verses. Press <kbd>V</kbd>.</div>
       <div><b>Build a set list</b>Star the slides you plan to use, then play just those from the Contents panel.</div>
       <div><b>Difficulty dots</b>Each piece carries the book's 1 to 3 dot difficulty rating, shown next to its title.</div>
     </div>
     <div class="closing">${img("closing","Akshardham at night")}<span>Jay Swaminarayan</span></div>
-    <p class="src">Source: Bal-Balika Mandal, BAPS North America, <i>Book 1: Bal-Balika Sabha Materials</i> (January 2024). Images are from that book. Gujarati text, the extra dhuns and prarthanas, the kirtans and Satsang Diksha are from <a href="https://anirdesh.com/kirtan/" target="_blank" rel="noopener">Anirdesh Kirtan Muktavali</a>. The calendar and daily photos are from <a href="https://www.baps.org" target="_blank" rel="noopener">baps.org</a>.</p>
+    <p class="src">Gujarati text, the extra dhuns and prarthanas, the kirtans and Satsang Diksha are from <a href="https://anirdesh.com/kirtan/" target="_blank" rel="noopener">Anirdesh Kirtan Muktavali</a>. The calendar and daily photos are from <a href="https://www.baps.org" target="_blank" rel="noopener">baps.org</a>.</p>
   </section>`;
 }
 
@@ -975,7 +975,7 @@ function go(i, push = true, v = 0){
   stage.innerHTML = render(s);
   stage.scrollTop = 0;
   fit(); settle();
-  document.title = (s.kind === "home" ? "" : s.title + " | ") + "Bal-Balika Sabha Materials";
+  document.title = (s.kind === "home" ? "" : s.title + " | ") + "Sabha Materials";
   if (push) history.replaceState(null, "", "#" + s.id);
   const sec = s.sec ? secOf(s.sec) : null;
   document.getElementById("where").textContent = sec ? `${sec.name}: ${s.title}` : "Home";
@@ -1347,7 +1347,7 @@ function renderKirtans(s, head){
   }
   const counts = {}; kt.list.forEach(k => { counts[k.c] = (counts[k.c] || 0) + 1; });
   const cats = Object.keys(counts).sort((a, b) => counts[b] - counts[a]).filter(c => counts[c] > 2);
-  return `<section class="slide still" id="kirtan-all">${head}<p class="sub">Kirtans from <a href="https://anirdesh.com/kirtan/" target="_blank" rel="noopener">Anirdesh Kirtan Muktavali</a>, with Gujarati and Roman text. Choose a group or search by name, writer or any word.</p>
+  return `<section class="slide still" id="kirtan-all">${head}<p class="sub">Kirtans from <a href="https://anirdesh.com/kirtan/" target="_blank" rel="noopener">Anirdesh Kirtan Muktavali</a>, with Gujarati and English text. Choose a group or search by name, writer or any word.</p>
     <div class="ksearch"><input id="kq" type="search" placeholder="Search kirtans" value="${esc(kt.q)}" aria-label="Search kirtans"></div>
     <div class="pills" id="kcats">${["All"].concat(cats).map(c => `<button class="pill" data-kc="${esc(c)}" aria-pressed="${kt.cat === c}">${esc(c)}${c === "All" ? "" : ` (${counts[c]})`}</button>`).join("")}</div>
     <div id="kres">${ktRows()}</div></section>`;
@@ -1385,7 +1385,7 @@ function renderDiksha(s, head){
   const slice = dk.list.slice(dk.page * DKN, dk.page * DKN + DKN);
   const opts = Array.from({ length: pages }, (_, i) => { const a = dk.list[i * DKN].n || "End", b = dk.list[Math.min(total, i * DKN + DKN) - 1].n; return `<option value="${i}" ${i === dk.page ? "selected" : ""}>${a === b || !b ? a : a + " to " + b}</option>`; }).join("");
   const cards = slice.map(x => `<div class="verse"><span class="vnum" ${x.n ? "" : `style="width:auto;padding:0 10px"`}>${x.n || "End"}</span><div class="vbody">${verseParts(dkVerse(x))}${x.fn ? `<p class="dkfn">${esc(x.fn)}</p>` : ""}</div></div>`).join("");
-  return `<section class="slide still" id="diksha-read">${head}<p class="sub">The shloks of Satsang Diksha with Sanskrit in Gujarati script, Roman text and the English meaning. Switch to Verse by verse for one large shlok at a time.</p>${songBar("diksha")}
+  return `<section class="slide still" id="diksha-read">${head}<p class="sub">The shloks of Satsang Diksha with Sanskrit in Gujarati script, English text and the meaning. Switch to Verse by verse for one large shlok at a time.</p>${songBar("diksha")}
     <div class="dkjump"><span class="lbl" style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600">Go to shlok</span><select id="dksel" aria-label="Go to shlok">${opts}</select></div>
     <div class="body"><div><div class="song ${prefs.lang}">${cards}</div>
     <div class="dkpager"><button class="btn alt" data-dkp="-1" ${dk.page === 0 ? "disabled" : ""}>Earlier shloks</button><button class="btn" data-dkp="1" ${dk.page === pages - 1 ? "disabled" : ""}>Next shloks</button></div>

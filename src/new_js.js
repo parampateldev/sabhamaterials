@@ -186,7 +186,7 @@ function renderKirtans(s, head){
   }
   const counts = {}; kt.list.forEach(k => { counts[k.c] = (counts[k.c] || 0) + 1; });
   const cats = Object.keys(counts).sort((a, b) => counts[b] - counts[a]).filter(c => counts[c] > 2);
-  return `<section class="slide still" id="kirtan-all">${head}<p class="sub">Kirtans from <a href="https://anirdesh.com/kirtan/" target="_blank" rel="noopener">Anirdesh Kirtan Muktavali</a>, with Gujarati and Roman text. Choose a group or search by name, writer or any word.</p>
+  return `<section class="slide still" id="kirtan-all">${head}<p class="sub">Kirtans from <a href="https://anirdesh.com/kirtan/" target="_blank" rel="noopener">Anirdesh Kirtan Muktavali</a>, with Gujarati and English text. Choose a group or search by name, writer or any word.</p>
     <div class="ksearch"><input id="kq" type="search" placeholder="Search kirtans" value="${esc(kt.q)}" aria-label="Search kirtans"></div>
     <div class="pills" id="kcats">${["All"].concat(cats).map(c => `<button class="pill" data-kc="${esc(c)}" aria-pressed="${kt.cat === c}">${esc(c)}${c === "All" ? "" : ` (${counts[c]})`}</button>`).join("")}</div>
     <div id="kres">${ktRows()}</div></section>`;
@@ -224,7 +224,7 @@ function renderDiksha(s, head){
   const slice = dk.list.slice(dk.page * DKN, dk.page * DKN + DKN);
   const opts = Array.from({ length: pages }, (_, i) => { const a = dk.list[i * DKN].n || "End", b = dk.list[Math.min(total, i * DKN + DKN) - 1].n; return `<option value="${i}" ${i === dk.page ? "selected" : ""}>${a === b || !b ? a : a + " to " + b}</option>`; }).join("");
   const cards = slice.map(x => `<div class="verse"><span class="vnum" ${x.n ? "" : `style="width:auto;padding:0 10px"`}>${x.n || "End"}</span><div class="vbody">${verseParts(dkVerse(x))}${x.fn ? `<p class="dkfn">${esc(x.fn)}</p>` : ""}</div></div>`).join("");
-  return `<section class="slide still" id="diksha-read">${head}<p class="sub">The shloks of Satsang Diksha with Sanskrit in Gujarati script, Roman text and the English meaning. Switch to Verse by verse for one large shlok at a time.</p>${songBar("diksha")}
+  return `<section class="slide still" id="diksha-read">${head}<p class="sub">The shloks of Satsang Diksha with Sanskrit in Gujarati script, English text and the meaning. Switch to Verse by verse for one large shlok at a time.</p>${songBar("diksha")}
     <div class="dkjump"><span class="lbl" style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:600">Go to shlok</span><select id="dksel" aria-label="Go to shlok">${opts}</select></div>
     <div class="body"><div><div class="song ${prefs.lang}">${cards}</div>
     <div class="dkpager"><button class="btn alt" data-dkp="-1" ${dk.page === 0 ? "disabled" : ""}>Earlier shloks</button><button class="btn" data-dkp="1" ${dk.page === pages - 1 ? "disabled" : ""}>Next shloks</button></div>

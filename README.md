@@ -1,6 +1,6 @@
-# BAPS Bal-Balika Sabha Materials
+# Sabha Materials
 
-A single-page, slide-style website for Bal-Balika Sabha. It has dhuns, prarthanas, ghoshna, pratigna, jaynad, stuti, arti (audio and video), kirtans, Satsang Diksha, a monthly schedule and daily Vicharan darshan. Dhuns and prarthanas can be read in English or Gujarati, verse by verse or as a full page.
+A single-page, slide-style website for Sabha. It has dhuns, prarthanas, ghoshna, pratigna, jaynad, stuti, arti (audio and video), kirtans, Satsang Diksha, a monthly schedule and daily Vicharan darshan. Dhuns and prarthanas can be read in English or Gujarati, verse by verse or as a full page.
 
 Live site: https://sabhamaterials.web.app
 
@@ -98,7 +98,7 @@ baps.org sits behind Cloudflare, so these pages cannot be fetched with plain scr
 
 ## Content and credits
 
-- Dhuns, prarthanas and the program material follow the Bal-Balika Sabha Materials book.
+- Dhuns, prarthanas and the program material follow the Sabha Materials book.
 - Kirtans and Satsang Diksha text come from [Anirdesh](https://anirdesh.com).
 - Darshan photos and the calendar come from [baps.org](https://www.baps.org).
 
