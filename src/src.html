@@ -797,6 +797,26 @@ function songHead(s){
   const gu = s.titleGu && prefs.lang !== "rm" ? `<p class="songname gu" lang="gu">${esc(s.titleGu)}</p>` : "";
   return sub + nm + gu;
 }
+/* ---------- pictures for verse by verse: a guru named in the line gets their portrait ---------- */
+const GURU_PIC = [["g1", /sahajan|ghanshyam|nilkanth|shriji|harikrishna|purushottam/], ["g3", /gunatit|mulji|akshar[- ]purushottam/], ["g2", /bhagatji|pragji/], ["g4", /shastriji|shastri maharaj|yagnapurush/],
+  ["g5", /yogiji|yogi ?bapa|yogi maharaj/], ["g6", /pramukh|narayan ?swarup/], ["g7", /mahant|keshav ?jivan/]];
+// only Mahant Swami Maharaj and the Guru Parampara; build.py fills in the file names found in public/img/verse
+const VERSE_FILES = /*VPICS*/[];
+const byGuru = p => VERSE_FILES.filter(f => f.startsWith(p + "-"));
+// the book paintings of Maharaj (g1) and Gunatitanand Swami (g3) are cropped at the chest, so those two use murti photos only
+const POOLS = { g1: byGuru("g1"), ap: byGuru("ap"), g2: ["g2", ...byGuru("g2")], g3: ["gunatit", ...byGuru("ap")], g4: ["g4", ...byGuru("g4")], g5: ["g5"], g6: ["g6", ...byGuru("g6")], g7: ["g7", ...byGuru("g7")] };
+const hashOf = t => { let h = 0; for (const ch of String(t)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+const OTHER_PICS = [...VERSE_FILES, "g2", "g4", "g5", "g6", "g7"].sort((a, b) => hashOf(a + "x") % 997 - hashOf(b + "x") % 997);
+const picSrc = k => /^g\d$/.test(k) ? IMG[k] : `img/verse/${k}.webp`;
+const picTag = k => `<img src="${picSrc(k)}" alt="" onerror="this.onerror=null;this.src=IMG.murti1">`;
+function versePics(s, i){
+  const text = norm((s.verses[i].rm || []).join(" "));
+  const named = GURU_PIC.map(([k, re]) => { const m = text.match(re); return m ? [m.index, k] : null; }).filter(Boolean).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  // always one picture: Maharaj and Gunatitanand Swami together use a murti photo of both, otherwise the first one named
+  const key = named.includes("g1") && named.includes("g3") ? "ap" : named[0];
+  const pool = key && POOLS[key].length ? POOLS[key] : OTHER_PICS;
+  return [pool[(hashOf(s.id || s.title) + i) % pool.length] || "g7"];
+}
 function renderSong(s, head){
   const note = s.note ? `<div class="note">${esc(s.note)}</div>` : "";
   const src = s.extra ? `<p class="srcnote">Source: Anirdesh Kirtan Muktavali (anirdesh.com/kirtan). Meanings are not given for this piece.</p>`
@@ -805,10 +825,11 @@ function renderSong(s, head){
     vi = Math.max(0, Math.min(vi, s.verses.length - 1));
     const v = s.verses[vi], ref = s.verses[0].tag === "Repeat" && vi !== 0 ? s.verses[0] : null;
     const strip = ref ? `<div class="refstrip">${vtag(ref)}<div>${prefs.lang !== "rm" && ref.gu ? `<div class="gj" lang="gu">${lines(ref.gu)}</div>` : ""}${prefs.lang !== "gu" || !ref.gu ? `<div>${lines(ref.rm)}</div>` : ""}</div></div>` : "";
-    return `<section class="slide">${head}${songHead(s)}${songBar(s.sec)}<div class="body"><div class="vv fitv ${prefs.lang}">
+    const pics = versePics(s, vi);
+    return `<section class="slide">${head}${songHead(s)}${songBar(s.sec)}<div class="body"><div class="vstage"><div class="vbgimg" style="background-image:url('${picSrc(pics[0])}')"></div><figure class="vphoto" aria-hidden="true">${pics.map(picTag).join("")}</figure><div class="vv fitv ${prefs.lang}">
       <div class="vtop">${vtag(v)}</div>${verseParts(v)}${strip}
       <div class="vnav"><button class="btn alt" data-vstep="-1" ${vi === 0 && cur === 0 ? "disabled" : ""}>Back</button><span class="vdots" aria-label="Verse ${vi + 1} of ${s.verses.length}">${s.verses.length > 24 ? `${vi + 1} of ${s.verses.length}` : s.verses.map((_, i) => `<i class="${i === vi ? "on" : ""}"></i>`).join("")}</span><button class="btn" data-vstep="1">${vi === s.verses.length - 1 ? "Next " + KIND_WORD(s.sec) : "Next verse"}</button></div>
-    </div></div></section>`;
+    </div></div></div></section>`;
   }
   return `<section class="slide">${head}${songHead(s)}${songBar(s.sec)}<div class="body"><div><div class="song ${prefs.lang}">${s.verses.map(v => `<div class="verse ${v.tag === "Repeat" ? "repeat" : ""}">${vtag(v)}<div class="vbody">${verseParts(v)}</div></div>`).join("")}</div>${note}${src}</div></div></section>`;
 }
