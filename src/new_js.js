@@ -275,3 +275,135 @@ function dayScroll(d){ const n = document.getElementById("cd-" + d); if (n) n.sc
 stage.addEventListener("click", dynClick);
 stage.addEventListener("input", e => { if (e.target.id === "kq"){ kt.q = e.target.value; kt.max = 60; document.getElementById("kres").innerHTML = ktRows(); } });
 stage.addEventListener("change", e => { if (e.target.id === "dksel"){ dk.page = +e.target.value; go(cur, false); } });
+
+/* ---------- presenter view: console on this screen, audience window on the other ---------- */
+if (/[?&]aud=/.test(location.search)) document.body.classList.add("audience");
+const smCh = "BroadcastChannel" in window && !/[?&]pv=1/.test(location.search) ? new BroadcastChannel("sm_present") : null;
+const smAud = /[?&]aud=/.test(location.search), smFrame = /[?&]pv=1/.test(location.search);
+let smWin = null, smBlank = false, smT0 = 0, smTick = 0, smScreens = null, smMsg = "";
+window.smMulti = () => !!screen.isExtended;
+const smUpd = () => { const b = document.getElementById("presentBtn"); if (!b) return; const m = smMulti(); b.title = m ? "Present with presenter view (F)" : "Present (F)"; b.setAttribute("aria-label", m ? "Present with presenter view" : "Present full screen"); };
+smUpd(); try { screen.addEventListener("change", smUpd); } catch(e){}
+
+function smNextState(){
+  const s = slides[cur], bj = bhOf(s);
+  if (bj && prefs.view === "verse" && vi + 1 < bj.verses.length) return { i: cur, v: vi + 1 };
+  return cur + 1 < slides.length ? { i: cur + 1, v: 0 } : null;
+}
+function smApply(m){
+  if (!m || m.t !== "s") return;
+  Object.assign(prefs, m.p); applyPrefs();
+  document.body.classList.toggle("blank", !!m.blank);
+  go(m.i, false, m.v);
+}
+if (smAud && !smFrame && smCh){
+  smCh.onmessage = e => smApply(e.data);
+  smCh.postMessage({ t: "hello" });
+  const fsOn = () => { if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); };
+  document.addEventListener("click", fsOn);
+  window.addEventListener("keydown", e => { e.preventDefault(); e.stopImmediatePropagation(); fsOn(); smCh.postMessage({ t: "cmd", k: e.key }); }, true);
+}
+if (smAud && smFrame){
+  window.addEventListener("message", e => { if (e.source === parent) smApply(e.data); });
+  parent.postMessage({ t: "hello" }, "*");
+}
+
+const smEl = id => document.getElementById(id);
+const smClock = () => {
+  const el = smEl("pvTime"); if (!el) return;
+  const d = Math.floor((Date.now() - smT0) / 1000), p = n => String(n).padStart(2, "0");
+  el.textContent = `${p(Math.floor(d / 60))}:${p(d % 60)}`;
+  smEl("pvNow").textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  const w = smEl("pvAudBtn"); if (w) w.textContent = smWin && !smWin.closed ? "Audience window open" : "Open audience window";
+};
+function smFit(){
+  document.querySelectorAll("#pvc .pvcell").forEach(c => {
+    const fr = c.querySelector(".pvfr"), r = c.getBoundingClientRect(), lab = c.querySelector(".pvlab");
+    const aw = r.width, ah = c.classList.contains("pvmain") ? r.height - (lab ? lab.offsetHeight + 8 : 0) : 1e5;
+    const w = Math.max(40, Math.min(aw, ah * 16 / 9)), h = w * 9 / 16;
+    fr.style.width = w + "px"; fr.style.height = h + "px";
+    fr.firstChild.style.transform = `scale(${w / 1920})`;
+  });
+}
+function smPaint(){
+  if (!smEl("pvc")) return;
+  const s = slides[cur], bj = bhOf(s), sec = s.sec ? secOf(s.sec) : null;
+  smEl("pvTitle").textContent = (sec ? sec.name + ": " : "") + s.title;
+  smEl("pvPos").textContent = bj && prefs.view === "verse" ? `Verse ${vi + 1} of ${bj.verses.length}` : `Slide ${cur + 1} of ${slides.length}`;
+  let note = "";
+  if (bj){ const v = bj.verses[vi] || bj.verses[0]; note = prefs.view === "verse" ? (v.e || []).join(" ") : (s.sub || ""); }
+  else note = s.sub || "";
+  smEl("pvNotes").textContent = note || "No notes for this slide.";
+  const nx = smNextState();
+  smEl("pvNextCell").style.visibility = nx ? "visible" : "hidden";
+  smEl("pvPrev").disabled = cur === 0 && vi === 0;
+  smEl("pvNext").disabled = !nx;
+  smEl("pvBlank").setAttribute("aria-pressed", String(smBlank));
+}
+window.smSync = () => {
+  if (!document.body.classList.contains("presenter")) return;
+  const st = Object.assign(smState(), { t: "s" });
+  if (smCh) smCh.postMessage(st);
+  const f = smEl("pvFrameNow"), g = smEl("pvFrameNext"), nx = smNextState();
+  if (f && f.contentWindow) f.contentWindow.postMessage(st, "*");
+  if (g && g.contentWindow && nx) g.contentWindow.postMessage(Object.assign({}, st, { i: nx.i, v: nx.v, blank: false }), "*");
+  smPaint();
+};
+function smState(){ return { p: Object.assign({}, prefs), i: cur, v: vi, blank: smBlank }; }
+if (smCh && !smAud) smCh.onmessage = e => {
+  const m = e.data; if (!m || !document.body.classList.contains("presenter")) return;
+  if (m.t === "hello") smSync();
+  else if (m.t === "cmd"){
+    if (m.k === "ArrowRight" || m.k === "PageDown" || m.k === " " || m.k === "Enter") step(1);
+    else if (m.k === "ArrowLeft" || m.k === "PageUp" || m.k === "Backspace") step(-1);
+    else if (m.k === "b" || m.k === "B" || m.k === ".") smToggleBlank();
+    else if (m.k === "Escape") smPresenter(false);
+  }
+};
+window.addEventListener("message", e => { if (e.data && e.data.t === "hello") smSync(); });
+function smToggleBlank(){ smBlank = !smBlank; smSync(); }
+document.addEventListener("keydown", e => {
+  if (!document.body.classList.contains("presenter") || e.target.matches("input") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "b" || e.key === "B" || e.key === ".") smToggleBlank();
+});
+
+async function smOpenAud(){
+  if (smWin && !smWin.closed){ smWin.focus(); return; }
+  let box = { l: screen.availLeft + screen.availWidth + 10, t: screen.availTop, w: 1280, h: 720 };
+  try {
+    if (window.getScreenDetails){
+      smScreens = smScreens || await getScreenDetails();
+      const cs = smScreens.currentScreen, o = smScreens.screens.find(x => x !== cs && (x.left !== cs.left || x.top !== cs.top));
+      if (o) box = { l: o.availLeft, t: o.availTop, w: o.availWidth, h: o.availHeight };
+    }
+  } catch(e){}
+  smWin = window.open(`${location.pathname}?aud=1#${slides[cur].id}`, "sm_audience", `popup=yes,left=${box.l},top=${box.t},width=${box.w},height=${box.h}`);
+  smMsg = smWin ? "" : "The audience window was blocked. Allow pop-ups for this site, then press Open audience window.";
+  smEl("pvMsg") && (smEl("pvMsg").textContent = smMsg);
+}
+window.smPresenter = async on => {
+  const b = document.body;
+  if (!on){
+    if (!b.classList.contains("presenter")) return;
+    b.classList.remove("presenter"); clearInterval(smTick);
+    try { smWin && smWin.close(); } catch(e){}
+    smWin = null; smBlank = false;
+    const o = smEl("pvc"); if (o) o.remove();
+    redraw(); return;
+  }
+  if (b.classList.contains("presenter")) return;
+  const u = `${location.pathname}?aud=1&pv=1#`;
+  const c = document.createElement("div"); c.id = "pvc"; c.setAttribute("role", "region"); c.setAttribute("aria-label", "Presenter view");
+  c.innerHTML = `<div class="pvtop"><div class="pvt"><b id="pvTitle"></b><span id="pvPos"></span></div><div class="pvclk"><span id="pvNow"></span><button id="pvTime" title="Reset timer" aria-label="Elapsed time, press to reset"></button></div></div>
+    <div class="pvcell pvmain"><div class="pvlab">Now showing</div><div class="pvfr"><iframe id="pvFrameNow" title="Current slide" src="${u}${slides[cur].id}"></iframe></div></div>
+    <div class="pvside"><div class="pvcell" id="pvNextCell"><div class="pvlab">Next</div><div class="pvfr"><iframe id="pvFrameNext" title="Next slide" src="${u}${slides[cur].id}"></iframe></div></div><div class="pvnotes"><div class="pvlab">Meaning</div><div id="pvNotes"></div></div></div>
+    <div class="pvbar"><button class="btn alt" id="pvPrev">Back</button><button class="btn" id="pvNext">Next</button><button class="btn alt" id="pvBlank" aria-pressed="false" title="Black screen (B)">Black screen</button><button class="btn alt" id="pvAudBtn"></button><span id="pvMsg"></span><button class="btn alt pvend" id="pvEnd">End presentation</button></div>`;
+  b.appendChild(c); b.classList.add("presenter");
+  smEl("pvPrev").onclick = () => step(-1); smEl("pvNext").onclick = () => step(1);
+  smEl("pvBlank").onclick = smToggleBlank; smEl("pvAudBtn").onclick = smOpenAud; smEl("pvEnd").onclick = () => smPresenter(false);
+  smT0 = Date.now(); smEl("pvTime").onclick = () => { smT0 = Date.now(); smClock(); };
+  clearInterval(smTick); smTick = setInterval(smClock, 1000); smClock();
+  new ResizeObserver(smFit).observe(c); smFit(); smPaint();
+  window.addEventListener("pagehide", () => { try { smWin && smWin.close(); } catch(e){} });
+  await smOpenAud(); smSync();
+};

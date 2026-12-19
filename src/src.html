@@ -355,7 +355,7 @@ body.present .stage{padding-bottom:96px}
   <div class="srow"><label>View for dhun, prarthana and kirtan</label><div class="seg2" data-set="view"><button data-v="full">Full text</button><button data-v="verse">Verse by verse</button></div></div>
   <div class="srow"><label>Print this slide</label><button class="ibtn" id="printBtn">Print</button></div>
   <p class="shint">Settings are remembered on this device. Star any slide to add it to your set list, then play only those slides from the Contents panel.</p>
-  <p class="shint"><b>Keys:</b> <kbd>←</kbd> <kbd>→</kbd> move, <kbd>Home</kbd> <kbd>End</kbd> jump, <kbd>M</kbd> contents, <kbd>T</kbd> meaning, <kbd>G</kbd> Gujarati or English, <kbd>V</kbd> verse by verse, <kbd>S</kbd> star, <kbd>F</kbd> present, <kbd>+</kbd> <kbd>-</kbd> size, <kbd>D</kbd> theme, <kbd>Esc</kbd> close.</p>
+  <p class="shint"><b>Keys:</b> <kbd>←</kbd> <kbd>→</kbd> move, <kbd>Home</kbd> <kbd>End</kbd> jump, <kbd>M</kbd> contents, <kbd>T</kbd> meaning, <kbd>G</kbd> Gujarati or English, <kbd>V</kbd> verse by verse, <kbd>S</kbd> star, <kbd>F</kbd> present, <kbd>P</kbd> presenter view, <kbd>+</kbd> <kbd>-</kbd> size, <kbd>D</kbd> theme, <kbd>Esc</kbd> close.</p>
 </aside>
 
 <script>
@@ -810,10 +810,12 @@ const OTHER_PICS = [...VERSE_FILES, "g2", "g4", "g5", "g6", "g7"].sort((a, b) =>
 const picSrc = k => /^g\d$/.test(k) ? IMG[k] : `img/verse/${k}.webp`;
 const picTag = k => `<img src="${picSrc(k)}" alt="" onerror="this.onerror=null;this.src=IMG.murti1">`;
 function versePics(s, i){
-  const text = norm((s.verses[i].rm || []).join(" "));
+  const raw = norm((s.verses[i].rm || []).join(" "));
+  // the name Swaminarayan alone means Bhagwan Swaminarayan; when a guru is named after it, the guru wins
+  const text = raw.replace(/swami ?narayan/g, "");
   const named = GURU_PIC.map(([k, re]) => { const m = text.match(re); return m ? [m.index, k] : null; }).filter(Boolean).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   // always one picture: Maharaj and Gunatitanand Swami together use a murti photo of both, otherwise the first one named
-  const key = named.includes("g1") && named.includes("g3") ? "ap" : named[0];
+  const key = named.includes("g1") && named.includes("g3") ? "ap" : named[0] || (raw !== text ? "g1" : undefined);
   const pool = key && POOLS[key].length ? POOLS[key] : OTHER_PICS;
   return [pool[(hashOf(s.id || s.title) + i) % pool.length] || "g7"];
 }
@@ -915,6 +917,7 @@ function go(i, push = true, v = 0){
   });
   buildSegs();
   markToc();
+  if (window.smSync) smSync();
 }
 
 document.addEventListener("click", e => {
@@ -1116,6 +1119,8 @@ function setPref(k, v){
 document.querySelectorAll("[data-set]").forEach(g => g.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setPref(g.dataset.set, b.dataset.v); }));
 
 const present = () => {
+  if (document.body.classList.contains("presenter")){ smPresenter(false); return; }
+  if (window.smMulti && smMulti()){ smPresenter(true); return; }
   const on = !document.body.classList.contains("present");
   document.body.classList.toggle("present", on);
   if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
@@ -1138,10 +1143,11 @@ document.addEventListener("keydown", e => {
   else if (k === "ArrowLeft" || k === "PageUp"){ e.preventDefault(); step(-1); }
   else if (k === "Home"){ e.preventDefault(); go(0); }
   else if (k === "End"){ e.preventDefault(); go(slides.length - 1); }
-  else if (k === "Escape"){ lb.classList.remove("open"); closeDrawers(); if (document.body.classList.contains("present")) present(); }
+  else if (k === "Escape"){ lb.classList.remove("open"); closeDrawers(); if (document.body.classList.contains("present") || document.body.classList.contains("presenter")) present(); }
   else if (k === "m" || k === "M" || k === "/"){ e.preventDefault(); openD(toc); }
   else if (k === "t" || k === "T") setPref("trans", prefs.trans === "on" ? "off" : "on");
   else if (k === "f" || k === "F") present();
+  else if (k === "p" || k === "P") smPresenter(true);
   else if (k === "g" || k === "G") setPref("lang", { rm:"gu", gu:"both", both:"rm" }[prefs.lang]);
   else if (k === "v" || k === "V") setPref("view", prefs.view === "verse" ? "full" : "verse");
   else if ((k === "s" || k === "S") && slides[cur].sec && slides[cur].kind !== "cover") toggleStar(slides[cur].id);
@@ -1153,6 +1159,7 @@ window.addEventListener("resize", () => { if (!slides[cur].dyn) redraw(); });
 window.addEventListener("hashchange", () => { const i = slides.findIndex(s => s.id === location.hash.slice(1)); if (i >= 0 && i !== cur) go(i, false); });
 
 /*NEWJS*/
+if (/[?&]aud=/.test(location.search)) document.body.classList.add("audience");
 buildTabs(); applyPrefs(); buildToc("");
 const start = slides.findIndex(s => s.id === location.hash.slice(1));
 go(start >= 0 ? start : 0, false);
