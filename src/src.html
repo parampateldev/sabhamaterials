@@ -372,11 +372,11 @@ const SECTIONS = [
   { id:"stuti", name:"Stuti", tag:"Key Sanskrit shloks (verses)", img:"stuti" },
   { id:"dhun", name:"Dhun", tag:"Singing the name of Bhagwan", img:"dhun" },
   { id:"prarthana", name:"Prarthana", tag:"Praying to Bhagwan and our Gurus", img:"prarthana" },
+  { id:"kirtan", name:"Kirtans", tag:"Every kirtan from Anirdesh Kirtan Muktavali, in English and Gujarati", img:"dhun", meta:"2,491 kirtans" },
   { id:"ghoshna", name:"Ghoshna", tag:"Proclamation of our Hindu values", img:"ghoshna" },
   { id:"pratigna", name:"Pratigna Vanchan", tag:"Our promise to Bhagwan and our Gurus", img:"pratigna" },
   { id:"thal", name:"Thal", tag:"Verses when offering food to Bhagwan and our Gurus", img:"thal" },
   { id:"arti", name:"Arti", tag:"Remembering the Akshar-Purushottam Darshan daily", img:"arti" },
-  { id:"kirtan", name:"Kirtan", tag:"Kirtans from Anirdesh Kirtan Muktavali, in English and Gujarati", img:"dhun", meta:"Browse and search" },
   { id:"diksha", name:"Satsang Diksha", tag:"Every shlok with its meaning", img:"stuti", meta:"315 shloks" },
   { id:"facts", name:"Fact Sheet", tag:"Basic facts about our Gurus", img:"g7" },
   { id:"schedule", name:"Schedule", tag:"Festivals and tithis for 2026, from the BAPS calendar", img:"golden", meta:"Calendar 2026" },
@@ -410,14 +410,14 @@ function addSong(sec, id, title, blocks, o = {}){
 }
 function addExtra(e){
   let seq = 0;
-  const verses = e.verses.map((v, i) => ({ tag: e.tek && i === 0 ? "Repeat" : ++seq, rm: v.rm, gu: v.gu, e: null }));
+  const verses = e.verses.map((v, i) => ({ tag: e.tek && i === 0 ? "Repeat" : ++seq, rm: v.rm, gu: v.gu, e: v.en || null }));
   add({ sec:e.sec, id:e.id, kind:"bhajan", title: e.sec === "dhun" ? "Dhun" : "Prarthana", first:e.title, titleGu:e.titleGu, verses, extra:true });
 }
 
 /* ---------- section title slides ---------- */
 function titleSlide(secId){
   const s = SECTIONS.find(x => x.id === secId);
-  add({ sec:secId, id:secId, kind:"cover", title:s.name, sub:s.tag, img:s.img });
+  return add({ sec:secId, id:secId, kind:"cover", title:s.name, sub:s.tag, img:s.img });
 }
 
 /* ---------- JAYNAD ---------- */
@@ -576,6 +576,13 @@ addSong("prarthana","prarthana-7","Prarthana",[
 ],{diff:3,tek:true});
 EXTRA.filter(e => e.sec === "prarthana").forEach(addExtra);
 
+/* ---------- KIRTANS ---------- */
+titleSlide("kirtan").stepFn = d => {
+  if (d < 0 || kt.id) return false;
+  go(slides.findIndex(x => x.id === "kirtan-all") + 1, true, 0); return true;
+};
+add({ sec:"kirtan", id:"kirtan-all", kind:"kirtans", dyn:true, title:"Kirtans", bj: () => (kt.list && kt.id) ? ktBj() : null, stepFn: d => ktStep(d) });
+
 /* ---------- GHOSHNA ---------- */
 titleSlide("ghoshna");
 add({ sec:"ghoshna", id:"ghoshna-1", kind:"text", layout:"stack", img:"ghoshna", title:"Ghoshna", sub:"Based on the Taittiriya Upanishad", part:"Respect",
@@ -633,10 +640,6 @@ addText("arti","arti-1","Arti",[
 
 add({ sec:"arti", id:"arti-play", kind:"artiplay", dyn:true, title:"Arti audio and video", part:"Listen" });
 
-/* ---------- KIRTAN ---------- */
-titleSlide("kirtan");
-add({ sec:"kirtan", id:"kirtan-all", kind:"kirtans", dyn:true, title:"Kirtans", bj: () => (kt.list && kt.id) ? ktBj() : null, stepFn: d => ktStep(d) });
-
 /* ---------- SATSANG DIKSHA ---------- */
 titleSlide("diksha");
 add({ sec:"diksha", id:"diksha-read", kind:"diksha", dyn:true, title:"Satsang Diksha", bj: () => (dk.list && prefs.view === "verse") ? dkBj() : null, stepFn: d => dkStep(d) });
@@ -684,16 +687,19 @@ slides.unshift({ sec:null, id:"home", kind:"home", title:"Sabha Materials" });
 
 const diffDots = () => "";
 
+function renderCover(s){
+  const idx = slides.findIndex(x => x.sec === s.sec && x.kind !== "cover"), kir = s.sec === "kirtan";
+  const cta = kir ? `<div class="cta"><button class="btn alt" data-go="0">All sections</button></div>`
+    : `<div class="cta"><button class="btn" data-go="${idx}">Start</button><button class="btn alt" data-go="0">All sections</button><div class="qs"><input class="qs-in" data-qsec="${s.sec}" type="search" placeholder="Search ${esc(s.title)}" aria-label="Search ${esc(s.title)}"><div class="qs-res"></div></div></div>`;
+  return `<section class="slide"><div class="cover${s.sec === "dhun" || s.sec === "prarthana" || kir ? " withtoc" : ""}"><div><div class="kicker"><span>Section ${SECTIONS.findIndex(x => x.id === s.sec) + 1} of ${SECTIONS.length}</span></div><div class="big">${esc(s.title)}</div><p class="lede">${esc(s.sub)}</p>${cta}</div><div>${img(s.img, s.title)}</div></div>${coverToc(s.sec)}</section>`;
+}
 function render(s){
   const sec = s.sec ? secOf(s.sec) : null;
   const kick = sec ? `<div class="kicker"><span>${esc(sec.name)}</span>${s.part ? `<span>${esc(s.part)}</span>` : ""}${diffDots(s.diff)}${s.kind !== "cover" && !s.dyn ? starBtn(s.id) : ""}</div>` : "";
   const head = `${kick}<h1 class="title">${esc(s.title)}${s.sub && s.kind !== "cover" && s.kind !== "table" && s.kind !== "gallery" && s.kind !== "bhajan" && s.layout !== "grid" ? `<span style="font-weight:500;color:var(--muted)">: ${esc(s.sub)}</span>` : ""}</h1>`;
   switch (s.kind){
     case "home": return renderHome();
-    case "cover": {
-      const idx = slides.findIndex(x => x.sec === s.sec && x.kind !== "cover");
-      return `<section class="slide"><div class="cover${s.sec === "dhun" || s.sec === "prarthana" ? " withtoc" : ""}"><div><div class="kicker"><span>Section ${SECTIONS.findIndex(x => x.id === s.sec) + 1} of ${SECTIONS.length}</span></div><div class="big">${esc(s.title)}</div><p class="lede">${esc(s.sub)}</p><div class="cta"><button class="btn" data-go="${idx}">Start</button><button class="btn alt" data-go="0">All sections</button><div class="qs"><input class="qs-in" data-qsec="${s.sec}" type="search" placeholder="Search ${esc(s.title)}" aria-label="Search ${esc(s.title)}"><div class="qs-res"></div></div></div></div><div>${img(s.img, s.title)}</div></div>${coverToc(s.sec)}</section>`;
-    }
+    case "cover": return renderCover(s);
     case "calls": return `<section class="slide">${head}<div class="body"><div class="calls fit">${lines(s.lines)}</div></div></section>`;
     case "pairs": return `<section class="slide">${head}<div class="body"><div class="pairs fit">${s.pairs.map(p => `<div class="pair"><span class="a">${esc(p[0])}</span><span class="arr" aria-hidden="true">&rarr;</span><span>${esc(p[1])}</span></div>`).join("")}</div></div></section>`;
     case "guru": return renderGuru(s, head);
@@ -735,6 +741,7 @@ function renderText(s, head){
   return `<section class="slide">${head}${subLine}<div class="body ${withImg ? "withimg" : ""}">${body}${aside}</div></section>`;
 }
 function coverToc(secId){
+  if (secId === "kirtan") return `<nav class="covertoc kbrowsewrap" aria-label="Kirtans">${ktBrowse()}</nav>`;
   if (secId !== "dhun" && secId !== "prarthana") return "";
   const items = slides.map((x, i) => [x, i]).filter(([x]) => x.sec === secId && x.kind === "bhajan");
   return `<nav class="covertoc" aria-label="${esc(secOf(secId).name)} contents"><h2>In this section</h2><div class="ctgrid">${items.map(([x, i]) => {
@@ -761,7 +768,7 @@ document.addEventListener("click", e => {
   const sg = e.target.closest("[data-qsug]");
   if (sg){ const inp = sg.closest(".qs").querySelector(".qs-in"); inp.value = sg.dataset.qsug; inp.dispatchEvent(new Event("input", { bubbles: true })); inp.focus(); return; }
   const k = e.target.closest("[data-qk]");
-  if (k){ kt.q = k.dataset.qk; kt.id = null; kt.max = 60; const i = slides.findIndex(x => x.id === "kirtan-all"); if (i >= 0) go(i, false); return; }
+  if (k){ kt.q = k.dataset.qk; kt.id = null; kt.max = 60; const i = slides.findIndex(x => x.id === "kirtan"); if (i >= 0) go(i, false); return; }
   if (e.target.closest("[data-fs]")){ present(); return; }
   if (!e.target.closest(".qs")) document.querySelectorAll(".qs-res").forEach(r => { if (r.id === "hres") r.innerHTML = ""; });
   else if (e.target.closest(".qsrow")) document.querySelectorAll(".qs-res#hres").forEach(r => r.innerHTML = "");
@@ -770,9 +777,11 @@ document.addEventListener("click", e => {
 const STAR = `<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>`;
 const starBtn = id => `<button class="star" data-star="${id}" aria-pressed="${inSet(id)}" title="Add to or remove from your set list (S)">${STAR}<span>${inSet(id) ? "In set list" : "Add to set list"}</span></button>`;
 const KIND_WORD = sec => ({ dhun:"dhun", prarthana:"prarthana", kirtan:"kirtan" }[sec] || "text");
-function songBar(sec){
+const ytSearch = t => "https://www.youtube.com/results?search_query=" + encodeURIComponent("BAPS " + norm(String(t)).replace(/[^a-z0-9\u0A80-\u0AFF ]+/g, " ").split(/\s+/).filter(Boolean).slice(0, 8).join(" "));
+const vidLink = s => s.sec === "kirtan" || (!s.first && !s.title) ? "" : `<a class="fsbtn vidbtn" href="${ytSearch(s.first || s.title)}" target="_blank" rel="noopener" title="Search YouTube for BAPS videos of this ${KIND_WORD(s.sec)}"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><span>Find video</span></a>`;
+function songBar(sec, s){
   const seg = (k, opts, cls) => `<div class="seg2" data-sset="${k}">${opts.map(o => `<button data-v="${o[0]}" class="${o[2] || ""}" aria-pressed="${prefs[k] === o[0]}">${o[1]}</button>`).join("")}</div>`;
-  return `<div class="songbar"><span class="lbl">Script</span>${seg("lang", [["rm","English"],["gu","ગુજરાતી","gjl"],["both","Both"]])}<span class="lbl">View</span>${seg("view", [["full","Full " + KIND_WORD(sec)],["verse","Verse by verse"]])}<button class="fsbtn" data-fs title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span>Full screen</span></button></div>`;
+  return `<div class="songbar"><span class="lbl">Script</span>${seg("lang", [["rm","English"],["gu","ગુજરાતી","gjl"],["both","Both"]])}<span class="lbl">View</span>${seg("view", [["full","Full " + KIND_WORD(sec)],["verse","Verse by verse"]])}${s && s.verses.some(v => v.e) ? `<span class="lbl">Meaning</span>${seg("trans", [["on","On"],["off","Off"]])}` : ""}<button class="fsbtn" data-fs title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg><span>Full screen</span></button>${s ? vidLink(s) : ""}</div>`;
 }
 function verseParts(v){
   const showGu = prefs.lang !== "rm" && v.gu && v.gu.length, showRm = prefs.lang !== "gu" || !showGu;
@@ -828,12 +837,12 @@ function renderSong(s, head){
     const v = s.verses[vi], ref = s.verses[0].tag === "Repeat" && vi !== 0 ? s.verses[0] : null;
     const strip = ref ? `<div class="refstrip">${vtag(ref)}<div>${prefs.lang !== "rm" && ref.gu ? `<div class="gj" lang="gu">${lines(ref.gu)}</div>` : ""}${prefs.lang !== "gu" || !ref.gu ? `<div>${lines(ref.rm)}</div>` : ""}</div></div>` : "";
     const pics = versePics(s, vi);
-    return `<section class="slide">${head}${songHead(s)}${songBar(s.sec)}<div class="body"><div class="vstage"><div class="vbgimg" style="background-image:url('${picSrc(pics[0])}')"></div><figure class="vphoto" aria-hidden="true">${pics.map(picTag).join("")}</figure><div class="vv fitv ${prefs.lang}">
+    return `<section class="slide">${head}${songHead(s)}${songBar(s.sec, s)}<div class="body"><div class="vstage"><div class="vbgimg" style="background-image:url('${picSrc(pics[0])}')"></div><figure class="vphoto" aria-hidden="true">${pics.map(picTag).join("")}</figure><div class="vv fitv ${prefs.lang}">
       <div class="vtop">${vtag(v)}</div>${verseParts(v)}${strip}
       <div class="vnav"><button class="btn alt" data-vstep="-1" ${vi === 0 && cur === 0 ? "disabled" : ""}>Back</button><span class="vdots" aria-label="Verse ${vi + 1} of ${s.verses.length}">${s.verses.length > 24 ? `${vi + 1} of ${s.verses.length}` : s.verses.map((_, i) => `<i class="${i === vi ? "on" : ""}"></i>`).join("")}</span><button class="btn" data-vstep="1">${vi === s.verses.length - 1 ? "Next " + KIND_WORD(s.sec) : "Next verse"}</button></div>
     </div></div></div></section>`;
   }
-  return `<section class="slide">${head}${songHead(s)}${songBar(s.sec)}<div class="body"><div><div class="song ${prefs.lang}">${s.verses.map(v => `<div class="verse ${v.tag === "Repeat" ? "repeat" : ""}">${vtag(v)}<div class="vbody">${verseParts(v)}</div></div>`).join("")}</div>${note}${src}</div></div></section>`;
+  return `<section class="slide">${head}${songHead(s)}${songBar(s.sec, s)}<div class="body"><div><div class="song ${prefs.lang}">${s.verses.map(v => `<div class="verse ${v.tag === "Repeat" ? "repeat" : ""}">${vtag(v)}<div class="vbody">${verseParts(v)}</div></div>`).join("")}</div>${note}${src}</div></div></section>`;
 }
 function renderGuru(s, head){
   const g = s.guru;
@@ -1136,14 +1145,14 @@ document.getElementById("pNext").onclick = () => step(1);
 document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && document.body.classList.contains("present")){ document.body.classList.remove("present"); redraw(); } });
 
 document.addEventListener("keydown", e => {
-  if (e.target.matches("input")){ if (e.key === "Escape") closeDrawers(); return; }
+  if (e.target.matches("input, select")){ if (e.key === "Escape") closeDrawers(); return; }
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key;
   if (k === "ArrowRight" || k === "PageDown" || (k === " " && !e.target.closest("button"))){ e.preventDefault(); step(1); }
   else if (k === "ArrowLeft" || k === "PageUp"){ e.preventDefault(); step(-1); }
   else if (k === "Home"){ e.preventDefault(); go(0); }
   else if (k === "End"){ e.preventDefault(); go(slides.length - 1); }
-  else if (k === "Escape"){ lb.classList.remove("open"); closeDrawers(); if (document.body.classList.contains("present") || document.body.classList.contains("presenter")) present(); }
+  else if (k === "Escape"){ lb.classList.remove("open"); document.querySelectorAll(".vmodal").forEach(m => m.remove()); closeDrawers(); if (document.body.classList.contains("present") || document.body.classList.contains("presenter")) present(); }
   else if (k === "m" || k === "M" || k === "/"){ e.preventDefault(); openD(toc); }
   else if (k === "t" || k === "T") setPref("trans", prefs.trans === "on" ? "off" : "on");
   else if (k === "f" || k === "F") present();

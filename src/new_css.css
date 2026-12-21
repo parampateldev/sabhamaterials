@@ -189,3 +189,64 @@ body.presenter>:not(#pvc){display:none!important}
 #pvc #pvMsg{color:#f0b46a;font-size:.9rem}
 #pvc .pvend{margin-left:auto}
 @media (max-width:900px){#pvc{grid-template-columns:1fr;overflow:auto;grid-template-rows:auto}}
+
+/* kirtans browse and video */
+.kbrowsewrap{margin-top:18px}
+.kfilters{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;margin:.5em 0 .8em}
+.kf{display:flex;flex-direction:column;gap:3px;font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;min-width:150px;max-width:260px;flex:1 1 170px}
+.kf select{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 10px;font:inherit;font-size:.92rem;text-transform:none;letter-spacing:0;width:100%}
+.kfilters .pill{height:40px}
+.kback{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.vmodal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+.vbox{width:min(960px,100%);display:flex;flex-direction:column;gap:10px}
+.vbar{display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:600}
+.vbox .vframe{max-width:none;width:100%;margin:0}
+
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+a.fsbtn{text-decoration:none;color:inherit}
+.vidbtn svg{fill:currentColor;stroke:none}
+
+/* verse stage: no outlines, photo and backdrop fade into the page */
+.vstage{border:0;box-shadow:none;border-radius:0;background:transparent}
+.vbgimg,.vstage::after{-webkit-mask-image:linear-gradient(to right,transparent 40px,#000 130px,#000 calc(100% - 130px),transparent calc(100% - 40px)),linear-gradient(to bottom,transparent 40px,#000 110px,#000 calc(100% - 110px),transparent calc(100% - 40px));-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 40px,#000 130px,#000 calc(100% - 130px),transparent calc(100% - 40px)),linear-gradient(to bottom,transparent 40px,#000 110px,#000 calc(100% - 110px),transparent calc(100% - 40px));mask-composite:intersect}
+.vstage::after{-webkit-mask-image:linear-gradient(to right,transparent,#000 120px,#000 calc(100% - 120px),transparent),linear-gradient(to bottom,transparent,#000 90px,#000 calc(100% - 90px),transparent);mask-image:linear-gradient(to right,transparent,#000 120px,#000 calc(100% - 120px),transparent),linear-gradient(to bottom,transparent,#000 90px,#000 calc(100% - 90px),transparent)}
+.vphoto img,.vphoto img[src^="data:"]{border:0;border-radius:0;box-shadow:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+
+/* full screen and audience window: only the verse, no titles or controls */
+body.present .slide:has(.songbar)>:is(.kicker,.title,.songname,.sub,.songbar,.kback,.kmeta,.note),body.audience .slide:has(.songbar)>:is(.kicker,.title,.songname,.sub,.songbar,.kback,.kmeta,.note){display:none!important}
+@media (min-width:901px){body.present .vphoto img,body.present .vphoto img[src^="data:"],body.audience .vphoto img,body.audience .vphoto img[src^="data:"]{max-height:calc(100vh - 230px);min-height:260px}}
+/* full screen: the verse area fills the screen and stays centred */
+body.present .slide:has(.vstage),body.audience .slide:has(.vstage){display:flex;flex-direction:column;justify-content:center;min-height:100%}
+body.present .slide:has(.vstage)>.body,body.audience .slide:has(.vstage)>.body{flex:1;display:flex;flex-direction:column;justify-content:center}
+body.present .vstage{min-height:calc(100vh - 150px)}
+body.audience .vstage{min-height:calc(100vh - 90px)}
+/* full screen: no verse buttons or number, the arrows below move on */
+body.present .vstage .vnav,body.present .vstage .vtop,body.audience .vstage .vnav,body.audience .vstage .vtop{display:none!important}
+/* full screen: the Exit button is the only control */
+body.present .pctl #pPrev,body.present .pctl #pNext,body.present .pctl .pcount,body.present .pctl .psep{display:none}
+/* the whole picture shows; only a light fade at its very edge */
+.vphoto img,.vphoto img[src^="data:"]{-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent)}
+/* full screen: the blurred backdrop fills the entire screen at any size */
+body.present .vbgimg,body.audience .vbgimg{position:fixed;inset:-60px;-webkit-mask-image:none;mask-image:none}
+body.present .vstage::after,body.audience .vstage::after{position:fixed;inset:0;-webkit-mask-image:none;mask-image:none;background:radial-gradient(120% 100% at 50% 45%,rgba(30,14,4,.05),rgba(10,5,2,.7))}
+@media (min-width:901px){body.present .vstage,body.audience .vstage{grid-template-columns:minmax(0,34vw) minmax(0,1fr);padding-left:4vw;padding-right:4vw}}
+
+/* Repeat label: a quiet gold label instead of a round teal button */
+.vnum.rf,.vv .vnum.rf{width:auto;height:auto;border-radius:0;padding:0;background:none;box-shadow:none;color:var(--accent);font-weight:600;letter-spacing:.22em;font-size:.5em;display:inline-flex;align-items:center;gap:.9em}
+:root[data-theme="dark"] .vnum.rf{color:var(--accent)}
+.vnum.rf::before,.vnum.rf::after{content:"";width:2.2em;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.vnum.rf::after{background:linear-gradient(270deg,transparent,currentColor)}
+.refstrip{border-left:0;border:1px solid var(--line);background:linear-gradient(90deg,var(--chip),transparent)}
+.refstrip .vnum.rf{font-size:.7em;letter-spacing:.2em}
+.refstrip .vnum.rf::before,.refstrip .vnum.rf::after{display:none}
+.vstage .vnum.rf{background:none;color:#ffcf7a;box-shadow:none;font-size:.62em;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.vstage .vtop:has(.rf)::after{display:none}
+.vstage .refstrip{background:linear-gradient(90deg,rgba(255,207,122,.14),rgba(255,255,255,0));border:0;border-left:2px solid rgba(255,207,122,.7);border-radius:6px}
+.vstage .refstrip .vnum.rf{font-size:.7em}
+.vstage .refstrip{border:0;border-radius:0;background:linear-gradient(90deg,transparent,rgba(255,207,122,.15) 22%,rgba(255,207,122,.15) 78%,transparent)}
+
+/* the words sung are bold; the English meaning is lighter italic and can be switched off */
+.rm p,.vv .rm p,.vstage .vv .rm p{font-weight:800}
+.song.both .rm p,.vv.both .rm p{font-weight:700}
+.rm p.e,.vv .rm p.e,.vstage .vv .rm p.e,.song.both .rm p.e{font-weight:400}
+body:not(.show-e) .mean,body:not(.show-e) .vstage .mean{display:none}

@@ -148,17 +148,39 @@ window.addEventListener("keydown", e => {
   e.preventDefault(); e.stopImmediatePropagation();
 }, true);
 
-/* ----- kirtan ----- */
-const kt = { list: null, err: false, cat: "All", q: "", id: null, max: 60, video: false };
+/* ----- kirtans: every kirtan from Anirdesh, with filters ----- */
+const kt = { list: null, err: false, q: "", cat: "All", utsav: "All", writer: "All", raag: "All", vid: false, id: null, max: 60 };
+const ktIdx = id => slides.findIndex(x => x.id === id);
 function ktLoad(){
   if (kt.list || kt.err) return;
-  lazyJSON("data/kirtans.json").then(l => { l.forEach(k => { k._n = norm([k.t, k.tg, k.w, k.c, k.vs.map(v => v[1].concat(v[2]).join(" ")).join(" ")].join(" ")); }); kt.list = l; kt.S = makeSearcher(l); refreshIf("kirtan-all"); }).catch(() => { kt.err = true; refreshIf("kirtan-all"); });
+  lazyJSON("data/kirtans.json").then(l => {
+    const F = { c: {}, u: {}, w: {}, rg: {} }, bump = (o, k) => { if (k) o[k] = (o[k] || 0) + 1; };
+    l.forEach(k => { k._n = norm([k.t, k.tg, k.w, k.c, k.rg, k.u.join(" "), k.vs.map(v => v[1].concat(v[2]).join(" ")).join(" ")].join(" ")); bump(F.c, k.c); k.u.forEach(u => bump(F.u, u)); bump(F.w, k.w); bump(F.rg, k.rg); });
+    kt.F = F; kt.list = l; kt.S = makeSearcher(l); refreshIf("kirtan"); refreshIf("kirtan-all");
+  }).catch(() => { kt.err = true; refreshIf("kirtan"); refreshIf("kirtan-all"); });
 }
-const ktFiltered = () => { kt.r = kt.S.search(kt.q); return kt.r.items.filter(k => kt.cat === "All" || k.c === kt.cat); };
-const ktRows = () => { const f = ktFiltered(); const rows = f.slice(0, kt.max).map(k => `<button class="krow" data-k="${k.id}"><b>${esc(k.t)}</b><span class="kg" lang="gu">${esc(k.tg)}</span><small>${esc(k.w)} &middot; ${esc(k.c)}</small>${k.v ? `<span class="vtag">Video</span>` : ""}</button>`).join(""); return `${kt.r ? sugBar(kt.r) : ""}<p class="dynnote" style="margin:.2em 0">${f.length} kirtan${f.length === 1 ? "" : "s"}</p><div class="klist">${rows}</div>${f.length > kt.max ? `<p><button class="btn alt" data-kmore>Show more</button></p>` : ""}`; };
+const ktActive = () => kt.cat !== "All" || kt.utsav !== "All" || kt.writer !== "All" || kt.raag !== "All" || kt.vid;
+const ktFiltered = () => {
+  kt.r = kt.S.search(kt.q);
+  return kt.r.items.filter(k => (kt.cat === "All" || k.c === kt.cat) && (kt.utsav === "All" || k.u.includes(kt.utsav)) && (kt.writer === "All" || k.w === kt.writer) && (kt.raag === "All" || k.rg === kt.raag) && (!kt.vid || k.v));
+};
+const ktRows = () => {
+  const f = ktFiltered();
+  const rows = f.slice(0, kt.max).map(k => `<button class="krow" data-k="${k.id}"><b>${esc(k.t)}</b><span class="kg" lang="gu">${esc(k.tg)}</span><small>${[k.w, k.c].filter(Boolean).map(esc).join(" &middot; ")}</small>${k.v ? `<span class="vtag">Video</span>` : ""}</button>`).join("");
+  return `${kt.r ? sugBar(kt.r) : ""}<p class="dynnote" style="margin:.2em 0">${f.length} kirtan${f.length === 1 ? "" : "s"}${ktActive() ? ` <button class="sugbtn" data-kclear>Clear filters</button>` : ""}</p><div class="klist">${rows}</div>${f.length > kt.max ? `<p><button class="btn alt" data-kmore>Show more</button></p>` : ""}`;
+};
+function ktBrowse(){
+  ktLoad();
+  if (kt.err) return `<p class="sub">The kirtans could not be loaded. Open this page from <a href="https://sabhamaterials.web.app">sabhamaterials.web.app</a>.</p>`;
+  if (!kt.list) return `<div class="skel"></div><div class="skel" style="height:120px"></div>`;
+  const sel = (key, label, obj) => `<label class="kf"><span>${label}</span><select data-kf="${key}" aria-label="${label}"><option value="All">All</option>${Object.keys(obj).sort((a, b) => obj[b] - obj[a] || a.localeCompare(b)).map(n => `<option value="${esc(n)}"${kt[key] === n ? " selected" : ""}>${esc(n)} (${obj[n]})</option>`).join("")}</select></label>`;
+  return `<div class="kbrowse"><div class="ksearch"><input id="kq" type="search" placeholder="Search ${kt.list.length} kirtans by name, writer or any word" value="${esc(kt.q)}" aria-label="Search kirtans"></div>
+    <div class="kfilters">${sel("cat", "Group", kt.F.c)}${sel("utsav", "Festival", kt.F.u)}${sel("writer", "Writer", kt.F.w)}${sel("raag", "Raag", kt.F.rg)}<button class="pill" data-kvid aria-pressed="${kt.vid}">Has video</button></div>
+    <div id="kres">${ktRows()}</div></div>`;
+}
 function ktPseudo(k){
   return { sec: "kirtan", kind: "bhajan", dyn: true, title: k.t, first: "", titleGu: k.tg, extra: true, kirtan: k,
-    verses: k.vs.map(v => ({ tag: v[0] === "R" ? "Repeat" : v[0], rm: v[2], gu: v[1], e: null })) };
+    verses: k.vs.map(v => ({ tag: v[0] === "R" ? "Repeat" : v[0], rm: v[2], gu: v[1], e: v[3] || null })) };
 }
 let ktP = null;
 function ktBj(){ if (!ktP || ktP.kirtan.id !== kt.id){ const k = kt.list.find(x => x.id === kt.id); ktP = k ? ktPseudo(k) : null; } return ktP; }
@@ -166,30 +188,30 @@ function ktStep(d){
   if (!kt.list || !kt.id) return false;
   const f = ktFiltered(), i = f.findIndex(x => x.id === kt.id), n = f[i + d];
   if (!n) return false;
-  kt.id = n.id; kt.video = false; go(cur, false, d < 0 ? "last" : 0); return true;
+  kt.id = n.id; go(cur, false, d < 0 ? "last" : 0); return true;
+}
+function ktVideo(id){
+  const m = document.createElement("div"); m.className = "vmodal";
+  m.innerHTML = `<div class="vbox"><div class="vbar"><span>BAPS video</span><button class="btn alt" data-vclose>Close</button></div><div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Video of this kirtan" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>`;
+  m.onclick = e => { if (e.target === m || e.target.closest("[data-vclose]")) m.remove(); };
+  document.body.appendChild(m);
 }
 function renderKirtans(s, head){
   ktLoad();
-  if (kt.err) return loadFail(head, "The kirtans");
-  if (!kt.list) return skeleton(head);
-  if (kt.id){
+  if (kt.id && kt.list){
     const p = ktBj(), k = p && p.kirtan;
     if (k){
-      const meta = `<p class="kmeta">${esc(k.w)} &middot; ${esc(k.c)}</p>`;
+      const bits = [k.w, k.c, k.rg ? "Raag " + k.rg : "", k.u.join(", ")].filter(Boolean);
+      const meta = `<p class="kmeta">${bits.map(esc).join(" &middot; ")}</p>`;
       const hd = `<div class="kicker"><span>Kirtan</span><span>${esc(k.c)}</span></div><h1 class="title">${esc(k.t)}</h1>`;
-      const back = `<div class="kback"><button class="btn alt" data-kback>All kirtans</button></div>`;
-      let html = renderSong(p, back + hd + meta);
-      if (k.v) html = html.replace(/<\/section>\s*$/, `<div class="kvideo">${kt.video ? `<div class="vframe"><iframe src="https://www.youtube-nocookie.com/embed/${k.v}" title="Video of this kirtan" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>` : `<button class="btn alt" data-kvideo>Watch the video</button>`}</div></section>`);
-      return html;
+      const vid = k.v ? `<button class="btn" data-kvideo="${k.v}">Watch video</button>` : "";
+      const find = `<a class="btn alt" target="_blank" rel="noopener" href="${ytSearch(k.t)}">${k.v ? "More videos on YouTube" : "Find video on YouTube"}</a>`;
+      const back = `<div class="kback"><button class="btn alt" data-kback>All kirtans</button>${vid}${find}</div>`;
+      return renderSong(p, back + hd + meta);
     }
     kt.id = null;
   }
-  const counts = {}; kt.list.forEach(k => { counts[k.c] = (counts[k.c] || 0) + 1; });
-  const cats = Object.keys(counts).sort((a, b) => counts[b] - counts[a]).filter(c => counts[c] > 2);
-  return `<section class="slide still" id="kirtan-all">${head}<p class="sub">Kirtans from <a href="https://anirdesh.com/kirtan/" target="_blank" rel="noopener">Anirdesh Kirtan Muktavali</a>, with Gujarati and English text. Choose a group or search by name, writer or any word.</p>
-    <div class="ksearch"><input id="kq" type="search" placeholder="Search kirtans" value="${esc(kt.q)}" aria-label="Search kirtans"></div>
-    <div class="pills" id="kcats">${["All"].concat(cats).map(c => `<button class="pill" data-kc="${esc(c)}" aria-pressed="${kt.cat === c}">${esc(c)}${c === "All" ? "" : ` (${counts[c]})`}</button>`).join("")}</div>
-    <div id="kres">${ktRows()}</div></section>`;
+  return renderCover(slides[ktIdx("kirtan")]);
 }
 
 /* ----- satsang diksha ----- */
@@ -262,11 +284,12 @@ function dynClick(e){
   if ((el = q("[data-df]"))){ dz.filter = el.dataset.df; refresh(); return; }
   if ((el = q("[data-z]"))){ dlb.classList.add("open"); dlbShow(+el.dataset.z); return; }
   if ((el = q("[data-sug]"))){ kt.q = el.dataset.sug; const ki = document.getElementById("kq"); if (ki) ki.value = kt.q; kt.max = 60; document.getElementById("kres").innerHTML = ktRows(); return; }
-  if ((el = q("[data-kc]"))){ kt.cat = el.dataset.kc; kt.max = 60; stage.querySelectorAll("[data-kc]").forEach(b => b.setAttribute("aria-pressed", String(b === el))); document.getElementById("kres").innerHTML = ktRows(); return; }
-  if ((el = q("[data-k]"))){ kt.id = el.dataset.k; kt.video = false; vi = 0; go(cur, false); return; }
+  if (q("[data-kvid]")){ kt.vid = !kt.vid; kt.max = 60; const b = q("[data-kvid]"); b.setAttribute("aria-pressed", String(kt.vid)); document.getElementById("kres").innerHTML = ktRows(); return; }
+  if (q("[data-kclear]")){ kt.cat = kt.utsav = kt.writer = kt.raag = "All"; kt.vid = false; kt.max = 60; go(cur, false); return; }
+  if ((el = q("[data-k]"))){ kt.id = el.dataset.k; vi = 0; go(ktIdx("kirtan-all"), true); return; }
   if (q("[data-kmore]")){ kt.max += 60; document.getElementById("kres").innerHTML = ktRows(); return; }
-  if (q("[data-kback]")){ kt.id = null; vi = 0; go(cur, false); return; }
-  if (q("[data-kvideo]")){ kt.video = true; refresh(); return; }
+  if (q("[data-kback]")){ kt.id = null; vi = 0; go(ktIdx("kirtan"), true); return; }
+  if ((el = q("[data-kvideo]"))){ ktVideo(el.dataset.kvideo); return; }
   if ((el = q("[data-dkp]"))){ dk.page += +el.dataset.dkp; go(cur, false); return; }
   if ((el = q("[data-aset]"))){ const b = t.closest("button"); if (b){ ap[el.dataset.aset] = b.dataset.v; ap.video = false; refresh(); } return; }
   if (q("[data-avideo]")){ ap.video = true; refresh(); }
@@ -274,7 +297,7 @@ function dynClick(e){
 function dayScroll(d){ const n = document.getElementById("cd-" + d); if (n) n.scrollIntoView({ block: "center", behavior: "smooth" }); }
 stage.addEventListener("click", dynClick);
 stage.addEventListener("input", e => { if (e.target.id === "kq"){ kt.q = e.target.value; kt.max = 60; document.getElementById("kres").innerHTML = ktRows(); } });
-stage.addEventListener("change", e => { if (e.target.id === "dksel"){ dk.page = +e.target.value; go(cur, false); } });
+stage.addEventListener("change", e => { const kf = e.target.closest("[data-kf]"); if (kf){ kt[kf.dataset.kf] = kf.value; kt.max = 60; document.getElementById("kres").innerHTML = ktRows(); return; } if (e.target.id === "dksel"){ dk.page = +e.target.value; go(cur, false); } });
 
 /* ---------- presenter view: console on this screen, audience window on the other ---------- */
 if (/[?&]aud=/.test(location.search)) document.body.classList.add("audience");

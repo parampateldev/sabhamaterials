@@ -143,7 +143,14 @@ if os.path.exists(FULL):
         _n_v = max(len(_gg), len(_rr))
         _verses = [{"gu": _gg[i] if i < len(_gg) else [], "rm": _rr[i] if i < len(_rr) else [], "en": None} for i in range(_n_v)]
         EXTRA.append({"sec": _sec, "tek": bool(re.search(r"ટેક|ṭek", _k["gu"][0] + _k["rm"][0])), "id": f"{_sec}-k-{_k['part']}-{_k['no']}",
-                      "title": _k["title"], "titleGu": _k["titleGu"], "verses": _verses, "mismatch": len(_gg) != len(_rr)})
+                      "title": _k["title"], "titleGu": _k["titleGu"], "verses": _verses, "mismatch": len(_gg) != len(_rr), "kid": f"{_k['part']}-{_k['no']}"})
+    try:
+        import transalign
+        for e in EXTRA:
+            if e.get("kid"):
+                for v, m in zip(e["verses"], transalign.align(e["kid"], [x["rm"] for x in e["verses"]])): v["en"] = m
+    except ImportError:
+        pass
 
 if __name__ == "__main__":
     for e in EXTRA:
